@@ -1,0 +1,16 @@
+{
+  "title": "Book Encyclopedia Set 01",
+  "author": "John Malcolm",
+  "author_url": "https://polyhaven.com/all?a=John%20Malcolm",
+  "source_url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "\"Book Encyclopedia Set 01\" by John Malcolm, Poly Haven (https://polyhaven.com/a/book_encyclopedia_set_01), CC0 1.0 (courtesy credit; no attribution required)",
+  "changes": [
+    "three books extracted; meshopt + WebP",
+    "2026-11-15: phone variant (-ph.glb / -m.glb / -m.webp; 1024px webp textures, reduced geometry, meshopt) added for the phone build; the -hd/-d file and desktop rendering are unchanged."
+  ],
+  "downloaded": "2026-10-27",
+  "file": "books-d.glb",
+  "credit_written_by": "credits backfill 2026-10-28 (work/beast/credits/backfill)"
+}

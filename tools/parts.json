@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "path": "site/assets/models/AntiqueCamera-hd.glb",
+      "bytes": 3301880,
+      "parts": 2,
+      "sha256": "d0b505a96abc37b2e92ee126b8149d0845df0a3d9ad072efd1f2cbc8e011f303"
+    },
+    {
+      "path": "site/assets/lab/stride/stride-d.glb",
+      "bytes": 3736500,
+      "parts": 2,
+      "sha256": "8bd047c3bd990881896c6534af73ba80d2e845c59b4d2dd0a7ae374dda3161fc"
+    },
+    {
+      "path": "site/assets/lab/volta/volta.glb",
+      "bytes": 3900368,
+      "parts": 2,
+      "sha256": "be35e8388c3a9c234832a4a0be8a977e8ed019cfff616535528ac7936e7d7d29"
+    },
+    {
+      "path": "site/assets/lab/nook/chair-d.glb",
+      "bytes": 3376324,
+      "parts": 2,
+      "sha256": "25448a0949c664de1cabb1700fb5efdd43dad0ba4a0fbd58d4becef3101b5b53"
+    },
+    {
+      "path": "site/assets/lab/cadence/talus-d.glb",
+      "bytes": 3270268,
+      "parts": 2,
+      "sha256": "d360c898eab491c9df2c053bfd0487129964258ef5b43e04c978f53403041272"
+    }
+  ]
+}

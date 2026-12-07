@@ -1,0 +1,11 @@
+{
+  "name": "zyqor-portfolio",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Zyqor Studio portfolio website. Static site served from site/.",
+  "scripts": {
+    "dev": "node tools/join-parts.mjs && npx serve site",
+    "build": "node tools/join-parts.mjs"
+  },
+  "license": "SEE LICENSE IN LICENSE.md"
+}
