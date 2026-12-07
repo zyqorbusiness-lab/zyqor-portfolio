@@ -1,8 +1,8 @@
 /* Zyqor Studio portfolio - ink trail: a soft ink stroke follows the mouse or finger across the whole page. */
 (function(){
   var w=window,d=document;
-  if(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(navigator.connection&&navigator.connection.saveData) return;
+  /* reduced motion: the trail still draws (it is a small soft glow, nothing flashes) but it does not drift and fades faster */
+  var calm=!!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var cv=d.createElement('canvas'); cv.className='ink-cv'; cv.setAttribute('aria-hidden','true'); d.body.appendChild(cv);
   var cx=cv.getContext('2d'); if(!cx) return;
   var W=0,H=0,dpr=1,blobs=[],run=false,lx=null,ly=null,hue=0,root=d.documentElement,ldOn=!!d.getElementById('ld');
@@ -11,7 +11,7 @@
   size(); w.addEventListener('resize',size);
   function add(x,y,v){
     var c=PAL[(hue++>>1)%PAL.length];
-    blobs.push({x:x,y:y,r:20+Math.min(v,40)*.8,g:1.5+Math.random()*1.4,t:0,life:900+Math.random()*500,c:c,dx:(Math.random()-.5)*.35,dy:(Math.random()-.5)*.35});
+    blobs.push({x:x,y:y,r:20+Math.min(v,40)*.8,g:1.5+Math.random()*1.4,t:0,life:(900+Math.random()*500)*(calm?.6:1),c:c,dx:calm?0:(Math.random()-.5)*.35,dy:calm?0:(Math.random()-.5)*.35});
     if(blobs.length>130) blobs.shift();
     if(!run){ run=true; requestAnimationFrame(frame); }
   }
@@ -23,7 +23,7 @@
     for(var i=1;i<=n;i++) add(lx+dx*i/n,ly+dy*i/n,dist/n*2);
     lx=x; ly=y;
   }
-  function splash(x,y){ for(var i=0;i<9;i++){ var a=i/9*6.283; add(x+Math.cos(a)*18,y+Math.sin(a)*18,28); } }
+  function splash(x,y){ add(x,y,12); }
   var gp=0,gx=0,gy=0;
   function glow(x,y){ gx=x; gy=y; if(ldOn&&!gp){ gp=1; requestAnimationFrame(function(){ gp=0; var l=d.getElementById('ld'); if(!l){ ldOn=false; return; } l.style.setProperty('--lx',gx+'px'); l.style.setProperty('--ly',gy+'px'); }); } }
   w.addEventListener('pointermove',function(e){ if(e.pointerType==='touch') return; move(e.clientX,e.clientY); glow(e.clientX,e.clientY); },{passive:true});

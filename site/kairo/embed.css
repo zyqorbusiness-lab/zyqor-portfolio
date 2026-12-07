@@ -28,3 +28,7 @@ html,body{background:#F3EDE1;color:#17423C}
 .speech-bubble::after{border-top-color:#FAF6EE}
 .break-panel,.break-panel *{color:#17423C}
 .bring-back-btn{background:#17423C!important;color:#FAF6EE!important}
+
+/* touch: a vertical swipe on the frame scrolls the page; only the character hit zones capture touch for grab and poke */
+.character-stage,.kairo-rig,.display-title,.speech-bubble,.patience-pill{touch-action:pan-y}
+html,body{touch-action:pan-y}

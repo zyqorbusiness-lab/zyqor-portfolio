@@ -426,25 +426,21 @@
   }
 
   function spawnFluidSplash(x, y) {
-    addFluidStroke(x, y, true);
-    fluidRipples.push(
-      { x, y, r: 10, maxR: 135, alpha: 0.85, lw: 2.6, color: "#2E7A6E" },
-      { x, y, r: 7, maxR: 88, alpha: 0.9, lw: 2.2, color: "#B5832F" },
-      { x, y, r: 4, maxR: 48, alpha: 0.8, lw: 1.6, color: "#D9B56A" }
-    );
-    for (let i = 0; i < 18; i++) {
-      const ang = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.28;
-      const spd = 2.2 + Math.random() * 5.2;
+    /* a quiet touch: one soft ink bloom and a few fine gold specks. No rings. */
+    addFluidStroke(x, y, false);
+    for (let i = 0; i < 7; i++) {
+      const ang = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.5;
+      const spd = 0.8 + Math.random() * 1.7;
       fluidBlobs.push({
         x, y,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd,
-        r: 8 + Math.random() * 14,
-        stretch: 1.65,
+        r: 3 + Math.random() * 5,
+        stretch: 1.15,
         angle: ang,
-        swirl: (Math.random() - 0.5) * 0.1,
+        swirl: (Math.random() - 0.5) * 0.04,
         life: 0,
-        maxLife: 34 + Math.random() * 16,
+        maxLife: 22 + Math.random() * 10,
         variant: i % 3,
       });
     }
