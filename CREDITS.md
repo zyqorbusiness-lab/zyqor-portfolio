@@ -709,3 +709,6 @@ Best-4 build #4 (Oct 31 2026): rebuilt in place. Uses the shared CC0 models Roun
 ## Idea sources (skills/unique-concepts)
 
 The idea methods in [`skills/unique-concepts`](skills/unique-concepts/) credit their sources in [`skills/unique-concepts/CREDITS.md`](skills/unique-concepts/CREDITS.md): Fritz Zwicky's morphological box, Brian Eno and Peter Schmidt's Oblique Strategies, Austin Kleon's "Steal Like an Artist", Bob Eberle's SCAMPER, the MIT-licensed scroll-world skill by cyw, WCAG 2.2 contrast, and Sujon Hoque's Master Award system.
+
+## Kairo poster (About section)
+site/kairo/ holds the interactive Kairo character poster (HTML, CSS, JS and six WebP sprites), supplied by the site owner on 2026-12-07. It is shown inside the About section through an iframe. Its test file is test/site.test.mjs.

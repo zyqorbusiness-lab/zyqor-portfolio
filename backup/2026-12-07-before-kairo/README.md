@@ -1,0 +1,1 @@
+Copies of site/index.html and site/m/index.html from commit 88edc37, taken before the About portrait was replaced with the Kairo poster. To restore, copy them back over site/index.html and site/m/index.html. The portrait image assets/img/sujon.webp and sujon-sm.webp were not removed.
