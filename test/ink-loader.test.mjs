@@ -13,7 +13,7 @@ test("both pages load the ink trail and the new loader markup", () => {
     assert.match(h, /class="ld-big"/);
     assert.match(h, /class="ld-role"/);
     assert.doesNotMatch(h, /ld-bar/);
-    assert.doesNotMatch(h, /<iframe[^>]*kairo/i);
+    assert.match(h, /<iframe[^>]*kairo\/embed\.html/);
   }
 });
 
@@ -29,7 +29,11 @@ test("ring cursor is switched off over the About portrait", () => {
   assert.match(rd("fx.css"), /html\.cur-off \.cur,html\.cur-off \.cur-r\{opacity:0!important\}/);
 });
 
-test("KAIRO static figure and 3D intro hooks are untouched", () => {
-  assert.match(rd("index.html"), /kairo-fill\.webp/);
+test("live ZAYCOR scene in About, no stats/ticker/ring, 3D intro hook intact", () => {
+  const e = rd("kairo/embed.html");
+  assert.match(e, />ZAYCOR</);
+  assert.doesNotMatch(e, /KAIRO|magnetic-cursor|marquee-footer/);
+  assert.match(e, /id="patience-pct"/);
+  assert.match(rd("kairo/embed.css"), /\.stats-column/);
   assert.match(rd("index.html"), /id="world"/);
 });

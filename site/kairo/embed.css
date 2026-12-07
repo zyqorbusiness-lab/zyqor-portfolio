@@ -1,0 +1,11 @@
+/* About-portrait embed: character scene only. No scroll, no stats, no ticker, no ring cursor. */
+html,body{height:100%;overflow:hidden}
+.top-bar,.guide-lines,.stats-column{display:none!important}
+.top-bar #sfx-toggle{display:none}
+.poster-shell{height:100%;min-height:0;justify-content:stretch}
+.stage-main{display:block;min-height:0;height:100%;padding:0;overflow:hidden}
+.character-stage{position:absolute;inset:0;height:100%;min-height:0;width:100%}
+.display-title{top:3.5%;font-size:21vw;letter-spacing:-.04em;color:#E9D3A0;text-shadow:0 10px 36px rgba(0,0,0,.4)}
+.cursor-fluid-canvas{width:100%;height:100%}
+.display-title{font-size:19vw}
+.speech-bubble{top:24%;right:3%;max-width:200px;font-size:12px}
