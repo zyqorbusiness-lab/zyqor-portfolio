@@ -283,20 +283,21 @@ html.cur-on.cur-off,html.cur-on.cur-off *{cursor:auto!important}
 .ld-mark{width:58px!important;height:58px!important;border-radius:18px!important;animation:ld-pop .9s cubic-bezier(.19,1,.22,1) both!important}
 .ld-mark svg{width:32px!important;height:32px!important}
 @keyframes ld-pop{from{transform:scale(.4) rotate(-24deg);opacity:0}to{transform:none;opacity:1}}
-.ld-big{display:flex;font:800 clamp(64px,17vw,230px)/.86 var(--sw-font-display);letter-spacing:-.045em;color:#17423C}
-.ld-big span{display:block;overflow:hidden;padding:.04em .05em .3em;margin:-.04em -.05em -.3em;position:relative}
-.ld-big span{animation:ld-rise 1.05s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(.25s + var(--i,0) * .09s)}
-.ld-big span:nth-child(1){--i:0}.ld-big span:nth-child(2){--i:1}.ld-big span:nth-child(3){--i:2}.ld-big span:nth-child(4){--i:3}.ld-big span:nth-child(5){--i:4}
-.ld-big span:nth-child(3){color:#B5832F}
-@keyframes ld-rise{from{transform:translateY(105%) rotate(6deg);opacity:0}to{transform:none;opacity:1}}
-.ld-big span::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,250,235,.4) 50%,transparent 65%);transform:translateX(-120%);animation:ld-sheen 1.6s ease 1.5s both}
-@keyframes ld-sheen{to{transform:translateX(120%)}}
+.ld-mark{display:none!important}
+.ld-big{display:flex;position:relative;font:800 clamp(64px,17vw,230px)/.86 var(--sw-font-display);letter-spacing:-.045em;color:#17423C}
+.ld-big span{display:block;position:relative;overflow:hidden;padding:.04em .05em .3em;margin:-.04em -.05em -.3em;opacity:0;transform-origin:50% 60%;animation:ld-emerge 1.05s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(1.05s + var(--a,0) * .07s)}
+.ld-big span:nth-child(1){--d:-2;--a:2}.ld-big span:nth-child(2){--d:-1;--a:1}.ld-big span:nth-child(3){--d:0;--a:0;color:#B5832F}.ld-big span:nth-child(4){--d:1;--a:1}.ld-big span:nth-child(5){--d:2;--a:2}
+@keyframes ld-emerge{0%{opacity:0;transform:translateX(calc(var(--d) * -.72em)) scale(.05)}35%{opacity:1}100%{opacity:1;transform:none}}
+.ld-fall{position:absolute;left:50%;top:50%;width:.2em;height:.2em;margin:-.1em 0 0 -.1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E9CD8C,#B5832F 70%);box-shadow:0 .04em .12em rgba(181,131,47,.5);z-index:3;pointer-events:none;animation:ld-fall 1.15s cubic-bezier(.55,.05,.9,.4) both,ld-absorb .45s ease 1.05s forwards}
+.ld-fall::after{content:"";position:absolute;left:50%;top:50%;width:100%;height:100%;margin:-50% 0 0 -50%;border-radius:50%;border:2px solid rgba(181,131,47,.7);opacity:0;animation:ld-ring .9s ease-out 1s both}
+@keyframes ld-fall{0%{transform:translateY(-62vh) scale(.7,1.5);opacity:0}12%{opacity:1}86%{transform:translateY(0) scale(.9,1.2)}93%{transform:translateY(.02em) scale(1.5,.6)}100%{transform:none}}
+@keyframes ld-absorb{to{transform:scale(0);opacity:0}}
+@keyframes ld-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
 .ld-role{position:relative;margin-top:1.5em;height:1.4em;width:min(80vw,22em);text-align:center;font:600 12px/1.4 var(--sw-font-body);letter-spacing:.24em;text-transform:uppercase;color:#4D6863}
 .ld-role b{position:absolute;left:0;right:0;top:0;font-weight:600;opacity:0;transform:translateY(60%);animation:ld-role .6s ease both}
-.ld-role b:nth-child(1){animation-delay:.8s}.ld-role b:nth-child(2){animation-delay:1.4s}.ld-role b:nth-child(3){animation-delay:2s}.ld-role b:nth-child(4){animation-delay:2.6s;animation-name:ld-role-last}
+.ld-role b:nth-child(1){animation-delay:1.9s}.ld-role b:nth-child(2){animation-delay:2.35s}.ld-role b:nth-child(3){animation-delay:2.8s}.ld-role b:nth-child(4){animation-delay:3.25s;animation-name:ld-role-last}
 @keyframes ld-role{0%{opacity:0;transform:translateY(60%)}22%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-60%)}}
 @keyframes ld-role-last{0%{opacity:0;transform:translateY(60%)}15%,100%{opacity:1;transform:none}}
-/* pointer glow behind everything, so moving the mouse or finger already does something */
 .ld::before,.ld::after{background-image:radial-gradient(34vmax 34vmax at var(--lx) var(--ly),rgba(217,181,106,.42),transparent 70%)}
 .ld::before{background-position:0 0;background-size:100% 200%}
 .ld::after{background-size:100% 200%;background-position:0 100%}
@@ -304,4 +305,4 @@ html.cur-on.cur-off,html.cur-on.cur-off *{cursor:auto!important}
 .ld-count{bottom:5vh!important}
 .ld-tag{bottom:5.4vh!important}
 .is-mobile .ld-big{font-size:clamp(56px,21vw,120px)}
-@media (prefers-reduced-motion:reduce){.ld-big span,.ld-mark,.ld-big span::after{animation:none!important}.ld-role b{animation:none!important;opacity:0}.ld-role b:nth-child(1){opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ld-big span{animation:none!important;opacity:1}.ld-fall{display:none}.ld-role b{animation:none!important;opacity:0}.ld-role b:nth-child(1){opacity:1;transform:none}}

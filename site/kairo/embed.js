@@ -415,7 +415,7 @@
           life: 0,
           maxLife: 32 + Math.random() * 18,
           kind: Math.random() < 0.38 ? "petal" : "star",
-          color: i % 3 === 0 ? "#9EE3CF" : i % 3 === 1 ? "#F6E3B0" : "#EBC3A4",
+          color: i % 3 === 0 ? "#2E7A6E" : i % 3 === 1 ? "#D9B56A" : "#B5832F",
         });
       }
       if (fluidSparkles.length > 110) fluidSparkles.splice(0, fluidSparkles.length - 110);
@@ -428,9 +428,9 @@
   function spawnFluidSplash(x, y) {
     addFluidStroke(x, y, true);
     fluidRipples.push(
-      { x, y, r: 10, maxR: 135, alpha: 0.85, lw: 2.6, color: "#9EE3CF" },
-      { x, y, r: 7, maxR: 88, alpha: 0.9, lw: 2.2, color: "#E9C98A" },
-      { x, y, r: 4, maxR: 48, alpha: 0.8, lw: 1.6, color: "#F6E3B0" }
+      { x, y, r: 10, maxR: 135, alpha: 0.85, lw: 2.6, color: "#2E7A6E" },
+      { x, y, r: 7, maxR: 88, alpha: 0.9, lw: 2.2, color: "#B5832F" },
+      { x, y, r: 4, maxR: 48, alpha: 0.8, lw: 1.6, color: "#D9B56A" }
     );
     for (let i = 0; i < 18; i++) {
       const ang = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.28;
@@ -582,7 +582,7 @@
     });
   }
 
-  function spawnRipple(clientX, clientY, color = "#A9F2D0") {
+  function spawnRipple(clientX, clientY, color = "#2E7A6E") {
     const rect = fxCanvas.getBoundingClientRect();
     if (!rect.width) return;
     const x = clientX ? clientX - rect.left : rect.width * 0.5;
@@ -597,7 +597,7 @@
     const cy = h * normY;
 
     if (kind === "break") {
-      const palette = ["#E8302A", "#FF483F", "#A9F2D0", "#F6F2EB", "#FFB36B"];
+      const palette = ["#17423C", "#2E7A6E", "#B5832F", "#D9B56A", "#8F6420"];
       for (let i = 0; i < 130; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = 2.8 + Math.random() * 9.5;
@@ -620,10 +620,10 @@
       const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
       const spd = 1.4 + Math.random() * 3.0;
       const color =
-        kind === "sparkle" || kind === "happy" ? (i % 2 === 0 ? "#A9F2D0" : "#FFE17D")
+        kind === "sparkle" || kind === "happy" ? (i % 2 === 0 ? "#2E7A6E" : "#D9B56A")
         : kind === "sweat" ? "#9FE7FF"
-        : kind === "dizzy" ? "#FFE17D"
-        : "#FF847A";
+        : kind === "dizzy" ? "#D9B56A"
+        : "#B5832F";
       particles.push({
         x: cx + (Math.random() - 0.5) * 44,
         y: cy + (Math.random() - 0.5) * 28,
@@ -737,7 +737,7 @@
     lastTime = now;
     const t = now * 0.001;
 
-    // Gradual Patience cool-down when user pauses/stops bothering Kairo
+    // Gradual Patience cool-down when user pauses/stops bothering ZYQOR
     if (!state.isBroken && !isGrabbing && state.patience > 0 && (now - state.lastInteractAt) > 1800) {
       state.patience = Math.max(0, state.patience - dt * 4.5);
       const rounded = Math.round(state.patience);
@@ -813,18 +813,18 @@
       fluidCtx.scale(b.stretch, 1 / Math.sqrt(b.stretch));
       const grad = fluidCtx.createRadialGradient(-rad * 0.25, -rad * 0.25, rad * 0.08, 0, 0, rad);
       if (b.variant === 0) {
-        grad.addColorStop(0, `rgba(128, 218, 196, ${(0.56 * fade).toFixed(3)})`);
-        grad.addColorStop(0.5, `rgba(214, 170, 96, ${(0.44 * fade).toFixed(3)})`);
-        grad.addColorStop(1, "rgba(214, 170, 96, 0)");
+        grad.addColorStop(0, `rgba(23, 66, 60, ${(0.56 * fade).toFixed(3)})`);
+        grad.addColorStop(0.5, `rgba(181, 131, 47, ${(0.44 * fade).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(181, 131, 47, 0)");
       } else if (b.variant === 1) {
-        grad.addColorStop(0, `rgba(255, 236, 200, ${(0.55 * fade).toFixed(3)})`);
-        grad.addColorStop(0.48, `rgba(236, 196, 128, ${(0.45 * fade).toFixed(3)})`);
-        grad.addColorStop(1, "rgba(236, 196, 128, 0)");
+        grad.addColorStop(0, `rgba(217, 181, 106, ${(0.55 * fade).toFixed(3)})`);
+        grad.addColorStop(0.48, `rgba(217, 181, 106, ${(0.45 * fade).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(217, 181, 106, 0)");
       } else {
-        grad.addColorStop(0, `rgba(255, 248, 236, ${(0.62 * fade).toFixed(3)})`);
-        grad.addColorStop(0.45, `rgba(128, 218, 196, ${(0.58 * fade).toFixed(3)})`);
-        grad.addColorStop(0.82, `rgba(214, 170, 96, ${(0.34 * fade).toFixed(3)})`);
-        grad.addColorStop(1, "rgba(17, 15, 14, 0)");
+        grad.addColorStop(0, `rgba(46, 122, 110, ${(0.62 * fade).toFixed(3)})`);
+        grad.addColorStop(0.45, `rgba(23, 66, 60, ${(0.58 * fade).toFixed(3)})`);
+        grad.addColorStop(0.82, `rgba(181, 131, 47, ${(0.34 * fade).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(23, 66, 60, 0)");
       }
       fluidCtx.fillStyle = grad;
       fluidCtx.beginPath();
@@ -856,15 +856,15 @@
         fluidCtx.save();
         fluidCtx.lineCap = "round";
         fluidCtx.lineJoin = "round";
-        fluidCtx.shadowColor = "rgba(236, 196, 128, 0.55)";
+        fluidCtx.shadowColor = "rgba(217, 181, 106, 0.55)";
         fluidCtx.shadowBlur = 16 * p;
-        fluidCtx.strokeStyle = `rgba(236, 196, 128, ${(0.34 * p).toFixed(3)})`;
+        fluidCtx.strokeStyle = `rgba(217, 181, 106, ${(0.34 * p).toFixed(3)})`;
         fluidCtx.lineWidth = Math.max(1.5, b.width * p * 0.72);
         fluidCtx.beginPath(); fluidCtx.moveTo(mx1, my1); fluidCtx.quadraticCurveTo(b.x, b.y, mx2, my2); fluidCtx.stroke();
 
-        fluidCtx.shadowColor = "rgba(128, 218, 196, 0.75)";
+        fluidCtx.shadowColor = "rgba(23, 66, 60, 0.75)";
         fluidCtx.shadowBlur = 8 * p;
-        fluidCtx.strokeStyle = `rgba(128, 218, 196, ${(0.5 * p).toFixed(3)})`;
+        fluidCtx.strokeStyle = `rgba(23, 66, 60, ${(0.5 * p).toFixed(3)})`;
         fluidCtx.lineWidth = Math.max(1.2, b.width * p * 0.28);
         fluidCtx.beginPath(); fluidCtx.moveTo(mx1, my1); fluidCtx.quadraticCurveTo(b.x, b.y, mx2, my2); fluidCtx.stroke();
         fluidCtx.restore();
@@ -938,7 +938,7 @@
       const pulse = 0.5 + 0.5 * Math.sin(t * 2.4 + e.phase);
       ctx.save();
       ctx.globalAlpha = e.alpha * pulse * (0.65 + (state.patience / 100) * 0.5);
-      ctx.fillStyle = state.patience > 60 ? "#FFB36B" : "#A9F2D0";
+      ctx.fillStyle = state.patience > 60 ? "#B5832F" : "#2E7A6E";
       ctx.beginPath();
       ctx.arc(ex, ey, e.r, 0, Math.PI * 2);
       ctx.fill();
@@ -1052,10 +1052,10 @@
       bumpStat(statMood);
     }
 
-    if (state.isBroken) statMood.style.color = "#FF483F";
-    else if (state.patience >= 75) statMood.style.color = "#FF483F";
-    else if (state.patience >= 40 || state.expr === "surprised" || state.expr === "dizzy") statMood.style.color = "#FFB36B";
-    else statMood.style.color = "#A9F2D0";
+    if (state.isBroken) statMood.style.color = "#B5832F";
+    else if (state.patience >= 75) statMood.style.color = "#B5832F";
+    else if (state.patience >= 40 || state.expr === "surprised" || state.expr === "dizzy") statMood.style.color = "#B5832F";
+    else statMood.style.color = "#2E7A6E";
   }
 
   function pickNextExpression(zone) {
@@ -1188,10 +1188,10 @@
     applyZoneImpulse(zone, clientX);
 
     const rippleColor =
-      nextExpr === "grumpy" ? "#FF483F"
-      : nextExpr === "surprised" ? "#FFB36B"
-      : nextExpr === "dizzy" ? "#FFE17D"
-      : "#A9F2D0";
+      nextExpr === "grumpy" ? "#B5832F"
+      : nextExpr === "surprised" ? "#B5832F"
+      : nextExpr === "dizzy" ? "#D9B56A"
+      : "#2E7A6E";
     spawnRipple(clientX, clientY, rippleColor);
 
     const pNormY = zone === "hair" ? 0.24 : zone === "collar" ? 0.56 : 0.36;
@@ -1242,7 +1242,7 @@
     state.lineIndex.dizzy = idx + 1;
     setSpeech(LINES.dizzy[idx]);
     spawnParticles("dizzy", 0.5, 0.25);
-    spawnRipple(clientX, clientY, "#FFE17D");
+    spawnRipple(clientX, clientY, "#D9B56A");
     playTone("dizzy");
     updateUI();
 
@@ -1314,7 +1314,7 @@
     if (magneticCursor) magneticCursor.classList.remove("is-visible");
   });
 
-  // Grab & Stretch directly on Kairo
+  // Grab & Stretch directly on ZYQOR
   let pointerState = null;
 
   function resolveZoneFromTarget(target) {
