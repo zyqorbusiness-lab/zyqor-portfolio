@@ -7,3 +7,5 @@ Portfolio website of Sujon Hoque (Zyqor Studio). Live: https://zyqor-portfolio.v
 - The source zip is on the Releases page.
 
 Run locally: `npm run dev`
+
+Hosted on Vercel from the `main` branch.
