@@ -117,7 +117,7 @@ html.is-dragging .hs-track a{pointer-events:none}
 
 /* tilt + glare */
 .tilt{transform-style:preserve-3d;will-change:transform}
-.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s ease;background:radial-gradient(600px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s ease;background:radial-gradient(600px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 45%)}
 .tilt:hover .glare{opacity:1}
 
 /* dark section expand */
@@ -269,3 +269,39 @@ html.fx-on .cur-reveal.is-in{clip-path:inset(0 0 0 0)}
  .btn .ic,.way .ico .ic,.ft a svg,.is-desktop .nav a:not(.btn)::after{transition:none}
 }
 .at-end .btt.is-on{opacity:0;transform:translateY(16px) scale(.8);pointer-events:none}
+
+/* ink trail canvas (ink.js): sits above the page, never catches the pointer */
+.ink-cv{position:fixed;inset:0;width:100%;height:100%;z-index:301;pointer-events:none}
+/* no ring cursor over the About portrait */
+html.cur-off .cur,html.cur-off .cur-r{opacity:0!important}
+html.cur-on.cur-off,html.cur-on.cur-off *{cursor:auto!important}
+
+/* loader v3: big ZYQOR letters rise in, role words cycle, pointer glow, then the curtain opens */
+.ld{--lx:50%;--ly:50%}
+.ld .ld-glow,.ld::before{will-change:transform}
+.ld-box{gap:clamp(14px,2.6vh,26px)!important}
+.ld-mark{width:58px!important;height:58px!important;border-radius:18px!important;animation:ld-pop .9s cubic-bezier(.19,1,.22,1) both!important}
+.ld-mark svg{width:32px!important;height:32px!important}
+@keyframes ld-pop{from{transform:scale(.4) rotate(-24deg);opacity:0}to{transform:none;opacity:1}}
+.ld-big{display:flex;font:800 clamp(64px,17vw,230px)/.86 var(--sw-font-display);letter-spacing:-.045em;color:#17423C}
+.ld-big span{display:block;overflow:hidden;padding:.04em .05em .3em;margin:-.04em -.05em -.3em;position:relative}
+.ld-big span{animation:ld-rise 1.05s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(.25s + var(--i,0) * .09s)}
+.ld-big span:nth-child(1){--i:0}.ld-big span:nth-child(2){--i:1}.ld-big span:nth-child(3){--i:2}.ld-big span:nth-child(4){--i:3}.ld-big span:nth-child(5){--i:4}
+.ld-big span:nth-child(3){color:#B5832F}
+@keyframes ld-rise{from{transform:translateY(105%) rotate(6deg);opacity:0}to{transform:none;opacity:1}}
+.ld-big span::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,250,235,.4) 50%,transparent 65%);transform:translateX(-120%);animation:ld-sheen 1.6s ease 1.5s both}
+@keyframes ld-sheen{to{transform:translateX(120%)}}
+.ld-role{position:relative;margin-top:1.5em;height:1.4em;width:min(80vw,22em);text-align:center;font:600 12px/1.4 var(--sw-font-body);letter-spacing:.24em;text-transform:uppercase;color:#4D6863}
+.ld-role b{position:absolute;left:0;right:0;top:0;font-weight:600;opacity:0;transform:translateY(60%);animation:ld-role .6s ease both}
+.ld-role b:nth-child(1){animation-delay:.8s}.ld-role b:nth-child(2){animation-delay:1.4s}.ld-role b:nth-child(3){animation-delay:2s}.ld-role b:nth-child(4){animation-delay:2.6s;animation-name:ld-role-last}
+@keyframes ld-role{0%{opacity:0;transform:translateY(60%)}22%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-60%)}}
+@keyframes ld-role-last{0%{opacity:0;transform:translateY(60%)}15%,100%{opacity:1;transform:none}}
+/* pointer glow behind everything, so moving the mouse or finger already does something */
+.ld::before,.ld::after{background-image:radial-gradient(34vmax 34vmax at var(--lx) var(--ly),rgba(217,181,106,.42),transparent 70%)}
+.ld::before{background-position:0 0;background-size:100% 200%}
+.ld::after{background-size:100% 200%;background-position:0 100%}
+.ld-line{height:3px!important;background:linear-gradient(90deg,#17423C,#B5832F 70%,#D9B56A)!important;top:auto!important;bottom:0!important}
+.ld-count{bottom:5vh!important}
+.ld-tag{bottom:5.4vh!important}
+.is-mobile .ld-big{font-size:clamp(56px,21vw,120px)}
+@media (prefers-reduced-motion:reduce){.ld-big span,.ld-mark,.ld-big span::after{animation:none!important}.ld-role b{animation:none!important;opacity:0}.ld-role b:nth-child(1){opacity:1;transform:none}}

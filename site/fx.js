@@ -125,6 +125,7 @@
       if(lbl) rl.innerHTML=(icon?SVG(IC[icon]):'')+'<span>'+lbl+'</span>'; }
     d.addEventListener('pointerover',function(e){
       var dk=!!(e.target.closest&&e.target.closest('.dk'));
+      html.classList.toggle('cur-off',!!(e.target.closest&&e.target.closest('.portrait')));
       cur.classList.toggle('on-dk',dk); ring.classList.toggle('on-dk',dk);
       var t=e.target.closest&&e.target.closest('[data-cursor], a, button, .tilt');
       ring.classList.remove('is-link');

@@ -3,9 +3,9 @@
   var d=document, w=window, root=d.documentElement;
   var reduce=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData=!!(navigator.connection&&navigator.connection.saveData);
-  /* loader: leaves as soon as the hero is ready (min 0.9 s so it never flashes), 4.5 s cap */
+  /* loader: leaves as soon as the hero is ready (min 2.6 s so the intro plays), 4.5 s cap */
   var ld=d.getElementById('ld'), t0=Date.now(), gone=false;
-  function hide(){ if(gone||!ld) return; gone=true; var wait=Math.max(0,(reduce?200:900)-(Date.now()-t0));
+  function hide(){ if(gone||!ld) return; gone=true; var wait=Math.max(0,(reduce?200:2600)-(Date.now()-t0));
     setTimeout(function(){ var rm=function(){ if(ld&&ld.parentNode) ld.parentNode.removeChild(ld); };
       if(w.__zsLoaderOut){ w.__zsLoaderOut(ld,rm); return; }
       ld.classList.add('is-out'); setTimeout(rm,700); },wait); }
