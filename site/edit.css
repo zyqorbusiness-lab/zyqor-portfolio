@@ -1,18 +1,16 @@
 /* ===== Zyqor v3 editorial layer (Oct 27, improvement pass) =====
-   Type: Bricolage Grotesque (display), Fraunces Italic (accent), Manrope (text). Google Fonts, SIL Open Font License 1.1.
+   Type: Bricolage Grotesque (display), Fraunces Italic (accent), Inter Tight (text). Google Fonts, SIL Open Font License 1.1.
    Loaded last on both home pages; Lab demos do not load this file. */
 @font-face{font-family:"Bricolage Grotesque";src:url("assets/font/bricolage-axes.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url("assets/font/bricolage-axes.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url("assets/font/bricolage-axes.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
 @font-face{font-family:"Fraunces";src:url("assets/font/fraunces-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
-@font-face{font-family:"Manrope";src:url("assets/font/manrope-var.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Manrope";src:url("assets/font/manrope-var.woff2") format("woff2");font-weight:500 600;font-style:normal;font-display:swap}
-@font-face{font-family:"Manrope";src:url("assets/font/manrope-var.woff2") format("woff2");font-weight:650 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("assets/font/intertight-normal.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 :root,.sw-root{
  --sw-font-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
- --sw-font-body:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ --sw-font-body:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
  --serif:"Fraunces",Georgia,"Times New Roman",serif;
- --hair:rgba(23,66,60,.18);--ochre:#B5832F;--ochre-d:#8A5F1C;--ivory:#F3EDE1;--pine:#17423C;
+ --hair:rgba(23,66,60,.18);--ochre:#8F6420;--ochre-d:#8A5F1C;--ivory:#F3EDE1;--pine:#17423C;
  --ease:cubic-bezier(.19,1,.22,1)}
 body{font-family:var(--sw-font-body);font-size:17px;letter-spacing:-.003em;font-feature-settings:"kern","liga"}
 
@@ -152,7 +150,7 @@ html:not(.cur-on) .lab-card:hover .lab-shot::before,.lab-card:focus-visible .lab
 .contact.fin .way strong{font:800 clamp(1.2rem,1.7vw,1.6rem)/1.1 var(--sw-font-display)!important;letter-spacing:-.03em;color:#F3EDE1}
 .contact.fin .way small{letter-spacing:.16em!important}
 .is-desktop .contact.fin .way:hover{padding-left:12px!important;background:rgba(243,237,225,.04)!important}
-.is-desktop .contact.fin .way:hover .ico{background:#B5832F!important;border-color:#B5832F;color:#F3EDE1!important}
+.is-desktop .contact.fin .way:hover .ico{background:#8F6420!important;border-color:#8F6420;color:#F3EDE1!important}
 .aur,.aur-css{opacity:.28!important;filter:blur(40px) saturate(.8)}
 .contact.fin::after{display:none}
 .way.em strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal!important;word-break:normal!important}
@@ -166,8 +164,8 @@ html:not(.cur-on) .lab-card:hover .lab-shot::before,.lab-card:focus-visible .lab
 /* ---------- footer wordmark: solid, no gradient ---------- */
 .bigmark-in{font-weight:800!important;letter-spacing:-.07em!important}
 .bigmark-in span{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#F3EDE1!important}
-.bigmark-in span:last-child::after{content:".";color:#B5832F}
-.sprog{background:#B5832F!important}
+.bigmark-in span:last-child::after{content:".";color:#8F6420}
+.sprog{background:#8F6420!important}
 .ft .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
 .ft .ft-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
 .ft .ft-links a{text-decoration:none;border-bottom:1px solid rgba(243,237,225,.25);padding:6px 0;transition:border-color .3s ease}

@@ -415,7 +415,7 @@
           life: 0,
           maxLife: 32 + Math.random() * 18,
           kind: Math.random() < 0.38 ? "petal" : "star",
-          color: i % 3 === 0 ? "#2E7A6E" : i % 3 === 1 ? "#D9B56A" : "#B5832F",
+          color: i % 3 === 0 ? "#2E7A6E" : i % 3 === 1 ? "#D9B56A" : "#8F6420",
         });
       }
       if (fluidSparkles.length > 110) fluidSparkles.splice(0, fluidSparkles.length - 110);
@@ -593,7 +593,7 @@
     const cy = h * normY;
 
     if (kind === "break") {
-      const palette = ["#17423C", "#2E7A6E", "#B5832F", "#D9B56A", "#8F6420"];
+      const palette = ["#17423C", "#2E7A6E", "#8F6420", "#D9B56A", "#8F6420"];
       for (let i = 0; i < 130; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = 2.8 + Math.random() * 9.5;
@@ -619,7 +619,7 @@
         kind === "sparkle" || kind === "happy" ? (i % 2 === 0 ? "#2E7A6E" : "#D9B56A")
         : kind === "sweat" ? "#9FE7FF"
         : kind === "dizzy" ? "#D9B56A"
-        : "#B5832F";
+        : "#8F6420";
       particles.push({
         x: cx + (Math.random() - 0.5) * 44,
         y: cy + (Math.random() - 0.5) * 28,
@@ -934,7 +934,7 @@
       const pulse = 0.5 + 0.5 * Math.sin(t * 2.4 + e.phase);
       ctx.save();
       ctx.globalAlpha = e.alpha * pulse * (0.65 + (state.patience / 100) * 0.5);
-      ctx.fillStyle = state.patience > 60 ? "#B5832F" : "#2E7A6E";
+      ctx.fillStyle = state.patience > 60 ? "#8F6420" : "#2E7A6E";
       ctx.beginPath();
       ctx.arc(ex, ey, e.r, 0, Math.PI * 2);
       ctx.fill();
@@ -1048,9 +1048,9 @@
       bumpStat(statMood);
     }
 
-    if (state.isBroken) statMood.style.color = "#B5832F";
-    else if (state.patience >= 75) statMood.style.color = "#B5832F";
-    else if (state.patience >= 40 || state.expr === "surprised" || state.expr === "dizzy") statMood.style.color = "#B5832F";
+    if (state.isBroken) statMood.style.color = "#8F6420";
+    else if (state.patience >= 75) statMood.style.color = "#8F6420";
+    else if (state.patience >= 40 || state.expr === "surprised" || state.expr === "dizzy") statMood.style.color = "#8F6420";
     else statMood.style.color = "#2E7A6E";
   }
 
@@ -1184,8 +1184,8 @@
     applyZoneImpulse(zone, clientX);
 
     const rippleColor =
-      nextExpr === "grumpy" ? "#B5832F"
-      : nextExpr === "surprised" ? "#B5832F"
+      nextExpr === "grumpy" ? "#8F6420"
+      : nextExpr === "surprised" ? "#8F6420"
       : nextExpr === "dizzy" ? "#D9B56A"
       : "#2E7A6E";
     spawnRipple(clientX, clientY, rippleColor);

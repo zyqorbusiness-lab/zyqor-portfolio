@@ -1,11 +1,10 @@
 /* Zyqor Studio - Process + Services pages, light phone build. No smooth-scroll lib, no GSAP. */
 @font-face{font-family:"Bricolage Grotesque";src:url(/assets/font/bricolage-axes.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url(/assets/font/bricolage-axes.woff2) format("woff2");font-weight:600 700;font-display:swap}
-@font-face{font-family:"Manrope";src:url(/assets/font/manrope-var.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Manrope";src:url(/assets/font/manrope-var.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("/assets/font/intertight-normal.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Fraunces";src:url(/assets/font/fraunces-italic.woff2) format("woff2");font-style:italic;font-weight:300 700;font-display:swap}
-:root{--ivory:#F3EDE1;--paper:#FBF8F2;--pine:#17423C;--ochre:#B5832F;--ochre-d:#8A5F1C;--gold:#D9B56A;--ink:#17423C;--muted:#4A6A64;--hair:rgba(23,66,60,.16);--hair-2:rgba(23,66,60,.08);
---fd:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--fb:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--fs:"Fraunces",Georgia,serif;--ease:cubic-bezier(.19,1,.22,1);--g:20px}
+:root{--ivory:#F3EDE1;--paper:#FBF8F2;--pine:#17423C;--ochre:#8F6420;--ochre-d:#8A5F1C;--gold:#D9B56A;--ink:#17423C;--muted:#4A6A64;--hair:rgba(23,66,60,.16);--hair-2:rgba(23,66,60,.08);
+--fd:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--fb:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--fs:"Fraunces",Georgia,serif;--ease:cubic-bezier(.19,1,.22,1);--g:20px}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--ivory);color:var(--ink);-webkit-text-size-adjust:100%}
 body{margin:0;font:400 16px/1.6 var(--fb);overflow-x:hidden}
@@ -29,7 +28,7 @@ em{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.02em
 .kicker .idx{font-family:var(--fs);font-style:italic;letter-spacing:0;text-transform:none;font-size:14px;font-weight:400;color:var(--ochre-d)}
 .lead{font-size:17px;line-height:1.5;color:var(--muted)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font:700 12px/1 var(--fb);background:rgba(23,66,60,.07)}
-.chip--ochre{background:rgba(181,131,47,.16);color:var(--ochre-d)}.chip--pine{background:var(--pine);color:var(--ivory)}
+.chip--ochre{background:rgba(143,98,32,.16);color:var(--ochre-d)}.chip--pine{background:var(--pine);color:var(--ivory)}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 18px;border-radius:999px;background:var(--pine);color:var(--ivory);text-decoration:none;font:700 15px/1.2 var(--fb);min-height:52px}
 .btn svg{width:18px;height:18px;flex:none}
 .btn:active{background:var(--ochre)}
@@ -212,7 +211,7 @@ em{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.02em
 .glance a em{grid-row:1/3;grid-column:2;align-self:center;font:700 13px/1 var(--fb);color:var(--ochre-d);font-style:normal}
 .start{display:grid;gap:12px;margin-top:22px;counter-reset:st}
 .start>div{border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px var(--hair);padding:18px}
-.start>div::before{counter-increment:st;content:"0" counter(st);font:800 40px/1 var(--fd);color:rgba(181,131,47,.4)}
+.start>div::before{counter-increment:st;content:"0" counter(st);font:800 40px/1 var(--fd);color:rgba(143,98,32,.4)}
 .start h3{font-size:21px;margin:8px 0 6px}
 .start p{color:var(--muted);font-size:14.5px}
 /* reveal (light) */

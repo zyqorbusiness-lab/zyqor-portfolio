@@ -1,7 +1,7 @@
 # Zyqor liquid glass v1
 
 One shared glass material for every Zyqor Studio screen. Frosted, refractive, light-catching surfaces in the spirit of
-2025-era "liquid glass" UI, tuned to the Ivory #F3EDE1 / Pine #17423C / Ochre #B5832F shell and tinting itself per Lab demo.
+2025-era "liquid glass" UI, tuned to the Ivory #F3EDE1 / Pine #17423C / Ochre #8F6420 shell and tinting itself per Lab demo.
 
 ## Files
 | file | what | size |

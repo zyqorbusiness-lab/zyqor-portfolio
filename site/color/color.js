@@ -63,11 +63,11 @@ const icon = id => $("#ic-" + id).innerHTML;
 
 /* ================= themes: scroll-driven colour ================= */
 const THEMES = {
-  ivory: { bg: "#F3EDE1", ink: "#17423C", acc: "#B5832F", dark: 0 },
+  ivory: { bg: "#F3EDE1", ink: "#17423C", acc: "#8F6420", dark: 0 },
   ivory2: { bg: "#EEE6D6", ink: "#17423C", acc: "#8F6420", dark: 0 },
   paper: { bg: "#FAF6EE", ink: "#17423C", acc: "#8F6420", dark: 0 },
   pine: { bg: "#17423C", ink: "#F3EDE1", acc: "#D9B56A", dark: 1 },
-  ochre: { bg: "#B5832F", ink: "#17423C", acc: "#F3EDE1", dark: 0 },
+  ochre: { bg: "#8F6420", ink: "#17423C", acc: "#F3EDE1", dark: 0 },
 };
 const mix = (hex, a) => { const [r, g, b] = hex2rgb(hex); return `rgba(${r},${g},${b},${a})`; };
 let curTheme = "";
@@ -241,7 +241,7 @@ function wheel() {
 /* ================= 02 proportion ================= */
 function proportion() {
   const mock = $("#mock"), bar = $("#bar"), cap = $("#barCap"), ver = $("#verdict"), pick = $("#propPal");
-  const pals = [{ slug: "studio", brand: "Zyqor Studio", palette: ["#F3EDE1", "#17423C", "#B5832F"] }, ...CONCEPTS.filter(c => ["stride", "signal", "volt", "dew", "volta"].includes(c.slug))];
+  const pals = [{ slug: "studio", brand: "Zyqor Studio", palette: ["#F3EDE1", "#17423C", "#8F6420"] }, ...CONCEPTS.filter(c => ["stride", "signal", "volt", "dew", "volta"].includes(c.slug))];
   let pal = pals[0].palette, preset = "good";
   const V = {
     good: ["Calm, and it looks expensive.", "The ground does the work, the ink carries the words, and the accent is the first thing your eye finds: the button."],
@@ -323,11 +323,11 @@ function contrast() {
   });
   upd();
   // matrix of the studio's own pairs
-  const pairs = [["#17423C", "#F3EDE1", "Pine on Ivory"], ["#B5832F", "#F3EDE1", "Ochre on Ivory"], ["#8F6420", "#F3EDE1", "Dark ochre on Ivory"], ["#F3EDE1", "#17423C", "Ivory on Pine"], ["#D9B56A", "#17423C", "Gold on Pine"], ["#17423C", "#B5832F", "Pine on Ochre"]];
+  const pairs = [["#17423C", "#F3EDE1", "Pine on Ivory"], ["#8F6420", "#F3EDE1", "Ochre on Ivory"], ["#8F6420", "#F3EDE1", "Dark ochre on Ivory"], ["#F3EDE1", "#17423C", "Ivory on Pine"], ["#D9B56A", "#17423C", "Gold on Pine"], ["#17423C", "#8F6420", "Pine on Ochre"]];
   const verdict = r => r >= 7 ? "AAA, any size" : r >= 4.5 ? "AA, any size" : r >= 3 ? "Large type and UI only" : "Decoration only";
   $("#mx").innerHTML = pairs.map(([f, b, l]) => { const r = ratio(f, b); return `<button type="button" class="mxb" data-f="${f}" data-b="${b}" style="background:${b};color:${f}" aria-label="Load ${l} into the checker"><b>${fmt(r)}</b><span>${l}<br>${verdict(r)}</span></button>`; }).join("");
   $$("#mx .mxb").forEach(b => b.addEventListener("click", () => { fg = b.dataset.f; bg = b.dataset.b; upd(); }));
-  $("#mxO").textContent = fmt(ratio("#B5832F", "#F3EDE1")) + ":1"; $("#mxOd").textContent = fmt(ratio("#8F6420", "#F3EDE1")) + ":1";
+  $("#mxO").textContent = fmt(ratio("#8F6420", "#F3EDE1")) + ":1"; $("#mxOd").textContent = fmt(ratio("#8F6420", "#F3EDE1")) + ":1";
 }
 
 /* ================= 04 temperature ================= */
@@ -433,7 +433,7 @@ function generator() {
   const sw = $("#genSw"), code = $("#gpCode"), chk = $("#gpChk"), card = $("#gpCard"), btn = $("#gpB");
   const ROLES = ["Ground · 60", "Ink · 30", "Accent · 10"];
   const OFF = { comp: [180], split: [150, 210], tri: [120, 240], ana: [35, -35] };
-  let mode = "comp", locks = [false, false, false], pal = ["#F3EDE1", "#17423C", "#B5832F"];
+  let mode = "comp", locks = [false, false, false], pal = ["#F3EDE1", "#17423C", "#8F6420"];
   const rnd = (a, b) => a + Math.random() * (b - a);
   const noPurple = h => { h = ((h % 360) + 360) % 360; return (h > 262 && h < 352) ? (h < 305 ? 250 : 12) : h; }; // house rule: no purple, violet or magenta (OKLCH hue 262-352)
   sw.innerHTML = ROLES.map((r, i) => `<div class="gs" data-i="${i}"><div class="gs-top"><span>${r}</span><button class="gs-lock" type="button" aria-pressed="false" aria-label="Lock ${r.split(" ")[0]}">${icon("lock")}</button></div><div><button class="gs-hex" type="button" aria-label="Copy"><span></span>${icon("copy")}</button><div class="gs-meta"></div></div></div>`).join("");

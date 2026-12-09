@@ -6,7 +6,7 @@
   var cv=d.createElement('canvas'); cv.className='ink-cv'; cv.setAttribute('aria-hidden','true'); d.body.appendChild(cv);
   var cx=cv.getContext('2d'); if(!cx) return;
   var W=0,H=0,dpr=1,blobs=[],run=false,lx=null,ly=null,hue=0,root=d.documentElement,ldOn=!!d.getElementById('ld');
-  var PAL=[[217,181,106],[181,131,47],[31,108,97],[217,181,106]];
+  var PAL=[[217,181,106],[143,98,32],[31,108,97],[217,181,106]];
   function size(){ dpr=Math.min(w.devicePixelRatio||1,1.5); W=w.innerWidth; H=w.innerHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cx.setTransform(dpr,0,0,dpr,0,0); }
   size(); w.addEventListener('resize',size);
   function add(x,y,v){

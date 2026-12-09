@@ -47,8 +47,8 @@ h2{font-size:var(--fs-display)!important}
 .lead{font-size:var(--fs-lead)}
 
 /* ---------- AA fixes (measured 2026-12-05, palette.mjs + explicit pairs) ----------
-   #B5832F on ivory is 2.88:1 (FAIL even for non-text). Small text, focus rings
-   and leader lines move to deep ochre #8A5F1C (4.82:1). Large display ochre
+   Brand gold is #8F6420 (4.49:1 on ivory). Small text, focus rings
+   and leader lines use deep ochre #8A5F1C (4.82:1). Large display ochre
    (h2 em already uses deep via edit.css) is unchanged. Dark sections keep
    ivory focus (9.58:1 on pine). */
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.lab-card:focus-visible,.way:focus-visible{outline-color:var(--ochre-deep)!important}
@@ -142,17 +142,17 @@ html.js-motion .v5-fan.is-in a{opacity:1}
 .contact.fin .v5-smoke i{position:absolute;border-radius:50%;filter:blur(38px);background:radial-gradient(circle,rgba(217,181,106,.28),transparent 68%)}
 .contact.fin .v5-smoke i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-14vw}
 .contact.fin .v5-smoke i:nth-child(2){width:38vw;height:38vw;right:-6vw;bottom:-16vw;background:radial-gradient(circle,rgba(243,237,225,.16),transparent 68%)}
-.contact.fin .v5-smoke i:nth-child(3){width:26vw;height:26vw;left:44vw;top:38%;background:radial-gradient(circle,rgba(181,131,47,.22),transparent 68%)}
+.contact.fin .v5-smoke i:nth-child(3){width:26vw;height:26vw;left:44vw;top:38%;background:radial-gradient(circle,rgba(143,98,32,.22),transparent 68%)}
 .contact.fin .wrap{position:relative;z-index:1}
 .v5-scent{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
 .v5-scent button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,237,225,.35);
   background:transparent;color:#F3EDE1;font:600 .86rem/1 var(--sw-font-body);cursor:pointer}
-.v5-scent button[aria-pressed="true"]{background:#B5832F;border-color:#B5832F;color:#F3EDE1}
+.v5-scent button[aria-pressed="true"]{background:#8F6420;border-color:#8F6420;color:#F3EDE1}
 .v5-scent button:focus-visible{outline:3px solid #F3EDE1;outline-offset:3px}
 .contact.fin[data-scent="wa"] .way.wa,.contact.fin[data-scent="em"] .way.em,.contact.fin[data-scent="ig"] .way.ig{
   background:rgba(217,181,106,.14)!important}
 .contact.fin[data-scent="wa"] .way.wa .ico,.contact.fin[data-scent="em"] .way.em .ico,.contact.fin[data-scent="ig"] .way.ig .ico{
-  background:#B5832F!important;border-color:#B5832F;color:#F3EDE1!important}
+  background:#8F6420!important;border-color:#8F6420;color:#F3EDE1!important}
 @media (prefers-reduced-motion:no-preference){
   .contact.fin .v5-smoke i{animation:v5-smoke-drift 22s ease-in-out infinite alternate}
   .contact.fin .v5-smoke i:nth-child(2){animation-duration:28s}

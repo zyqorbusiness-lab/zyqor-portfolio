@@ -8,7 +8,7 @@
    Tokens (set on any ancestor, all optional):
      --lg-tint   surface colour   default: var(--c1) on Lab pages, else Ivory #F3EDE1
      --lg-ink    shadow/depth     default: var(--c2), else Pine #17423C
-     --lg-accent CTA tint         default: var(--c3), else Ochre #B5832F
+     --lg-accent CTA tint         default: var(--c3), else Ochre #8F6420
      --lg-alpha  tint strength (%)   --lg-blur (px)   --lg-sat (%)
    The material owns background, backdrop-filter and box-shadow (marked !important so it
    wins over older page rules); layout, padding, colour and type stay the page's own.
@@ -60,7 +60,7 @@
 }
 /* tinted CTA glass: accent pushed dark enough that ivory text stays AA (>= 4.5:1) */
 .lg--accent{
- --_t:color-mix(in srgb,var(--lg-accent,var(--c3,#B5832F)) 70%,#1d1307);
+ --_t:color-mix(in srgb,var(--lg-accent,var(--c3,#8F6420)) 70%,#1d1307);
  --_al:var(--lg-alpha-accent,93%);
  --_spec:rgba(255,236,200,calc(.42*var(--lg-hl)));
  --_rim:rgba(255,240,210,.62);--_edge:rgba(255,230,190,.22);
@@ -101,7 +101,7 @@
 .lg--dark.lg-rim::after{opacity:.45}
 
 /* keyboard focus reads on any backdrop */
-.lg:focus-visible{outline:2px solid var(--lg-accent,var(--c3,#B5832F));outline-offset:3px}
+.lg:focus-visible{outline:2px solid var(--lg-accent,var(--c3,#8F6420));outline-offset:3px}
 
 /* ---------- phone / coarse pointer: lighter material, no refraction, no pointer work ---------- */
 html.lg-lite .lg,html[data-build="m"] .lg{

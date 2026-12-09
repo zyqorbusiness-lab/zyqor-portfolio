@@ -2,16 +2,14 @@
 @font-face{font-family:"Bricolage Grotesque";src:url("../assets/font/bricolage-axes.woff2") format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url("../assets/font/bricolage-axes.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url("../assets/font/bricolage-axes.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Manrope";src:url("../assets/font/manrope-var.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Manrope";src:url("../assets/font/manrope-var.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Manrope";src:url("../assets/font/manrope-var.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("../assets/font/intertight-normal.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Fraunces";src:url("../assets/font/fraunces-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
 :root{
-  --ivory:#F3EDE1;--paper:#FAF6EE;--pine:#17423C;--pine-2:#0F2F2A;--ochre:#B5832F;--ochre-d:#8F6420;--gold:#D9B56A;
-  --bg:#F3EDE1;--ink:#17423C;--acc:#B5832F;--mut:rgba(23,66,60,.66);--line:rgba(23,66,60,.16);
-  --f-d:"Bricolage Grotesque","Manrope",system-ui,sans-serif;
-  --f-b:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ivory:#F3EDE1;--paper:#FAF6EE;--pine:#17423C;--pine-2:#0F2F2A;--ochre:#8F6420;--ochre-d:#8F6420;--gold:#D9B56A;
+  --bg:#F3EDE1;--ink:#17423C;--acc:#8F6420;--mut:rgba(23,66,60,.66);--line:rgba(23,66,60,.16);
+  --f-d:"Bricolage Grotesque","Inter Tight",system-ui,sans-serif;
+  --f-b:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-s:"Fraunces",Georgia,"Times New Roman",serif;
   --ease:cubic-bezier(.19,1,.22,1);--ease-io:cubic-bezier(.77,0,.18,1);
   --pad:clamp(20px,4.2vw,64px);--max:1320px;--r:22px;
@@ -147,7 +145,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 /* ---------- 60 30 10 ---------- */
 .prop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);margin-top:48px;align-items:center}
-.mock{--dom:#F3EDE1;--sec:#17423C;--acc:#B5832F;position:relative;aspect-ratio:16/11;border-radius:var(--r);background:var(--dom);overflow:hidden;box-shadow:0 50px 100px -50px rgba(23,66,60,.55),0 0 0 1px var(--line);transition:background-color .7s var(--ease)}
+.mock{--dom:#F3EDE1;--sec:#17423C;--acc:#8F6420;position:relative;aspect-ratio:16/11;border-radius:var(--r);background:var(--dom);overflow:hidden;box-shadow:0 50px 100px -50px rgba(23,66,60,.55),0 0 0 1px var(--line);transition:background-color .7s var(--ease)}
 .mock *{transition:background-color .7s var(--ease),color .7s var(--ease),border-color .7s var(--ease)}
 .mk-nav{position:absolute;left:4%;right:4%;top:5%;height:7%;display:flex;align-items:center;justify-content:space-between}
 .mk-logo{width:13%;height:42%;border-radius:4px;background:var(--sec)}
