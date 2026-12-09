@@ -1,0 +1,16 @@
+{
+  "title": "Side Table 01",
+  "author": "James Ray Cock",
+  "author_url": "https://polyhaven.com/all?a=James%20Ray%20Cock",
+  "source_url": "https://polyhaven.com/a/side_table_01",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "\"Side Table 01\" by James Ray Cock, Poly Haven (https://polyhaven.com/a/side_table_01), CC0 1.0 (courtesy credit; no attribution required)",
+  "changes": [
+    "4K source, meshopt + WebP",
+    "2026-11-15: phone variant (-ph.glb / -m.glb / -m.webp; 1024px webp textures, reduced geometry, meshopt) added for the phone build; the -hd/-d file and desktop rendering are unchanged."
+  ],
+  "downloaded": "2026-10-27",
+  "file": "table-d.glb",
+  "credit_written_by": "credits backfill 2026-10-28 (work/beast/credits/backfill)"
+}

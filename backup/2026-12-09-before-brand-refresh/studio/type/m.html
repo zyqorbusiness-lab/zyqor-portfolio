@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- desktop -> full build (./). ?m=1 keeps this page. -->
+<script>(function(){if(/[?&]m=1/.test(location.search))return;var c=matchMedia('(hover: none) and (pointer: coarse)').matches,w=innerWidth||screen.width,h=innerHeight||screen.height;if(w>860&&!(c&&h>w))location.replace('./'+location.search+location.hash);})();</script>
+<title>Type Specimen &middot; How Zyqor Studio sets type</title>
+<meta name="description" content="A working type specimen from Zyqor Studio: the seven free typefaces the studio builds with, live variable-font axes, five tested pairings set as real layouts, a type tester and the rules we set type by.">
+<meta name="theme-color" content="#F1ECE2">
+<meta property="og:title" content="Type Specimen &middot; Zyqor Studio">
+<meta property="og:description" content="Seven typefaces, five tested pairings, one set of rules. A live specimen from Zyqor Studio.">
+<meta property="og:image" content="https://zyqor-portfolio.vercel.app/studio/type/poster.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/font/bricolage-axes.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="m.css">
+<!-- paste just before   <link rel="canonical" href="https://zyqor-portfolio.vercel.app/studio/type/">
+<meta property="og:url" content="https://zyqor-portfolio.vercel.app/studio/type/">
+</head> -->
+<link rel="stylesheet" href="../../assets/glass/liquid-glass.css"><link rel="stylesheet" href="../../assets/glass/glass-pages.css">
+<script type="application/json" id="lg-map">{".bar > .pill": "lg lg-pill lg-rim", ".bar > nav": "lg lg-pill lg-rim", ".seg": "lg lg-seg", ".tabs": "lg lg-seg", ".btn:not(.btn--ghost)": "lg lg-btn lg--ink", ".btn--ghost": "lg lg-btn"}</script>
+<script src="../../assets/glass/liquid-glass.js" defer></script>
+</head>
+<body data-build="m">
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar"><a class="pill" href="../../m/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Zyqor Studio</a><span class="tag"><i></i>Type specimen</span></header>
+<main id="main">
+<noscript><p style="padding:90px 24px 0;font:600 15px/1.4 system-ui,sans-serif">The specimens, tester and live rules need JavaScript. The pairings below still show every face.</p></noscript>
+
+<section class="hero" id="top" aria-label="Variable type specimen">
+  <div class="h-meta">
+    <div class="lbl lbl--mute">Zyqor Studio<b>Type specimen &middot; No. 02</b></div>
+    <div class="lbl lbl--mute">Axes<b id="axRead">opsz 96 &middot; wdth 92 &middot; wght 620</b></div>
+  </div>
+  <div class="h-stage" id="hStage">
+    <div class="h-lines" id="hLines" aria-hidden="true"><i></i><i></i><i></i><i class="base"></i><i></i></div>
+    <h1 class="h-word" id="hWord" aria-label="Rhythm">Rhythm</h1>
+  </div>
+  <div class="h-ctl" role="group" aria-label="Variable font axes, Bricolage Grotesque">
+    <div class="rng"><label for="aW">Weight</label><input id="aW" type="range" min="200" max="800" value="620" step="1"><output for="aW" id="oW">620</output></div>
+    <div class="rng"><label for="aS">Width</label><input id="aS" type="range" min="75" max="100" value="92" step="0.5"><output for="aS" id="oS">92</output></div>
+    <div class="rng"><label for="aO">Optical</label><input id="aO" type="range" min="12" max="96" value="96" step="1"><output for="aO" id="oO">96</output></div>
+  </div>
+  <p class="h-intro" data-rv>Type is the first thing a client reads and the last thing they notice. This is the shelf Zyqor Studio builds with: <em>seven free faces</em>, five tested pairings and the rules we set them by.</p>
+</section>
+
+<section class="sec" id="shelf">
+  <div class="sec-head"><span class="no">01 / 05</span><h2 data-rv>The <em>shelf</em></h2><p>Seven typefaces, free for commercial work and self-hosted. Tap one to open its specimen.</p></div>
+  <ul class="shelf" id="shelfList"></ul>
+</section>
+
+<section class="sec" id="specimens">
+  <div class="sec-head"><span class="no">02 / 05</span><h2 data-rv>The <em>specimens</em></h2><p>Glyphs, a size waterfall, the weight run and a setting note. One open at a time; tap a glyph to highlight it.</p></div>
+  <div id="specList"></div>
+</section>
+
+<section class="sec" id="pairings">
+  <div class="sec-head"><span class="no">03 / 05</span><h2 data-rv>Pair<em>ings</em></h2><p>Five pairings tested on real layouts. The brands are fictional concepts.</p></div>
+  <div class="pairs">
+<article class="pc" data-rv>
+  <span class="tag"><i></i>Concept</span>
+  <div class="stage"><div class="p1">
+    <div class="top"><b>Brask</b><span>Field Kettle 02 &middot; Steel / Ash</span></div>
+    <h3>Boils in four minutes. <span>Weighs 610&nbsp;g.</span></h3>
+    <div class="spec"><div><b>0.9 L</b>Capacity, to the line</div><div><b>18/8</b>Steel body, no coating</div><div><b>4:10</b>Minutes to boil at 1,800&nbsp;W</div></div>
+    <div class="row"><span>Brask is a fictional brand.</span><a href="#pairings" tabindex="-1" aria-hidden="true">Reserve</a></div>
+  </div></div>
+  <div class="pc-cap"><div><b>Product launch &mdash; Archivo 800 + Manrope</b><span>Archivo&rsquo;s tight apertures hold together at 70&nbsp;px; Manrope&rsquo;s open counters keep the 12&nbsp;px spec lines readable. Two grotesks, one hot and one cool.</span></div><span class="no">P/01</span></div>
+</article>
+
+<article class="pc" data-rv="2">
+  <span class="tag"><i></i>Concept</span>
+  <div class="stage"><div class="p2">
+    <div class="m-h"><small>Kokum &amp; Co. &middot; Kolkata</small><h3>Monsoon <i>menu</i></h3><p>Served from the first rain until Durga Puja</p></div>
+    <ul>
+      <li><b>Gondhoraj chicken</b><em>420</em><span>Charred thigh, kaffir-lime leaf, mustard oil, burnt lime</span></li>
+      <li><b>Kosha mangsho bao</b><em>380</em><span>Slow mutton, steamed bun, pickled shallot</span></li>
+      <li><b>Kochu pata bhapa</b><em>340</em><span>Taro leaf, poppy seed paste, green chilli, banana leaf</span></li>
+      <li><b>Aam-kasundi salad</b><em>290</em><span>Raw mango, mustard, puffed rice, coriander</span></li>
+      <li><b>Nolen gur panna cotta</b><em>260</em><span>Date-palm jaggery, sea salt, roasted sesame</span></li>
+    </ul>
+  </div></div>
+  <div class="pc-cap"><div><b>Restaurant menu &mdash; Fraunces (Soft, opsz 144) + Inter Tight</b><span>Fraunces at full softness reads warm and hand-made without going twee; Inter Tight does the small factual work. Prices use the text face&rsquo;s figures so they line up.</span></div><span class="no">P/02</span></div>
+</article>
+
+<article class="pc" data-rv>
+  <span class="tag"><i></i>Concept</span>
+  <div class="stage"><div class="p3">
+    <div class="k"><span>Margin Quarterly &middot; Issue 07</span><span>Essay</span></div>
+    <div><h3>The quiet grid is the <i>loud</i> one.</h3><p class="deck">Why the best-looking pages spend most of their effort on things you never notice.</p><p class="by">Words: Margin desk &middot; 9 min</p></div>
+    <div class="body"><p>Open any page you trust and measure it. The margins are wider than they need to be, the columns narrower, the headline smaller than your first instinct. None of it is an accident.</p><p>A grid is a promise to the reader that the next thing will be where they expect it. Keep that promise and you can afford one surprise per spread.</p><p>Break it every few inches and the surprise stops working.</p></div>
+  </div></div>
+  <div class="pc-cap"><div><b>Magazine opener &mdash; Instrument Serif + Manrope</b><span>A narrow serif buys editorial weight in very little width, so the headline sits in two lines; a neutral grotesk keeps the deck, byline and body out of its way.</span></div><span class="no">P/03</span></div>
+</article>
+
+<article class="pc" data-rv>
+  <span class="tag"><i></i>Concept</span>
+  <div class="stage"><div class="p4"><div class="phone" role="img" aria-label="A concept transit app screen listing train times"><div class="scr">
+    <div class="st"><span>07:36</span><span>5G</span></div>
+    <div class="hd"><small>Tide &middot; Line 1 northbound</small><h3>Rabindra Sarobar</h3></div>
+    <div class="nx"><b>07:42</b><span>Next train<br>platform 2, 6 min</span></div>
+    <ol>
+      <li><b>07:49</b><span>Dakshineswar</span><em>13 min</em></li>
+      <li><b>07:57</b><span>Dum Dum</span><em>21 min</em></li>
+      <li><b>08:04</b><span>Noapara</span><em>28 min</em></li>
+      <li><b>08:11</b><span>Dakshineswar</span><em>35 min</em></li>
+    </ol>
+  </div></div></div></div>
+  <div class="pc-cap"><div><b>App screen &mdash; Bricolage Grotesque (wdth 78) + Manrope tabular</b><span>Narrow Bricolage fits long station names on one line; Manrope&rsquo;s tabular figures keep every time in a column, so nothing jitters when the board updates.</span></div><span class="no">P/04</span></div>
+</article>
+
+<article class="pc" data-rv="2">
+  <span class="tag"><i></i>Concept</span>
+  <div class="stage"><div class="p5">
+    <div class="t"><span>Jatra Type Night</span><span>Free entry &middot; RSVP</span></div>
+    <h3>Letters <i>after dark</i></h3>
+    <div class="f"><div><small>Date</small>14.11</div><div><small>Doors</small>19:30</div><div><small>Venue</small>Studio 3, Salt Lake</div></div>
+  </div></div>
+  <div class="pc-cap"><div><b>Event poster &mdash; Fraunces 880 / 200 + Bricolage (wdth 75)</b><span>Fraunces&rsquo;s wedge serifs carry drama at poster size, and swinging from 880 to 200 inside one family gives contrast without a third face. Condensed Bricolage stacks the facts.</span></div><span class="no">P/05</span></div>
+</article>
+</div>
+</section>
+
+<section class="sec" id="tester">
+  <div class="sec-head"><span class="no">04 / 05</span><h2 data-rv>Try <em>your</em> words</h2><p>Tap the headline to type. Pick a pairing and a size.</p></div>
+  <div class="t-box">
+    <div class="t-ctl">
+      <label class="sr" for="tPair">Pairing</label>
+      <select id="tPair"><option value="0">Bricolage Grotesque / Manrope</option><option value="1">Fraunces / Inter Tight</option><option value="2">Instrument Serif / Manrope</option><option value="3">Bricolage / Manrope</option><option value="4">Fraunces / Bricolage</option></select>
+      <div class="rng"><label for="tS">Size</label><input id="tS" type="range" min="24" max="84" value="48" step="1"><output for="tS" id="otS">48px</output></div>
+    </div>
+    <div class="t-prev">
+      <h3 class="t-h" id="tH" contenteditable="true" spellcheck="false" aria-label="Headline preview, editable">Your brand name, set properly.</h3>
+      <p class="t-p" id="tP" contenteditable="true" spellcheck="false" aria-label="Body text preview, editable">Set in the pairing&rsquo;s text face at 16&nbsp;px. Tap here and type your own copy to see how the two faces sit together.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rules">
+  <div class="sec-head"><span class="no">05 / 05</span><h2 data-rv>House <em>rules</em></h2><p>Three rules that make a page feel typeset rather than typed.</p></div>
+  <div class="rules">
+    <div class="rule" data-rv>
+      <h3><small>Rule 1 &middot; Scale</small>One ratio, every size</h3>
+      <div class="seg" role="group" aria-label="Scale ratio" id="ratio"><button type="button" data-r="1.2" aria-pressed="false">1.200</button><button type="button" data-r="1.25" aria-pressed="true">1.250</button><button type="button" data-r="1.333" aria-pressed="false">1.333</button><button type="button" data-r="1.5" aria-pressed="false">1.500</button></div>
+      <div class="scale" id="scale" aria-label="Type scale preview"></div>
+      <p class="n">Every size comes from 16&nbsp;px times one ratio. Random sizes are the fastest way to make a page look template-made.</p>
+    </div>
+    <div class="rule" data-rv>
+      <h3><small>Rule 2 &middot; Measure</small>A comfortable line</h3>
+      <div class="measure"><div class="ruler" id="mRuler" data-lo="35" data-hi="45"><div class="zone" id="mZone"><span>35&ndash;45</span></div></div>
+      <p id="mText">Long lines lose the eye on the return; short ones break the sentence into a stutter. On a phone the screen sets the measure, so we size body copy to land near 40 characters and keep it there.</p></div>
+      <div class="rng"><label for="mW">Width</label><input id="mW" type="range" min="40" max="100" value="100" step="1"><output for="mW" id="omW"></output></div>
+      <p class="n">Line now: <span class="cnt" id="mCnt">40</span> characters. Phones read best at 35&ndash;45; on wide screens we cap paragraphs at 60&ndash;75.</p>
+    </div>
+    <div class="rule" data-rv>
+      <h3><small>Rule 3 &middot; Numbers</small>Tabular in tables</h3>
+      <div class="nums">
+        <table class="pn"><caption>Proportional</caption><tbody><tr><td>Mon</td><td>1,111.10</td></tr><tr><td>Tue</td><td>8,048.00</td></tr><tr><td>Wed</td><td>711.71</td></tr></tbody></table>
+        <table class="tn"><caption>Tabular</caption><tbody><tr><td>Mon</td><td>1,111.10</td></tr><tr><td>Tue</td><td>8,048.00</td></tr><tr><td>Wed</td><td>711.71</td></tr></tbody></table>
+      </div>
+      <div class="frac"><div><small>Fractions off</small>1/2 cup</div><div><small>Fractions on</small><span class="on">1/2 cup</span></div></div>
+      <p class="n">Prices, timetables and scores get tabular figures so the columns hold still. All set in Manrope.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot" id="credits">
+  <h2 data-rv>Every face here is <em>free</em> to use, and every one is credited.</h2>
+  <ul class="cred"><li><b>Bricolage Grotesque</b><span>Mathieu Triay, the Bricolage Grotesque Project<br><span class="mut">Variable: opsz 12&ndash;96, wdth 75&ndash;100, wght 200&ndash;800. Downloaded from Google Fonts.</span></span><span><span class="mut">SIL Open Font License 1.1</span></span></li>
+<li><b>Fraunces</b><span>Phaedra Charles and Flavia Zimbardi, Undercase Type<br><span class="mut">Variable: opsz 9&ndash;144, wght 100&ndash;900, SOFT, WONK. Downloaded from Google Fonts.</span></span><span><span class="mut">SIL Open Font License 1.1</span></span></li>
+<li><b>Manrope</b><span>Mikhail Sharanda<br><span class="mut">Variable: wght 200&ndash;800. Downloaded from Google Fonts.</span></span><span><a href="https://fonts.google.com/specimen/Manrope" target="_blank" rel="noopener">fonts.google.com/specimen/Manrope</a><br><span class="mut">SIL Open Font License 1.1 (free for personal and commercial use)</span></span></li>
+<li><b>Archivo</b><span>Omnibus-Type<br><span class="mut">Variable: wght 100&ndash;900, wdth 62&ndash;125. Downloaded from Google Fonts.</span></span><span><a href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener">fonts.google.com/specimen/Archivo</a><br><span class="mut">SIL Open Font License 1.1</span></span></li>
+<li><b>Playfair Display</b><span>Claus Eggers S&oslash;rensen<br><span class="mut">Variable: wght 400&ndash;900. Downloaded from Google Fonts.</span></span><span><a href="https://fonts.google.com/specimen/Playfair+Display" target="_blank" rel="noopener">fonts.google.com/specimen/Playfair+Display</a><br><span class="mut">SIL Open Font License 1.1</span></span></li>
+<li><b>Inter Tight</b><span>Rasmus Andersson<br><span class="mut">Variable: wght 100&ndash;900. Downloaded from Google Fonts.</span></span><span><a href="https://fonts.google.com/specimen/Inter+Tight" target="_blank" rel="noopener">fonts.google.com/specimen/Inter+Tight</a><br><span class="mut">SIL Open Font License 1.1</span></span></li>
+<li><b>Instrument Serif</b><span>Rodrigo Fuenzalida and Jordan Egstad, Instrument<br><span class="mut">Regular and Italic. Downloaded from Google Fonts.</span></span><span><span class="mut">SIL Open Font License 1.1</span></span></li>
+  <li><b>Code and layout</b><span>Zyqor Studio. Self-hosted woff2, subset to Latin, no ad trackers or third-party scripts. Usage stats are optional and off until you tap Allow.<br><span class="mut">No photographs or illustrations are used on this page: everything here is type.</span></span><span>Brask, Kokum &amp; Co., Margin Quarterly, Tide and Jatra Type Night are fictional brands made for these pairings. <span class="mut">No client work is shown.</span></span></li>
+  </ul>
+  <div class="foot-b"><span>Zyqor Studio &middot; Type specimen &middot; Studio notes No. 02</span><a class="btn" href="../../m/#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to Zyqor Studio</a></div>
+</footer>
+<script src="type.js" defer></script>
+<script>window.ZAN_SECTIONS=["top", "shelf", "specimens", "pairings", "tester", "rules"];</script>
+<script src="../../assets/analytics.js" defer></script>
+</body>
+</html>

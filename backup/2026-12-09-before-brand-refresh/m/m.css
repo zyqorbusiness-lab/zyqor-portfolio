@@ -1,0 +1,65 @@
+/* phone build overrides */
+body{font-size:16px}
+.hd{padding:12px 16px}
+.hd.is-solid{padding:10px 16px}
+.nav a:not(.btn){display:none}
+.nav .btn{min-height:38px;padding:0 14px;font-size:.84rem}
+.sec{padding:72px 0}
+.wrap{padding:0 20px}
+h2{font-size:2.2rem}
+.sec-head{margin-bottom:36px}
+.mproj{padding:34px 0;border-top:1px solid var(--line)}
+.mproj .phone{position:relative;right:auto;bottom:auto;width:62%;max-width:240px;margin:0 auto}
+.mproj .thumb{display:flex;gap:10px;align-items:center;margin:18px auto 0;width:max-content;max-width:100%;font-size:.78rem;color:var(--mut)}
+.mproj .thumb img{width:72px;height:45px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.mproj .info{margin-top:26px}
+.mproj .info h3{font-size:1.9rem}
+.mproj .info .btn{width:100%;justify-content:center}
+.cases{grid-template-columns:1fr;gap:16px}
+.about{grid-template-columns:1fr;gap:30px}
+.portrait{max-width:300px;margin:0 auto;width:100%}
+.steps{grid-template-columns:1fr;gap:10px;margin-top:24px}
+.step{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start;padding:16px}
+.step h4{margin:0 0 4px}
+.step .ic{grid-row:span 2}
+.price{grid-template-columns:1fr;padding:34px 24px;border-radius:24px;gap:24px}
+.price .side{width:100%}
+.price .btn{width:100%;justify-content:center}
+.contact h2{font-size:2.7rem}
+.ways{grid-template-columns:1fr;gap:12px;margin-top:30px}
+.way{padding:16px}
+.sw-copy{width:auto!important;right:20px}
+
+.hd:not(.is-solid) .nav{padding:4px}
+.hd:not(.is-solid) .logo{padding:4px 12px 4px 4px}
+.sw-copy__title{font-size:clamp(1.7rem,7.4vw,2.3rem)!important}
+
+.sw-stage{transform:translateY(-12vh)}
+.sw-copylayer::before{height:58%!important;background:linear-gradient(0deg,var(--sw-bg) 34%,color-mix(in srgb,var(--sw-bg) 82%,transparent) 62%,transparent 100%)!important}
+.sw-copy__eyebrow{color:#8F6420!important}
+.sw-copy__num{display:inline-block;color:#3A332A!important;background:rgba(243,237,225,.78);padding:3px 9px;border-radius:999px}
+
+.contact.fin .ways{grid-template-columns:1fr}
+.is-mobile .sw-gal>.mproj .info{margin-top:20px}
+.is-mobile .sw-gal>.mproj .info p{font-size:.95rem}
+.way.em strong{font-size:.9rem;letter-spacing:-.01em;overflow-wrap:normal}
+
+/* audit fix (a073e146): the fixed 'scroll to fly' hint sat on top of the hero CTAs on 360-390px phones; the hero copy already invites the scroll */
+.sw-hint{display:none!important}
+
+/* Best concepts button (phone): a 40px round star button left of "Start a project"; the word "Best" shows from 421px up */
+html body .hd .nav a.nav-best{display:inline-flex;justify-content:center;width:40px;min-height:40px;padding:0;font-size:.84rem}
+.nav-best span{display:none}
+@media (min-width:421px){html body .hd .nav a.nav-best{width:auto;padding:0 12px}.nav-best span{display:inline}}
+
+/* Phone section menu (audit fix 2026-11-10): desktop nav links are hidden on this build, so the header gets a 40px round menu button with anchor links; panel links override the .nav a:not(.btn) hide rule */
+.m-menu{position:relative}
+.m-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:40px;min-height:40px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.m-menu>summary::-webkit-details-marker{display:none}
+.m-menu>summary:hover{color:var(--teal)}
+.nav .m-menu .m-menu-panel{position:absolute;left:0;top:calc(100% + 10px);display:grid;min-width:180px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(24,18,8,.16);z-index:80}
+.nav .m-menu .m-menu-panel a{display:block;padding:10px 14px;border-radius:10px;font-size:.95rem;color:var(--ink);text-decoration:none}
+.nav .m-menu .m-menu-panel a:hover{background:var(--bg);color:var(--teal)}
+
+/* Anchor offset (2026-11-10): land section jumps below the fixed header on the phone build */
+[id]{scroll-margin-top:84px}

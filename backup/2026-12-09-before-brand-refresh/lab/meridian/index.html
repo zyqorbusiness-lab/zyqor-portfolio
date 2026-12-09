@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){if(/[?&]desktop=1/.test(location.search))return;var c=matchMedia('(hover: none) and (pointer: coarse)').matches,w=innerWidth||screen.width,h=innerHeight||screen.height;if(w<=860||(c&&h>w))location.replace('m.html'+location.search+location.hash);})();</script>
+<title>Meridian &middot; Concept 02 &middot; Zyqor Lab</title>
+<meta name="description" content="Meridian is a fictional automatic watch: a design concept by Zyqor Studio (giant type behind the product, a travelling object, an image-in-text headline).">
+<meta name="theme-color" content="#EFE8D8">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/font/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../../vendor/three/three.module.min.js">
+<link rel="stylesheet" href="../_kit/lab.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
+<!-- liquid glass: demo body (helper 4f5eb13e) -->
+<link rel="stylesheet" href="../../assets/glass/liquid-glass.css">
+<script type="application/json" id="lg-map">{".mnav": "lg lg-pill lg-rim", ".mode": "lg lg-pill lg-btn"}</script>
+<script src="../../assets/glass/liquid-glass.js" defer></script>
+<link rel="canonical" href="https://zyqor-portfolio.vercel.app/lab/meridian/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zyqor Studio">
+<meta property="og:title" content="Meridian &middot; Concept 02 &middot; Zyqor Lab">
+<meta property="og:description" content="Meridian is a fictional automatic watch: a design concept by Zyqor Studio (giant type behind the product, a travelling object, an image-in-text headline).">
+<meta property="og:url" content="https://zyqor-portfolio.vercel.app/lab/meridian/">
+<meta property="og:image" content="https://zyqor-portfolio.vercel.app/lab/meridian/poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" media="only screen and (max-width: 640px)" href="https://zyqor-portfolio.vercel.app/lab/meridian/m.html">
+</head>
+<body data-slug="meridian">
+<div class="cursor" aria-hidden="true"><span></span></div>
+<canvas class="gl" aria-hidden="true" data-nogl="self"></canvas>
+<main id="main">
+<section class="hero" aria-label="Meridian Automatic">
+  <img class="mer-poster" src="../../assets/lab/meridian/hero-poster.webp" width="900" height="900" alt="The Meridian Automatic: a steel dress watch with a fluted bezel, sunburst green dial and tan leather strap (concept)" decoding="async" fetchpriority="high">
+  <span class="mer-prog" aria-hidden="true"></span>
+  <nav class="mnav" aria-label="Concept site navigation"><a href="#" data-noop class="on">Collection</a><a href="#" data-noop>Calibre</a><a href="#" data-noop>Atelier</a><a href="#" data-noop>Journal</a></nav>
+  <h1 class="giant"><span class="sr">Meridian Automatic, a concept watch</span><span class="gw" aria-hidden="true"><span class="ls"><span>M</span></span><span class="ls"><span>E</span></span><span class="ls"><span>R</span></span><span class="ls"><span>I</span></span><span class="ls"><span>D</span></span><span class="ls"><span>I</span></span><span class="ls"><span>A</span></span><span class="ls"><span>N</span></span></span></h1>
+  <div class="h-left ui">
+    <p class="eyebrow"><span class="ln"></span>The Meridian Automatic</p>
+    <h2 class="h-title">Made to be<br><span class="it">passed down.</span></h2>
+    <p class="h-copy">A 41 mm automatic with a 72-hour reserve, a sunburst dial and a seconds hand that steps eight times a second.</p>
+    <div class="h-cta"><a href="#specs" class="pill pill-a mag" data-cur="Explore">Explore the watch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#kept" class="pill pill-g mag" data-cur="View">Book a viewing</a></div>
+  </div>
+  <div class="h-right ui">
+    <div class="vrow"><p class="vlab">Choose a dial</p><button type="button" class="mode mag" aria-pressed="false" aria-label="Lume mode: see the dial glow in the dark" data-cur="Lume"><span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><i class="mk-g"></i></span><span class="ml">Lume off</span></button></div>
+    <div class="vcs" role="group" aria-label="Dial variants"><button type="button" class="vc on" data-i="0" aria-pressed="true"><span class="vd" style="--d1:#2E6B52;--d2:#1F4D3A"><i></i></span><span class="vt"><small>01</small><b>Forest</b><em>Sunburst green, tan leather</em></span></button><button type="button" class="vc" data-i="1" aria-pressed="false"><span class="vd" style="--d1:#1D4A42;--d2:#0F2D29"><i></i></span><span class="vt"><small>02</small><b>Nocturne</b><em>Midnight green, sand stitch</em></span></button><button type="button" class="vc" data-i="2" aria-pressed="false"><span class="vd" style="--d1:#EFE2C2;--d2:#D8C49A"><i></i></span><span class="vt"><small>03</small><b>Solstice</b><em>Sand dial, forest leather</em></span></button></div>
+  </div>
+  <p class="h-hint ui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg><span>Drag to turn the watch</span></p>
+  <a class="cue ui" href="#specs" aria-label="Scroll to the specifications"><span>Scroll</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</section>
+
+<section class="specs" id="specs" aria-label="Specifications">
+  <div class="sp-panel ui">
+    <p class="eyebrow" data-rv="up"><span class="ln"></span>Calibre ZQ-28</p>
+    <h2 data-rv="up" data-rv-d="1">Engineered in<br>quiet detail.</h2>
+    <ul class="sp-list"><li class="sr-row" data-rv="right" data-rv-d="1"><span>Calibre</span><b>ZQ-28</b><small>automatic, in-house concept</small></li><li class="sr-row" data-rv="right" data-rv-d="2"><span>Power reserve</span><b class="cnt" data-to="72">72</b><small>hours</small></li><li class="sr-row" data-rv="right" data-rv-d="3"><span>Frequency</span><b class="cnt" data-to="28800">28,800</b><small>vibrations per hour</small></li><li class="sr-row" data-rv="right" data-rv-d="4"><span>Water resistance</span><b class="cnt" data-to="100">100</b><small>metres</small></li><li class="sr-row" data-rv="right" data-rv-d="5"><span>Case</span><b class="cnt" data-to="41">41</b><small>mm, polished steel</small></li><li class="sr-row" data-rv="right" data-rv-d="6"><span>Crystal</span><b>Sapphire</b><small>domed, anti-reflective</small></li></ul>
+  </div>
+</section>
+
+<section class="macro" aria-label="Dial close-up">
+  <div class="mc-in ui">
+    <p class="eyebrow" data-rv="up"><span class="ln"></span>Up close</p>
+    <h2 data-rv="up" data-rv-d="1">Every second,<br><span class="it">accounted for.</span></h2>
+    <p class="mc-copy" data-rv="up" data-rv-d="2">Twelve applied indices, a hand-brushed chapter ring and a sweep that moves in eight small steps every second.</p>
+    <p class="clock" data-rv="up" data-rv-d="3" aria-label="Current time"><span class="ck-h">00</span><i>:</i><span class="ck-m">00</span><i>:</i><span class="ck-s">00</span><small>your local time</small></p>
+  </div>
+</section>
+
+<section class="boxs" aria-label="Presentation case">
+  <div class="bx-in ui">
+    <p class="eyebrow" data-rv="up"><span class="ln"></span>The case</p>
+    <h2 data-rv="up" data-rv-d="1">Arrives the way<br>it is meant to stay.</h2>
+    <p class="bx-copy" data-rv="up" data-rv-d="2">A forest felt case with a cream pillow, made to keep the watch on a shelf, in a drawer, for the next fifty years.</p>
+    <ul class="bx-pts" data-rv="up" data-rv-d="3"><li>Felt-lined case</li><li>Spare strap</li><li>Two-year concept warranty card</li></ul>
+  </div>
+</section>
+
+<section class="kept" id="kept" aria-label="Closing">
+  <h2 class="kh"><span class="kw" data-rv="up">Time</span><span class="mini" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="mi-c" cx="50" cy="50" r="46"/><circle class="mi-d" cx="50" cy="50" r="38"/><line x1="50" y1="16" x2="50" y2="24" transform="rotate(0 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="21" transform="rotate(30 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="21" transform="rotate(60 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="24" transform="rotate(90 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="21" transform="rotate(120 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="21" transform="rotate(150 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="24" transform="rotate(180 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="21" transform="rotate(210 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="21" transform="rotate(240 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="24" transform="rotate(270 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="21" transform="rotate(300 50 50)" class="mi-i"/><line x1="50" y1="16" x2="50" y2="21" transform="rotate(330 50 50)" class="mi-i"/><line class="mi-h" x1="50" y1="50" x2="50" y2="31"/><line class="mi-m" x1="50" y1="50" x2="50" y2="22"/><line class="mi-s" x1="50" y1="56" x2="50" y2="18"/><circle cx="50" cy="50" r="3" class="mi-cap"/></svg></span><br><span class="kw" data-rv="up" data-rv-d="2">well</span> <span class="kw kw2" data-rv="up" data-rv-d="3">kept.</span></h2>
+  <div class="k-row" data-rv="up" data-rv-d="4">
+    <p>Private viewings by appointment. This is a concept, so nothing is booked and no watch is sold.</p>
+    <div class="k-cta"><button type="button" class="pill pill-a mag book" data-cur="Book">Request a viewing <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a href="#main" class="pill pill-g mag" data-cur="Top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
+    <p class="toast" role="status" aria-live="polite"></p>
+  </div>
+  <p class="mer-attr" data-rv="up" data-rv-d="5">3D watch model: <a href="https://sketchfab.com/3d-models/wrist-watch-88a72f698eda415d8217de52c86a650a" rel="noopener" target="_blank">&ldquo;Wrist watch&rdquo;</a> by <a href="https://sketchfab.com/a.aazhgirevich" rel="noopener" target="_blank">a.aazhgirevich</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>, modified by Zyqor Studio (logo and dial text removed, new materials and dial print).</p>
+</section>
+</main>
+<template id="credits">
+  <li>Code and design: Zyqor Studio (MIT licence for the code).</li>
+  <li>Watch model: "Wrist watch" by a.aazhgirevich, <a href="https://sketchfab.com/3d-models/wrist-watch-88a72f698eda415d8217de52c86a650a" rel="noopener" target="_blank">sketchfab.com/3d-models/wrist-watch-88a72f698eda415d8217de52c86a650a</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>. Changed by Zyqor Studio: maker logo and dial text removed, re-scaled, hands re-set to 12, meshes optimised (meshopt), new materials and a new printed dial.</li>
+  <li>Strap leather surface: "Leather Red 02" by Rob Tuytel, Poly Haven, CC0 (normal and roughness maps, recoloured in code).</li>
+  <li>Made in code for this concept: the printed Meridian dial, the engraved caseback, the lume glow, the light sweep on the crystal and the presentation case.</li>
+  <li>Studio lighting: "Studio Small 09" HDRI by Sergej Majboroda, Poly Haven, CC0.</li>
+  <li>Fonts: Anton by Vernon Adams, Inter Tight by Rasmus Andersson et al. and Instrument Serif by Rodrigo Fuenzalida and Jordan Egstad, SIL Open Font License 1.1.</li>
+  <li>Meridian, the calibre name and every spec on this page are fictional. The watch is not a real product and no maker is implied.</li>
+</template>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../vendor/lenis.min.js" defer></script>
+<script src="../../assets/analytics.js" defer></script>
+<script type="module" src="../_kit/chrome.js"></script>
+<script type="module" src="app.js"></script>
+<script>window.ZAN_SECTIONS=["specs", "kept"];</script>
+</body>
+</html>

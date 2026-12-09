@@ -1,0 +1,16 @@
+{
+  "title": "Poly Wool Herringbone",
+  "author": "colormass, Rico Cilliers",
+  "author_url": "https://polyhaven.com/all?a=colormass",
+  "source_url": "https://polyhaven.com/a/poly_wool_herringbone",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "\"Poly Wool Herringbone\" by colormass, Rico Cilliers, Poly Haven (https://polyhaven.com/a/poly_wool_herringbone), CC0 1.0 (courtesy credit; no attribution required)",
+  "changes": [
+    "colour, normal and roughness maps, WebP",
+    "2026-11-15: phone variant (-ph.glb / -m.glb / -m.webp; 1024px webp textures, reduced geometry, meshopt) added for the phone build; the -hd/-d file and desktop rendering are unchanged."
+  ],
+  "downloaded": "2026-10-27",
+  "file": "rugw_nor-d.webp",
+  "credit_written_by": "credits backfill 2026-10-28 (work/beast/credits/backfill)"
+}

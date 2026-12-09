@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-build="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- desktop -> heavy build (./). ?m=1 keeps this page on a laptop. -->
+<script>(function(){if(/[?&]m=1/.test(location.search))return;var c=matchMedia('(hover: none) and (pointer: coarse)').matches,w=innerWidth||screen.width,h=innerHeight||screen.height;if(w>860&&!(c&&h>w))location.replace('./'+location.search+location.hash);})();</script>
+<title>Fumée &middot; Scent, in motion &middot; Zyqor Lab concept</title>
+<meta name="description" content="Fumée is a fictional perfume house: a motion design concept by Zyqor Studio, with a WebGL smoke field, pinned scroll sequences, kinetic type and a liquid transition between three scents.">
+<meta name="theme-color" content="#EFE6DA">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/lab/fumee/cormorantgaramond-500i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/font/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../_kit/lab.css">
+<link rel="stylesheet" href="m.css">
+<!-- liquid glass: demo body (helper 4f5eb13e) -->
+<link rel="stylesheet" href="../../assets/glass/liquid-glass.css">
+<script type="application/json" id="lg-map">{".btn-solid": "lg lg-btn lg--ink", ".btn-ghost": "lg lg-btn", ".arrow": "lg lg-round lg-btn"}</script>
+<script src="../../assets/glass/liquid-glass.js" defer></script>
+<link rel="canonical" href="https://zyqor-portfolio.vercel.app/lab/fumee/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zyqor Studio">
+<meta property="og:title" content="Fumée &middot; Scent, in motion &middot; Zyqor Lab concept">
+<meta property="og:description" content="Fumée is a fictional perfume house: a motion design concept by Zyqor Studio, with a WebGL smoke field, pinned scroll sequences, kinetic type and a liquid transition between three scents.">
+<meta property="og:url" content="https://zyqor-portfolio.vercel.app/lab/fumee/m.html">
+<meta property="og:image" content="https://zyqor-portfolio.vercel.app/lab/fumee/poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-slug="fumee">
+<div class="m-loader" aria-hidden="true"><p class="ld-word"><span class="c" style="--i:0">F</span><span class="c" style="--i:1">u</span><span class="c" style="--i:2">m</span><span class="c" style="--i:3">é</span><span class="c" style="--i:4">e</span></p></div>
+<div class="m-smoke" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <a class="brand-mark" href="#top" aria-label="Fumée">Fumée</a>
+    <figure class="hero-flacon"><span class="plume" aria-hidden="true"><i></i><i></i><i></i></span><img src="../../assets/lab/fumee/bottle-m.webp" alt="An aqua glass perfume flask with a gilt stopper" width="448" height="820" fetchpriority="high"></figure>
+    <h1 class="hero-title"><span class="ht-a"><span class="c" style="--i:0">S</span><span class="c" style="--i:1">c</span><span class="c" style="--i:2">e</span><span class="c" style="--i:3">n</span><span class="c" style="--i:4">t</span><span class="c" style="--i:5">,</span></span><span class="ht-b"><span class="c" style="--i:6">i</span><span class="c" style="--i:7">n</span> <span class="c" style="--i:8">m</span><span class="c" style="--i:9">o</span><span class="c" style="--i:10">t</span><span class="c" style="--i:11">i</span><span class="c" style="--i:12">o</span><span class="c" style="--i:13">n</span><span class="c acc" style="--i:14">.</span></span></h1>
+    <p class="hero-copy">Three eaux de parfum built on one idea: a fragrance is not an object, it is a movement.</p>
+    <a class="btn btn-solid" href="#collection"><span>Discover the three</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </section>
+
+  <section class="manifesto" aria-labelledby="mfT">
+    <p class="eyebrow"><span class="ln"></span>Manifesto</p>
+    <h2 id="mfT" class="mf-text" data-words>We bottle what moves. The warmth rising off a split fig. A thread of smoke leaving a cone. A jasmine that only opens after dark.</h2>
+  </section>
+
+  <section class="collection" id="collection" aria-labelledby="colT">
+    <div class="col-head"><p class="eyebrow"><span class="ln"></span>The collection</p><h2 id="colT" class="col-title">Three trails</h2></div>
+    <ol class="m-rail" aria-live="polite">
+      <li class="mc" id="m-fig">
+        <figure class="mc-img"><img src="../../assets/lab/fumee/fig-m.webp" alt="Figs, whole and cut open" width="720" height="960" ></figure>
+        <p class="cs-no">No. 01 <span>/ 03</span></p>
+        <h3 class="cs-name">Figue Noire</h3>
+        <p class="cs-line">A split fig left on warm wood at the end of August.</p>
+        <dl class="cs-notes"><div><dt>Top</dt><dd>Fig leaf, bergamot</dd></div><div><dt>Heart</dt><dd>Fig milk, cassis bud</dd></div><div><dt>Base</dt><dd>Cedar, soft musk</dd></div></dl>
+      </li><li class="mc" id="m-incense">
+        <figure class="mc-img"><img src="../../assets/lab/fumee/incense-m.webp" alt="Incense sticks smoking at a temple" width="720" height="960" loading="lazy"></figure>
+        <p class="cs-no">No. 02 <span>/ 03</span></p>
+        <h3 class="cs-name">Encens Clair</h3>
+        <p class="cs-line">One cone of incense, a window open, the room going quiet.</p>
+        <dl class="cs-notes"><div><dt>Top</dt><dd>Pink pepper, elemi</dd></div><div><dt>Heart</dt><dd>Frankincense, iris</dd></div><div><dt>Base</dt><dd>Labdanum, papyrus</dd></div></dl>
+      </li><li class="mc" id="m-jasmine">
+        <figure class="mc-img"><img src="../../assets/lab/fumee/jasmine-m.webp" alt="White jasmine flowers among leaves" width="720" height="960" loading="lazy"></figure>
+        <p class="cs-no">No. 03 <span>/ 03</span></p>
+        <h3 class="cs-name">Jasmin de Nuit</h3>
+        <p class="cs-line">The flower that waits for dark before it says anything.</p>
+        <dl class="cs-notes"><div><dt>Top</dt><dd>Neroli, green tea</dd></div><div><dt>Heart</dt><dd>Night jasmine, tuberose</dd></div><div><dt>Base</dt><dd>Benzoin, ambrette</dd></div></dl>
+      </li>
+    </ol>
+    <div class="dots" role="group" aria-label="Choose a scent"><button class="dot" type="button" data-go="0" aria-label="Show No. 01, Figue Noire" aria-current="true"><span>01</span></button><button class="dot" type="button" data-go="1" aria-label="Show No. 02, Encens Clair"><span>02</span></button><button class="dot" type="button" data-go="2" aria-label="Show No. 03, Jasmin de Nuit"><span>03</span></button></div>
+  </section>
+
+  <section class="notes" id="notes" aria-labelledby="ntT">
+    <p class="eyebrow"><span class="ln"></span>How a trail is built</p>
+    <h2 id="ntT" class="nt-title">Top, heart, base. Then the part that follows you out of the room.</h2>
+    <article class="nt-card" data-rv><span class="nt-k">I</span><h3>Top</h3><p>The first ten minutes. Bergamot, pink pepper, neroli.</p><img src="../../assets/lab/fumee/figs-m.webp" alt="Fresh purple figs, one cut open" width="720" height="960" loading="lazy"></article>
+    <article class="nt-card nt-card--dark" data-rv><span class="nt-k">II</span><h3>Heart</h3><p>The hours in between. Fig milk, frankincense, night jasmine.</p></article>
+    <article class="nt-card" data-rv><span class="nt-k">III</span><h3>Base</h3><p>What is still there at midnight. Cedar, labdanum, benzoin.</p><img src="../../assets/lab/fumee/stick-m.webp" alt="A burning incense stick with a curl of smoke" width="720" height="960" loading="lazy"></article>
+    <article class="nt-card nt-card--accent" data-rv><span class="nt-k">IV</span><h3>Sillage</h3><p>The trail a perfume leaves behind you. We design for it first.</p></article>
+  </section>
+
+  <section class="flacon-sec" id="flacon" aria-labelledby="flH">
+    <p class="eyebrow"><span class="ln"></span>The flacon</p>
+    <h2 id="flH" class="fl-title">Heavy glass, one gesture.</h2>
+    <div class="fl-art"><svg class="flacon" viewBox="0 0 400 560" role="img" aria-labelledby="flT">
+ <title id="flT">Technical drawing of the Fumée flacon: a heavy rectangular glass bottle with rounded shoulders and a tall cylindrical cap.</title>
+ <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <path class="dr" d="M150 40 h100 a8 8 0 0 1 8 8 v110 a8 8 0 0 1 -8 8 h-100 a8 8 0 0 1 -8 -8 v-110 a8 8 0 0 1 8 -8z"/>
+  <path class="dr" d="M150 70 h100 M150 140 h100"/>
+  <path class="dr" d="M172 166 v26 h56 v-26"/>
+  <path class="dr" d="M96 216 q0 -24 24 -24 h160 q24 0 24 24 v272 q0 28 -28 28 h-152 q-28 0 -28 -28z"/>
+  <path class="dr" d="M118 232 q0 -14 14 -14 h136 q14 0 14 14 v246 q0 16 -16 16 h-132 q-16 0 -16 -16z"/>
+  <path class="dr" d="M126 330 c40 -14 108 14 148 0"/>
+  <path class="dr dim" d="M70 192 v324 M64 192 h12 M64 516 h12"/>
+  <path class="dr dim" d="M96 540 h208 M96 534 v12 M304 534 v12"/>
+  <path class="dr dim" d="M330 40 v126 M324 40 h12 M324 166 h12"/>
+  <path class="dr dim" d="M282 300 l52 -40 h36"/>
+  <path class="dr dim" d="M258 104 l70 -50 h36"/>
+ </g>
+ <g class="lbl" fill="currentColor">
+  <text x="52" y="358" transform="rotate(-90 52 358)">132 mm</text>
+  <text x="200" y="556" text-anchor="middle">104 mm</text>
+  <text x="342" y="108">58</text>
+  <text x="340" y="254">8 mm base</text>
+  <text x="338" y="48">brass cap</text>
+ </g>
+</svg></div>
+    <ul class="fl-specs">
+      <li><b>50 ml</b><span>Eau de parfum, 18% concentration</span></li>
+      <li><b>8 mm</b><span>Solid glass base that holds the light</span></li>
+      <li><b>Brass</b><span>Brushed cap, weighted to close with a click</span></li>
+      <li><b>Refill</b><span>Unscrews at the neck. Keep the bottle</span></li>
+    </ul>
+    <p class="fl-note">Specs of a fictional product, drawn for this concept.</p>
+  </section>
+
+  <section class="cta" aria-labelledby="ctaT">
+    <p class="eyebrow"><span class="ln"></span>Leave a trail</p>
+    <h2 id="ctaT" class="cta-title" data-rv>Find the one that follows you.</h2>
+    <a class="btn btn-solid" href="#" data-concept><span>Request a sample</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="cta-toast" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<template id="credits">
+  <li>Code, design, shaders and the flacon drawing: Zyqor Studio (MIT licence for the code). "Fumée" and its three scents are fictional.</li>
+  <li>Photos, all from Wikimedia Commons (cropped, resized and converted to WebP): <a href="https://commons.wikimedia.org/wiki/File:Perfume_Bottle_MET_DP242904.jpg" target="_blank" rel="noopener">glass perfume bottle</a>, The Metropolitan Museum of Art, CC0 (background removed); <a href="https://commons.wikimedia.org/wiki/File:Ficus_carica_whole_fruits_and_fruit_cut_open.jpg" target="_blank" rel="noopener">figs, whole and cut open</a> by Garitzko, public domain; <a href="https://commons.wikimedia.org/wiki/File:Smoke_of_incenses_Sri_Dalada_Maligawa.jpg" target="_blank" rel="noopener">smoke of incense, Sri Dalada Maligawa</a> by Bergentroll, CC0; <a href="https://commons.wikimedia.org/wiki/File:Jasminum_sambac_is_a_species_of_Jasmine_native_to_tropical_asia.jpg" target="_blank" rel="noopener">Jasminum sambac flowers</a> by Sathiyaraj Durai, CC0; <a href="https://commons.wikimedia.org/wiki/File:Fresh_figs.jpg" target="_blank" rel="noopener">fresh figs</a> by Fumikas Sagisavas, CC0; <a href="https://commons.wikimedia.org/wiki/File:A_burning_incense_stick_at_the_Songshan_Ciyou_Temple_2019-04-27.jpg" target="_blank" rel="noopener">a burning incense stick at the Songshan Ciyou Temple</a> by Mori / Office of the President (Taiwan), <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>.</li>
+  <li>Fonts: Cormorant Garamond by Christian Thalmann and Manrope by Mikhail Sharanda, both SIL Open Font License 1.1, self-hosted.</li>
+  <li>Animation: GSAP 3.15 with ScrollTrigger and SplitText (GreenSock standard licence), Lenis smooth scroll (MIT), three.js r170 (MIT).</li>
+</template>
+<script src="../../assets/analytics.js" defer></script>
+<script type="module" src="../_kit/chrome.js"></script>
+<script type="module" src="m.js"></script>
+<script>window.ZAN_SECTIONS=["top", "collection", "notes", "flacon"];</script>
+</body>
+</html>

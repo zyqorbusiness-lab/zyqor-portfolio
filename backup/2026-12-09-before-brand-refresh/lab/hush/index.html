@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){if(/[?&]desktop=1/.test(location.search))return;var c=matchMedia('(hover: none) and (pointer: coarse)').matches,w=innerWidth||screen.width,h=innerHeight||screen.height;if(w<=860||(c&&h>w))location.replace('m.html'+location.search+location.hash);})();</script>
+<title>Hush One &middot; Concept 03 &middot; Zyqor Lab</title>
+<meta name="description" content="Hush One is a fictional pair of noise-cancelling headphones: a design concept by Zyqor Studio (3D scroll spin, exploded view, feature callouts).">
+<meta name="theme-color" content="#E7ECEF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/font/bricolage-axes.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../../vendor/three/three.module.min.js">
+<link rel="stylesheet" href="../_kit/lab.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
+<!-- liquid glass: demo body (helper 4f5eb13e) -->
+<link rel="stylesheet" href="../../assets/glass/liquid-glass.css">
+<script type="application/json" id="lg-map">{".hnav": "lg lg-pill lg-rim", ".seg": "lg lg-pill", ".pill-a": "lg lg-btn lg--ink", ".pill-g": "lg lg-btn"}</script>
+<script src="../../assets/glass/liquid-glass.js" defer></script>
+<link rel="canonical" href="https://zyqor-portfolio.vercel.app/lab/hush/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zyqor Studio">
+<meta property="og:title" content="Hush One &middot; Concept 03 &middot; Zyqor Lab">
+<meta property="og:description" content="Hush One is a fictional pair of noise-cancelling headphones: a design concept by Zyqor Studio (3D scroll spin, exploded view, feature callouts).">
+<meta property="og:url" content="https://zyqor-portfolio.vercel.app/lab/hush/">
+<meta property="og:image" content="https://zyqor-portfolio.vercel.app/lab/hush/poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-slug="hush">
+<div class="cursor" aria-hidden="true"><span></span></div>
+<main id="main">
+
+<section class="stage" aria-label="Hush One headphones">
+  <canvas class="waves" aria-hidden="true"></canvas>
+  <p class="giant" aria-hidden="true"><span>H</span><span>U</span><span>S</span><span>H</span></p>
+  <canvas class="gl" data-nogl="self" role="img" aria-label="3D model of the Hush One headphones"></canvas>
+  <div class="hp-load" aria-hidden="true"><i></i></div>
+  <nav class="hnav" aria-label="Concept site navigation"><a href="#" data-noop class="on">Hush One</a><a href="#" data-noop>Sound</a><a href="#" data-noop>Specs</a><a href="#" data-noop>Support</a></nav>
+  <div class="h-ui">
+    <div class="h-left">
+      <p class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Hush One &middot; wireless, noise cancelling</p>
+      <h1 class="h-title">Silence,<br>engineered.</h1>
+      <p class="h-copy">Six microphones listen to the room so the room can disappear. Sixty hours of quiet on one charge.</p>
+      <div class="h-cta"><a href="#inside" class="pill pill-a mag" data-cur="Open">Look inside <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#specs" class="pill pill-g mag" data-cur="Specs">Specs</a></div>
+    </div>
+    <div class="h-right">
+      <div class="anc" role="group" aria-label="Noise cancelling demo">
+        <p class="anc-lab"><span>Room</span><b class="db"><span class="dbv">68</span> dB</b></p>
+        <div class="seg"><button type="button" class="sg on" data-anc="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2l2-5 3 10 3-14 3 12 2-6 1 3h2"/></svg><span>Listen</span></button><button type="button" class="sg" data-anc="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/></svg><span>ANC on</span></button><i class="seg-k" aria-hidden="true"></i></div>
+      </div>
+      <div class="hsws" role="group" aria-label="Colourways"><button type="button" class="hsw on" data-i="0" aria-pressed="true" aria-label="Colourway Mist"><i style="--c:#D9E0E5"></i><span>Mist</span></button><button type="button" class="hsw" data-i="1" aria-pressed="false" aria-label="Colourway Midnight"><i style="--c:#24364A"></i><span>Midnight</span></button><button type="button" class="hsw" data-i="2" aria-pressed="false" aria-label="Colourway Amber"><i style="--c:#E9A03E"></i><span>Amber</span></button></div>
+    </div>
+  </div>
+  
+  <div class="tech"><div class="t-head"><p class="eyebrow">Inside Hush One</p><h2>Built from<br>the quiet out.</h2><p class="t-prog"><b class="tp">01</b><i><s></s></i>05</p></div><svg class="lines" aria-hidden="true"></svg><div class="cos"><div class="co" data-k="driver"><span class="co-n">01</span><span class="co-t"><b>40 mm driver</b><small>Bio-cellulose cone, tuned flat.</small></span></div><div class="co" data-k="foam"><span class="co-n">02</span><span class="co-t"><b>Memory foam</b><small>Slow-rebound cushions seal out the room.</small></span></div><div class="co" data-k="mics"><span class="co-n">03</span><span class="co-t"><b>6 mics</b><small>Three per cup listen so you do not have to.</small></span></div><div class="co" data-k="band"><span class="co-n">04</span><span class="co-t"><b>Soft-touch band</b><small>248 g, balanced on a wide pad.</small></span></div><div class="co" data-k="slider"><span class="co-n">05</span><span class="co-t"><b>Steel sliders</b><small>Twelve clicks of fit, silent.</small></span></div></div></div>
+  <button type="button" class="xbtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/><circle cx="12" cy="12" r="2.5"/></svg><span>Explode view</span></button>
+</section>
+
+<section class="battery" aria-label="Battery">
+  <div class="bt-in">
+    <p class="eyebrow" data-rv="up">One charge</p>
+    <p class="bt-big" aria-label="60 hours"><span class="bt-o">60h</span><span class="bt-f" aria-hidden="true">60h</span></p>
+    <p class="bt-copy" data-rv="up">A week of commutes, a long-haul flight and the trip home, all on one charge. Ten minutes on the cable buys six more hours.</p>
+  </div>
+</section>
+<section class="specs" id="specs" aria-label="Specs">
+  <p class="eyebrow" data-rv="up">The numbers</p>
+  <h2 data-rv="up">Quiet, measured.</h2>
+  <ul class="sg-grid"><li data-rv="up" data-rv-d="1"><span class="sv"><b class="cnt" data-to="60">60</b><em>h</em></span><strong>Battery</strong><small>with noise cancelling on</small></li><li data-rv="up" data-rv-d="2"><span class="sv"><b class="cnt" data-to="42">42</b><em>dB</em></span><strong>Quieter</strong><small>average ambient reduction</small></li><li data-rv="up" data-rv-d="3"><span class="sv"><b class="cnt" data-to="248">248</b><em>g</em></span><strong>Weight</strong><small>lighter than it looks</small></li><li data-rv="up" data-rv-d="1"><span class="sv"><b class="cnt" data-to="10">10</b><em>min</em></span><strong>Quick charge</strong><small>gives 6 hours of play</small></li><li data-rv="up" data-rv-d="2"><span class="sv"><b class="cnt" data-to="6">6</b><em></em></span><strong>Microphones</strong><small>for calls and cancelling</small></li><li data-rv="up" data-rv-d="3"><span class="sv"><b class="cnt" data-to="2">2</b><em></em></span><strong>Devices at once</strong><small>multipoint pairing</small></li></ul>
+</section>
+<section class="cta" aria-label="Closing">
+  <h2 class="cta-h" data-rv="up">Hear less.<br><em>Feel more.</em></h2>
+  <div class="cta-row" data-rv="up" data-rv-d="2"><button type="button" class="pill pill-a mag notify" data-cur="Notify">Notify me <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a href="#main" class="pill pill-g mag" data-cur="Top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
+  <p class="toast" role="status" aria-live="polite"></p>
+  <p class="attr">3D model: “Over-ear headphones” by <a href="https://sketchfab.com/zcore101" rel="noopener">Zack Kenin</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, modified by Zyqor Studio.</p>
+</section>
+</main>
+<template id="credits">
+  <li>Headphones 3D model: "Over-ear headphones" by <a href="https://sketchfab.com/zcore101" rel="noopener">Zack Kenin (zcore101)</a>, <a href="https://sketchfab.com/3d-models/over-ear-headphones-d14ea6edcb3f4c0690a99ec3ba34c5df" rel="noopener">Sketchfab</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Changed by Zyqor Studio: cable, plug and jack removed; each ear cup split into cushion, driver cloth, gasket, housing, cap and bezel for the exploded view; re-scaled, decimated and compressed; new materials, colourways and surface maps.</li>
+  <li>Code, design and the code-made parts (the speaker internals seen in the exploded view, the etched cap wordmark and mic holes, the leather, soft-touch, brushed-metal and knit surface maps, the sound-wave field and the poster renders): Zyqor Studio, made with three.js (MIT licence for the code).</li>
+  <li>Studio lighting: "Studio Small 09" HDRI by Sergej Majboroda, Poly Haven, CC0 (phone and desktop).</li>
+  <li>Contact shadow technique after the three.js "contact shadows" example (MIT).</li>
+  <li>Fonts: Unbounded by NORD ID and Inter Tight by Rasmus Andersson et al., SIL Open Font License 1.1.</li>
+  <li>Hush One and every spec on this page are fictional.</li>
+</template>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../vendor/lenis.min.js" defer></script>
+<script src="../../assets/analytics.js" defer></script>
+<script type="module" src="../_kit/chrome.js"></script>
+<script type="module" src="app.js"></script>
+<script>window.ZAN_SECTIONS=["specs"];</script>
+</body>
+</html>
