@@ -1,6 +1,12 @@
 {
   "files": [
     {
+      "path": "site/assets/models/MaterialsVariantsShoe-hd.glb",
+      "bytes": 3115616,
+      "parts": 2,
+      "sha256": "11a243b026d411f2a4474cec7eafc386fecf08daf0f255e35fb346a3b1c21b14"
+    },
+    {
       "path": "site/assets/models/AntiqueCamera-hd.glb",
       "bytes": 3301880,
       "parts": 2,
