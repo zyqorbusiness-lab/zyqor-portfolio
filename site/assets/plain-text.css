@@ -1,0 +1,101 @@
+/* Foreground only. Keep surface colours, imagery, type and motion in their own stylesheets. */
+:root { --plain-ink: #111; --plain-light: #fff; }
+
+/* The root link's scope separates studio copy from the concepts' own chrome. */
+
+/* Home */
+html:has(link[data-text-scope="home"]) body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.lab-card, div.wd-call, div.wd-hud, div.toast):not(:where(.sr-only, .mq-it.o, .wd-giant--o, .wd-card, .wd-card *, .wd-bar span, .v5-odo span:not(.v5-odo-num), .wd-giant, .mq-st, .wd-pills span, .wd-buy, .nav a.nav-best, .logo-mark, .btt svg, svg *)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="home"]) body :is(.dk, .hd.on-dk .logo, .hd.on-dk .nav a, .hd.on-dk summary, .skip-link, .btn:not(.btn--ghost), .sw-btn--primary, .vctl, .toast, .btt, .v5-tip, .lab-shot .bar, .case, .cur-r.is-label:not(.lbl-ivory)):not(svg *),
+html:has(link[data-text-scope="home"]) body :is(.dk, .hd.on-dk .logo, .hd.on-dk .nav a, .hd.on-dk summary, .skip-link, .btn:not(.btn--ghost), .sw-btn--primary, .vctl, .toast, .btt, .v5-tip, .lab-shot .bar, .case, .cur-r.is-label:not(.lbl-ivory)) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.lab-card, div.wd-call, div.wd-hud, div.toast):not(:where(.sr-only, .mq-it.o, .wd-giant--o, .wd-card, .wd-card *, .wd-bar span, .v5-odo span:not(.v5-odo-num), .wd-giant, .mq-st, .wd-pills span, .wd-buy, .nav a.nav-best, .logo-mark, .btt svg, svg *)) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="home"]) body :is(.price .btn:not(.btn--ghost), .m-menu-panel, .nav a.nav-best:not(:hover):not(:focus-visible), .way .cp):not(svg *),
+html:has(link[data-text-scope="home"]) body :is(.price .btn:not(.btn--ghost), .m-menu-panel, .nav a.nav-best:not(:hover):not(:focus-visible), .way .cp) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.lab-card, div.wd-call, div.wd-hud, div.toast):not(svg *) { -webkit-text-fill-color: var(--plain-ink) !important; }
+
+/* Pages */
+html:has(link[data-text-scope="pages"]) body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.q):not(:where(.sr, .sr-only, .pal i, .pal span[style], .mood .pin, svg *)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="pages"]) body :is(.dk, .skip, .mstart, .nav .cta, .mnav a[aria-current="page"], .chip--pine, .btn:not(.btn--ivory,.btn--ghost), .btn--ghost:hover, .btn--ivory:hover, .code, .tree, .type, .q:not(.me), .launch .live, .every > div, .rib-c span, .g-bar:not(.l), .handle span, .tagl):not(svg *),
+html:has(link[data-text-scope="pages"]) body :is(.dk, .skip, .mstart, .nav .cta, .mnav a[aria-current="page"], .chip--pine, .btn:not(.btn--ivory,.btn--ghost), .btn--ghost:hover, .btn--ivory:hover, .code, .tree, .type, .q:not(.me), .launch .live, .every > div, .rib-c span, .g-bar:not(.l), .handle span, .tagl) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.q):not(:where(.sr, .sr-only, .pal i, .pal span[style], .mood .pin, svg *)) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="pages"]) body :is(.dk .btn--ivory:not(:hover), .q.me, .doc, .dk .ba .lb, .dk .bcard, .dk .glance a, .dk .bcard-url):not(svg *),
+html:has(link[data-text-scope="pages"]) body :is(.dk .btn--ivory:not(:hover), .q.me, .doc, .dk .ba .lb, .dk .bcard, .dk .glance a, .dk .bcard-url) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.q):not(svg *) { -webkit-text-fill-color: var(--plain-ink) !important; }
+
+/* Lab */
+html:has(link[data-text-scope="lab"]) body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.ld):not(:where(.sr,.mk-z, svg *)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="lab"]) body :is(.end, .ft, .hd-c, .hd-cta, .skip):not(svg *),
+html:has(link[data-text-scope="lab"]) body :is(.end, .ft, .hd-c, .hd-cta, .skip) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.ld):not(:where(.sr,.mk-z, svg *)) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="lab"]) body :is(.end .btn):not(svg *),
+html:has(link[data-text-scope="lab"]) body :is(.end .btn) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.ld):not(svg *) { -webkit-text-fill-color: var(--plain-ink) !important; }
+
+/* Type */
+html:has(link[data-text-scope="type"]) body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.tc, div.rule):not(:where(.sr,.sr-only,.bar .brand svg, svg *)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="type"]) body :is(.foot, .skip, .bar nav a:is(.on,:hover), .seg button:is([aria-pressed="true"],[aria-selected="true"]):not(.lg-seg > *), .chips button[aria-pressed="true"], .btn:not(.btn--ghost)):not(svg *),
+html:has(link[data-text-scope="type"]) body :is(.foot, .skip, .bar nav a:is(.on,:hover), .seg button:is([aria-pressed="true"],[aria-selected="true"]):not(.lg-seg > *), .chips button[aria-pressed="true"], .btn:not(.btn--ghost)) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.tc, div.rule):not(:where(.sr,.sr-only,.bar .brand svg, svg *)) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="type"]) body :is(.foot .btn:not(:hover)):not(svg *),
+html:has(link[data-text-scope="type"]) body :is(.foot .btn:not(:hover)) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.tc, div.rule):not(svg *) { -webkit-text-fill-color: var(--plain-ink) !important; }
+
+/* Case */
+html:has(link[data-text-scope="case"]) body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.kf-field):not(:where(.sr,.sr-only,.sw i,.reveal, svg *)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="case"]) body :is(.foot, .skip, .kf-dark, .sw2, .sw3, .id-dark, .fire-stage, .kf-btn:not(.kf-btn-light), .kf-count div, .kf-bag i, .sw1 .copy:hover):not(svg *),
+html:has(link[data-text-scope="case"]) body :is(.foot, .skip, .kf-dark, .sw2, .sw3, .id-dark, .fire-stage, .kf-btn:not(.kf-btn-light), .kf-count div, .kf-bag i, .sw1 .copy:hover) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.kf-field):not(:where(.sr,.sr-only,.sw i,.reveal, svg *)) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="case"]) body :is(.fire-stage-name, .kf-btn-light, :is(.sw2,.sw3) .copy:hover):not(svg *),
+html:has(link[data-text-scope="case"]) body :is(.fire-stage-name, .kf-btn-light, :is(.sw2,.sw3) .copy:hover) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.kf-field):not(svg *) { -webkit-text-fill-color: var(--plain-ink) !important; }
+
+/* Utility */
+html:has(link[data-text-scope="utility"]) body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,footer):not(:where(.logo-mark, svg *)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="utility"]) body :is(.btn--solid, .btn:hover):not(svg *),
+html:has(link[data-text-scope="utility"]) body :is(.btn--solid, .btn:hover) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,footer):not(:where(.logo-mark, svg *)) { -webkit-text-fill-color: var(--plain-light) !important; }
+
+/* Portrait */
+html:has(link[data-text-scope="portrait"]) body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.speech-bubble):not(:where(.sr-only, svg *)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="portrait"]) body :is(.bring-back-btn, .zone-tip):not(svg *),
+html:has(link[data-text-scope="portrait"]) body :is(.bring-back-btn, .zone-tip) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.speech-bubble):not(:where(.sr-only, svg *)) { -webkit-text-fill-color: var(--plain-light) !important; }
+
+/* Poster */
+html:has(link[data-text-scope="poster"]) body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.speech-bubble):not(:where(.sr-only, svg *)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="poster"]) body :is(body):not(svg *),
+html:has(link[data-text-scope="poster"]) body :is(body) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.speech-bubble):not(:where(.sr-only, svg *)) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="poster"]) body :is(.speech-bubble):not(svg *),
+html:has(link[data-text-scope="poster"]) body :is(.speech-bubble) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.speech-bubble):not(svg *) { -webkit-text-fill-color: var(--plain-ink) !important; }
+
+/* Color */
+html:has(link[data-text-scope="color"]) body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.toast):not(:where(.cx-pre,.cx-pre *, .gs,.gs *, .tb,.tb *, .mxb, .mxb *, .badge.ok,.badge.no, .mk-art *, .pal-pick i, .sw, .trio i, #genGo, svg *)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="color"]) body :is(.skip, .btn:not(.btn--ghost), .nav a[aria-current], .pill[aria-pressed="true"], .ring-tip, .gp-code, .toast):not(svg *),
+html:has(link[data-text-scope="color"]) body :is(.skip, .btn:not(.btn--ghost), .nav a[aria-current], .pill[aria-pressed="true"], .ring-tip, .gp-code, .toast) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.toast):not(:where(.cx-pre,.cx-pre *, .gs,.gs *, .tb,.tb *, .mxb, .mxb *, .badge.ok,.badge.no, .mk-art *, .pal-pick i, .sw, .trio i, #genGo, svg *)) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="color"]) body :is(.gp-code .btn):not(svg *),
+html:has(link[data-text-scope="color"]) body :is(.gp-code .btn) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,div.toast):not(svg *) { -webkit-text-fill-color: var(--plain-ink) !important; }
+
+/* Existing light overlays and dark animation states need their own foreground. */
+html:has(link[data-text-scope="home"]) body .wd.is-dark :is(.wd-rail button,.wd-rail span,.wd-hud,.wd-hud b,.wd-hud span,.wd-orbit,.wd-orbit span,.wd-orbit b,.wd-orbit p),
+html:has(link[data-text-scope="home"]) body .bigmark-in span:last-child::after { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="home"]) body .mq-it.o { -webkit-text-stroke-color: rgba(255,255,255,.72); }
+html:has(link[data-text-scope="home"]) body .lab-card::before,
+html:has(link[data-text-scope="home"]) body .lab-n::after,
+html:has(link[data-text-scope="home"]) body .step h4::before,
+html:has(link[data-text-scope="home"]) body :is(.wd-lab-teaser em,.wd-call,.bar:not(.lab-shot .bar) span,.price .btn:not(.btn--ghost) *, .m-menu-panel a, .sw-copy__eyebrow, .sw-copy__body, .sw-copy__num) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="home"]) body .lab-shot::before { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="home"]) body .wd-giant--o { -webkit-text-stroke-color: rgba(17,17,17,.32); }
+html:has(link[data-text-scope="home"]) body .wd:not(.wd-nogl) .wd-c4 :is(.wd-orbit,.wd-orbit p,.wd-orbit span,.wd-orbit b) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="home"]) body .wd-lab-teaser a.wd-lt-btn { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="home"]) body .ft a { -webkit-text-fill-color: var(--plain-light) !important; }
+
+/* Colour study: keep the user-selected foreground in contrast and palette samples. */
+html.is-dark:has(link[data-text-scope="color"]) body :is(h1,h2,h3,h4,p,a,button,label,summary,small,strong,b,em,span,li,figcaption,code,pre,input):not(:where(.cx-pre,.cx-pre *, .gs,.gs *, .tb,.tb *, .mxb,.mxb *, .lp,.lp *, .gp-code .btn, .gp-code .btn *, #genGo, .badge.ok,.badge.no)) { -webkit-text-fill-color: var(--plain-light) !important; }
+html.is-dark:has(link[data-text-scope="color"]) body :is(.nav a[aria-current],.pill[aria-pressed="true"],.btn.lg--ink,.field input[type="text"]) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="color"]) body #genGo { -webkit-text-fill-color: var(--plain-light) !important; }
+
+body :is(#zan-bar,#zan-panel),
+body :is(#zan-bar,#zan-panel) :is(p,b,summary,button):not(:is(#zan-yes,#zan-on)) { -webkit-text-fill-color: var(--plain-ink) !important; }
+body :is(#zan-bar #zan-yes,#zan-panel #zan-on) { -webkit-text-fill-color: var(--plain-light) !important; }
+
+html:has(link[data-text-scope=home]) body :is(.mq-it.o,.wd-giant--o) { -webkit-text-fill-color: transparent !important; }
+html:has(link[data-text-scope=home]) body :is(.wd-card,.wd-buy,.wd-pills span,.wd-giant:not(.wd-giant--o),.wd-bar span) { -webkit-text-fill-color: currentColor; }
+html:has(link[data-text-scope=color]) body :is(.cx-pre,.gs,.tb,.mxb,.badge.ok,.badge.no) { -webkit-text-fill-color: currentColor; }
+/* Contrast for static fallbacks and overlapping dark controls. */
+html:has(link[data-text-scope="home"]) body .wd-nogl :is(.wd-orbit,.wd-orbit b,.wd-orbit span,.wd-orbit p) { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="home"]) body .hd .nav a.nav-best { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="home"]) body .hd .nav a.nav-best:is(:hover,:focus-visible) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="poster"]) body :is(h1,h2,h3,h4,p,a,button,label,summary,small,strong,b,em,i,span,li,figcaption,footer):not(.speech-bubble,.speech-bubble *) { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="portrait"]) body .speech-bubble::before { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="color"]) body .lp * { -webkit-text-fill-color: var(--plain-ink) !important; }
+html:has(link[data-text-scope="color"]) body :is(.cx-pre,.gs,.tb,.mxb) :is(h2,h3,p,span,code,button) { -webkit-text-fill-color: currentColor; }
+body #zan-bar button#zan-yes, body #zan-panel button#zan-on { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="pages"]) body .nav a[aria-current="page"] { -webkit-text-fill-color: var(--plain-light) !important; }
+html:has(link[data-text-scope="home"]) body .hd.on-dk .m-menu > summary svg { color: var(--plain-light); }
