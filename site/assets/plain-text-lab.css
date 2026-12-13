@@ -1,0 +1,181 @@
+/* Lab text only. Each existing background picks black or white foreground. */
+:root { --lab-black: #111; --lab-white: #fff; }
+body[data-slug] { --lab-fg: var(--lab-black); }
+body[data-slug] :is(.zl-foot,.lg--ink,.lg--accent) { --lab-fg: var(--lab-white); }
+body[data-slug] :is(.lg-seg:not(.lg--dark) > [aria-pressed="true"], .lg-seg:not(.lg--dark) > [aria-selected="true"],.lg-seg:not(.lg--dark) > .is-active) { --lab-fg: var(--lab-black); }
+
+/* Cadence */
+body[data-slug="cadence"] :is(.tagc,.pill.solid,.pill:not(.lg):hover,.mode-b.on:not(.lg-seg > *),.cursor) { --lab-fg: var(--lab-white); }
+body[data-slug="cadence"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Dew */
+html.pm body[data-slug="dew"] { --lab-fg: var(--lab-white); }
+body[data-slug="dew"] :is(.d-cta,.pill.solid,.pill.glass:hover,.rb:hover,.bub[aria-pressed="true"] .bub-l,.toast) { --lab-fg: var(--lab-white); }
+body[data-slug="dew"] :is(.mode-b[aria-pressed="true"]) { --lab-fg: var(--lab-black); }
+html.pm body[data-slug="dew"] :is(.d-cta:not(.lg--ink),.pill.solid:not(.lg--ink),.pill.glass:hover,.rb:hover,.bub[aria-pressed="true"] .bub-l) { --lab-fg: var(--lab-black); }
+body[data-slug="dew"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Ember */
+html.r-dark body[data-slug="ember"] { --lab-fg: var(--lab-white); }
+body[data-slug="ember"] :is(.nav-cta,.order,.btn:not(.ghost),.btn.ghost:hover,.seg button[aria-checked="true"],.rdock.lg--dark) { --lab-fg: var(--lab-white); }
+html.r-dark body[data-slug="ember"] :is(.btn.ghost:hover,.btn:not(.big,.ghost,.lg--ink):not(:hover)) { --lab-fg: var(--lab-black); }
+body[data-slug="ember"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring,.o-type p,.steps .sn)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Fumee */
+body[data-slug="fumee"] :is(.zl-bar,.brand,.nt-card:is(.nt-card--dark,.nt-card--accent),.btn-solid,.btn-ghost.lg:hover,.btn-ghost.lg,.arrow:hover,.dot[aria-current="true"],.cursor.is-img) { --lab-fg: var(--lab-white); }
+body[data-slug="fumee"] :is(.zl-foot) { --lab-fg: var(--lab-black); }
+body[data-slug="fumee"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring,.col-big)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Hush */
+html.quiet body[data-slug="hush"] { --lab-fg: var(--lab-white); }
+body[data-slug="hush"] :is(.specs,.pill-a,.hnav a:is(.on,:hover),.xbtn[aria-pressed="true"],.pill-g:hover,.co-n,.cursor.big) { --lab-fg: var(--lab-white); }
+html.quiet body[data-slug="hush"] :is(.pill-a:not(.lg--ink),.hnav a:is(.on,:hover),.pill-g:hover,.co-n,.cursor.big) { --lab-fg: var(--lab-black); }
+body[data-slug="hush"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring,.giant span,.bt-o)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Meridian */
+html.lume body[data-slug="meridian"] { --lab-fg: var(--lab-white); }
+body[data-slug="meridian"] :is(.macro,.pill-a,.pill-g:hover,.mnav a:is(.on,:hover),.cursor.big) { --lab-fg: var(--lab-white); }
+html.lume body[data-slug="meridian"] :is(.pill-a:not(.lg--ink),.pill-g:hover,.mnav a:is(.on,:hover),.cursor.big) { --lab-fg: var(--lab-black); }
+body[data-slug="meridian"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring,.gw .ls>span)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Nook */
+body[data-slug="nook"] :is(.tn-cta,.pill-solid,.pill:hover,.arr:hover) { --lab-fg: var(--lab-white); }
+body[data-slug="nook"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Rise */
+body[data-slug="rise"] :is(.vf-stage,.vf-strip,.vf-cta,.vf-cta .vf-pill.solid,.vf-pill.solid,.vf-fr b,.rs3d-steps li.on,.vf-dot.on) { --lab-fg: var(--lab-white); }
+body[data-slug="rise"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Signal */
+html.loud body[data-slug="signal"] { --lab-fg: var(--lab-white); }
+body[data-slug="signal"] :is(.t-brand,.t-3d,.play,.sgo,.pill-solid,.ppill.hot,.cta-mode.on,.idea.on) { --lab-fg: var(--lab-white); }
+body[data-slug="signal"] :is(.t-motion,.t-strat,.pill-solid:hover) { --lab-fg: var(--lab-black); }
+html.loud body[data-slug="signal"] :is(.t-brand,.t-3d,.play,.sgo,.pill-solid,.ppill.hot,.t-motion,.t-strat,.pill-solid:hover) { --lab-fg: var(--lab-black); }
+body[data-slug="signal"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Stride */
+html.night body[data-slug="stride"] { --lab-fg: var(--lab-white); }
+body[data-slug="stride"] :is(.specs,.m-specs,.pill-a,.bagn,.co-n,.sz.on,.cnav-links a:is(.on,:hover),.pill-g:hover,.cursor,.arw) { --lab-fg: var(--lab-white); }
+html.night body[data-slug="stride"] :is(.sz.on,.cnav-links a:is(.on,:hover),.pill-g:hover,.cursor,.arw) { --lab-fg: var(--lab-black); }
+body[data-slug="stride"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring,.r2,.cta-h em,.gw>span)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Umami */
+body[data-slug="umami"] :is(.broth,.hours,.ticket,.ubook,.pill-solid,.step .sic,.dchip[aria-pressed="true"],.arrow:hover,.spicer .sp-b[aria-pressed="true"]) { --lab-fg: var(--lab-white); }
+body[data-slug="umami"] :is(.stamp span) { --lab-fg: var(--lab-black); }
+body[data-slug="umami"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Volt */
+body[data-slug="volt"] :is(.hero,.inside,.vbar,.toast,.cta .pill-solid,.zl-bar) { --lab-fg: var(--lab-white); }
+body[data-slug="volt"] :is(.zl-foot,.vbuy,.hero .pill-solid,.band) { --lab-fg: var(--lab-black); }
+body[data-slug="volt"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring,.ghost-t)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Volta */
+html.night body[data-slug="volta"] { --lab-fg: var(--lab-white); }
+body[data-slug="volta"] :is(.pill-solid,.arr:hover,.trim.on,.cursor) { --lab-fg: var(--lab-white); }
+html.night body[data-slug="volta"] :is(.arr:hover,.cursor,.pill-solid:not(.lg--ink),.trim.on) { --lab-fg: var(--lab-black); }
+body[data-slug="volta"] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,summary,small,strong,b,em,i,span,li,dt,dd,figcaption,blockquote,cite,code,pre,input:not([type="color"]),textarea,td,th,output,time,mark,select,option,sup,sub,.toast,.wd-call):not(:where(svg,svg *, .sr, .sr-only,.zl-z,.mk-g, .grain,.live,.ring,.nm)) { -webkit-text-fill-color: var(--lab-fg) !important; }
+
+/* Transparent outline text and background typography keep their weight and stroke. */
+body[data-slug="ember"] :is(.o-type p,.steps .sn), body[data-slug="fumee"] .col-big,
+body[data-slug="hush"] .bt-o, body[data-slug="stride"] :is(.r2,.cta-h em),
+html.lume body[data-slug="meridian"] .gw .ls > span,
+html.night body[data-slug="stride"] .gw > span { -webkit-text-fill-color: transparent; }
+body[data-slug="ember"] .o-type p, body[data-slug="fumee"] .col-big { -webkit-text-stroke-color: rgba(17,17,17,.25); }
+html.r-dark body[data-slug="ember"] .o-type p { -webkit-text-stroke-color: rgba(255,255,255,.24); }
+body[data-slug="ember"] .steps .sn, body[data-slug="stride"] :is(.r2,.cta-h em), body[data-slug="hush"] .bt-o,
+html.lume body[data-slug="meridian"] .gw .ls > span { -webkit-text-stroke-color: var(--lab-fg); }
+body[data-slug="hush"] .giant span, body[data-slug="volta"] .nm { -webkit-text-fill-color: rgba(17,17,17,.17); }
+html.quiet body[data-slug="hush"] .giant span, html.night body[data-slug="volta"] .nm { -webkit-text-fill-color: rgba(255,255,255,.18); }
+html:not(.lume) body[data-slug="meridian"] .gw .ls > span { -webkit-text-fill-color: var(--lab-black); }
+html:not(.night) body[data-slug="stride"] .gw > span { -webkit-text-fill-color: var(--lab-fg); }
+body[data-slug="volt"] .ghost-t { -webkit-text-fill-color: transparent; -webkit-text-stroke-color: color-mix(in srgb,var(--lab-fg) 34%,transparent); }
+/* Remove coloured clipped fills while leaving the original timing and keyframes intact. */
+body[data-slug="volt"] .lt, html.fire body[data-slug="umami"] .dname .ch i { -webkit-text-fill-color: var(--lab-white) !important; background-image: none; }
+
+/* Plain fallbacks for animated surfaces. Browsers that know contrast-color use
+   the currently selected colourway, not an estimate based on the default one. */
+body[data-slug="stride"] :is(.browser,.hero-ui,.cnav,.m-card,.sz-card,.cta,.tech,.m-tech) { --lab-fg: var(--lab-white); }
+body[data-slug="umami"] .hero { --lab-fg: var(--lab-white); }
+html.fire body[data-slug="umami"] :is(.cta,.note) { --lab-fg: var(--lab-white); }
+body[data-slug="volt"] .cta .pill-solid { --lab-fg: var(--lab-white); }
+html.charged body[data-slug="volt"] :is(.flav,.statement,.cta) { --lab-fg: var(--lab-white); }
+html.charged body[data-slug="volt"] .cta .pill-solid { --lab-fg: var(--lab-black); }
+@supports (color: contrast-color(black)) {
+  body[data-slug="cadence"] { --lab-fg: contrast-color(var(--bg)); }
+  body[data-slug="cadence"] .pill.solid { --lab-fg: contrast-color(var(--ink)); }
+  body[data-slug="nook"] { --lab-fg: contrast-color(var(--bg)); }
+  body[data-slug="nook"] .bar { --lab-fg: contrast-color(var(--bc)); }
+  body[data-slug="stride"] :is(.browser,.hero-ui,.cnav,.m-card,.sz-card,.cta,.tech,.m-tech) { --lab-fg: contrast-color(var(--card)); }
+  body[data-slug="stride"] :is(.pill-a,.bagn,.co-n) { --lab-fg: contrast-color(var(--acc)); }
+  body[data-slug="umami"] .hero { --lab-fg: contrast-color(var(--bg)); }
+  body[data-slug="umami"] :is(.hero .pill-solid,.dchip[aria-pressed="true"],.arrow:hover,.spicer .sp-b[aria-pressed="true"]) { --lab-fg: contrast-color(var(--ink)); }
+  body[data-slug="volt"] :is(.flav,.statement,.cta) { --lab-fg: contrast-color(var(--bg)); }
+  body[data-slug="volt"] :is(.inside,.cta .pill-solid,.arrow:hover) { --lab-fg: contrast-color(var(--ink)); }
+  html.charged body[data-slug="volt"] .inside { --lab-fg: var(--lab-white); }
+}
+body[data-slug] :is(#zan-bar,#zan-panel), body[data-slug] :is(#zan-bar,#zan-panel) :is(p,b,summary,button):not(:is(#zan-yes,#zan-on)) { -webkit-text-fill-color: var(--lab-black) !important; }
+body[data-slug] :is(#zan-bar #zan-yes,#zan-panel #zan-on) { -webkit-text-fill-color: var(--lab-white) !important; }
+/* The same perfume cards use a light surface on mobile, dark on desktop. */
+@media (min-width: 761px) {
+  body[data-slug="fumee"] .nt-card { --lab-fg: var(--lab-white); }
+}
+body[data-slug="stride"] .giant { --lab-fg: var(--lab-white); }
+@supports (color: contrast-color(black)) {
+  body[data-slug="stride"] .giant { --lab-fg: contrast-color(var(--card)); }
+  body[data-slug="stride"] .m-intro { --lab-fg: contrast-color(var(--page)); }
+}
+body[data-slug="rise"] .rs3d-steps li.on { --lab-fg: #000; }
+html.night body[data-slug="volta"] .trim.on { --lab-fg: #000; }
+/* The badge is a separate surface from the glass bar behind it. */
+body[data-slug] .zl-bar .zl-tag b { --lab-fg: var(--lab-white); }
+body:is([data-slug="fumee"],[data-slug="ember"],[data-slug="volt"]) .zl-bar .zl-tag b,
+html.quiet body[data-slug="hush"] .zl-bar .zl-tag b,
+html.lume body[data-slug="meridian"] .zl-bar .zl-tag b,
+html.night body[data-slug="stride"] .zl-bar .zl-tag b,
+html.loud body[data-slug="signal"] .zl-bar .zl-tag b,
+html.fire body[data-slug="umami"] .zl-bar .zl-tag b { --lab-fg: var(--lab-black); }
+@supports (color: contrast-color(black)) {
+  body[data-slug] .zl-bar .zl-tag b { --lab-fg: contrast-color(var(--c2)); }
+  body[data-slug] .zl-foot { --lab-fg: contrast-color(var(--c2)); }
+  body[data-slug] .zl-foot :is(.zl-nav a,.zl-cred summary) { --lab-fg: contrast-color(var(--c2)); }
+  body[data-slug="stride"] :is(.cnav-links a:is(.on,:hover),.arw,.pill-g:hover) { --lab-fg: contrast-color(var(--ink)); }
+  body[data-slug="umami"] .ubook, body[data-slug="umami"] .ticket { --lab-fg: contrast-color(var(--red)); }
+}
+body[data-slug="dew"] .mode-b[aria-pressed="true"] { --lab-fg: var(--lab-white); }
+html.pm body[data-slug="dew"] .mode-b[aria-pressed="true"] { --lab-fg: var(--lab-black); }
+body[data-slug="signal"] .mode-b[aria-pressed="true"] { --lab-fg: var(--lab-white); }
+html.loud body[data-slug="signal"] .mode-b[aria-pressed="true"] { --lab-fg: var(--lab-black); }
+body[data-slug="umami"] .zl-bar { --lab-fg: var(--lab-black); }
+html.fire body[data-slug="umami"] .zl-bar { --lab-fg: var(--lab-white); }
+body[data-slug="volta"] .hs b { --lab-fg: var(--lab-white); }
+html.night body[data-slug="volta"] .hs b { --lab-fg: var(--lab-black); }
+body[data-slug="volta"] .nm span { -webkit-text-fill-color: inherit !important; }
+body[data-slug="volt"] .lt, body[data-slug="volt"] .gap { -webkit-text-fill-color: var(--lab-white) !important; }
+/* Some concept footers override the shared palette's surface token. */
+body[data-slug="dew"] .zl-foot,
+body[data-slug="dew"] .zl-foot :is(.zl-nav a,.zl-cred summary) { --lab-fg: var(--lab-white); }
+body[data-slug="fumee"] .zl-foot,
+body[data-slug="fumee"] .zl-foot :is(.zl-nav a,.zl-cred summary) { --lab-fg: var(--lab-black); }
+body[data-slug="volta"] .loader { --lab-fg: var(--lab-black); }
+body[data-slug="volt"] .zl-bar { --lab-fg: var(--lab-white); }
+body[data-slug="signal"] .ppill:not(.alt,.hot) { --lab-fg: var(--lab-black); }
+body[data-slug="signal"] .ppill.alt { --lab-fg: var(--lab-black); }
+html.loud body[data-slug="signal"] .ppill:is(.alt,.hot) { --lab-fg: var(--lab-white); }
+html.fire body[data-slug="umami"] { --lab-fg: var(--lab-white); }
+html.fire body[data-slug="umami"] .sp-b[aria-pressed="true"] { --lab-fg: var(--lab-black); }
+html.fire body[data-slug="umami"] .stamp span { --lab-fg: var(--lab-black); }
+/* No-WebGL stills do not follow the live scene's day/night lighting. */
+html.pm.nogl body[data-slug="dew"] .hero :is(.h-l,.h-r) { --lab-fg: var(--lab-black); }
+html.pm.nogl body[data-slug="dew"] .hero :is(.pill.solid.lg--ink,.mode-b:not([aria-pressed="true"])) { --lab-fg: var(--lab-white); }
+@media (min-width: 861px) {
+  html.night body[data-slug="volta"]:has(#gl.zl-poster) .hero-l :is(.hero-lede,.eyebrow) { --lab-fg: var(--lab-black); }
+  html.night body[data-slug="volta"] .topnav { --lab-fg: var(--lab-black); }
+}
+@media (max-width: 860px) {
+  html.night body[data-slug="volta"] .topnav { --lab-fg: var(--lab-black); }
+}
+body[data-slug="ember"] .h-word { -webkit-text-fill-color: rgba(17,17,17,.16) !important; }
+html.r-dark body[data-slug="ember"] .h-word { -webkit-text-fill-color: rgba(255,255,255,.19) !important; }
+body[data-slug="hush"] .sg.on { --lab-fg: var(--lab-white); }
+html.quiet body[data-slug="hush"] .sg.on { --lab-fg: var(--lab-black); }
+html.quiet body[data-slug="hush"] .pill-a.lg--ink { --lab-fg: var(--lab-black); }

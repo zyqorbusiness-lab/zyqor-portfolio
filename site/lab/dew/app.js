@@ -97,8 +97,8 @@ void main(){float y=vUv.y-uOff; if(y<0.)discard;
     }
     return tex;
   };
-  const tDay = mkTypeTex('Pure', 'Dew', 'rgba(255,255,255,.96)', 'rgba(255,255,255,.75)');
-  const tNight = mkTypeTex('Night', 'Dew', 'rgba(255,226,220,.92)', 'rgba(232,140,130,.6)');
+  const tDay = mkTypeTex('Pure', 'Dew', 'rgba(17,17,17,.96)', 'rgba(17,17,17,.12)');
+  const tNight = mkTypeTex('Night', 'Dew', 'rgba(255,255,255,.96)', 'rgba(255,255,255,.16)');
   const type = new THREE.Mesh(new THREE.PlaneGeometry(1, 1100 / 2048), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, toneMapped: false,
     uniforms: Object.assign({ map0: { value: tDay }, map1: { value: tNight }, opacity: { value: 1 } }, SW),
