@@ -77,7 +77,7 @@
     })(el);
     el.classList.add('st');
   }
-  var heads=$$('.page h2, .info h3, .case h3, .price h2');
+  var heads=$$('.page h2:not(#price-h), .info h3, .case h3, .price h2:not(#price-h)');
   heads.forEach(split);
   if('IntersectionObserver' in w){
     var sio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('st-done'); sio.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px',threshold:0.15});
@@ -90,7 +90,7 @@
     var run=function(){ f++; var out=''; for(var k=0;k<len;k++){ var c=fin[k]; out+= (c===' '||k< (f/tot)*len) ? c : CH[(Math.random()*CH.length)|0]; } el.textContent=out; if(f<tot) requestAnimationFrame(run); else el.textContent=fin; }; run(); }
   if('IntersectionObserver' in w){
     var kio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ scramble(e.target); kio.unobserve(e.target);} }); },{threshold:0.6});
-    $$('.page .kicker').forEach(function(k){ k.setAttribute('aria-label',k.textContent); kio.observe(k); });
+    $$('.page .kicker:not(#price-h)').forEach(function(k){ k.setAttribute('aria-label',k.textContent); kio.observe(k); });
   }
 
   /* ---------- nav roll + magnetic ---------- */

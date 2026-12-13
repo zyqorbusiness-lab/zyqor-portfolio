@@ -211,3 +211,9 @@ html.js-motion .v5-fan.is-in a{opacity:1}
   .ld-word{animation:none!important}
   .wd.is-dark .wd-pin::after{display:none}
 }
+
+/* Pricing is a static highlight so its anchor never waits on a reveal. */
+#pricing{scroll-margin-top:84px}
+#pricing .price--quote{display:block;padding:clamp(36px,6vw,80px) clamp(24px,6vw,80px)}
+#pricing .price--quote .kicker{margin:0 0 clamp(20px,3vw,36px);font-size:.74rem!important;line-height:1!important;text-wrap:initial}
+#pricing .price-quote{max-width:26ch;margin:0;font:600 clamp(1.65rem,3.45vw,3.5rem)/1.12 var(--sw-font-display);letter-spacing:-.025em;text-wrap:pretty}

@@ -48,10 +48,8 @@ mountScrollWorld(document.getElementById('world'), {
    "accent": "#17423C",
    "eyebrow": "Who I build for",
    "title": "Websites for small businesses.",
-   "body": "Barbers, bakeries, florists, garages and cafes in the US. Websites from $300, up to $10k for a full custom build.",
-   "tags": [
-    "From $300"
-   ],
+   "body": "Barbers, bakeries, florists, garages and cafes in the US.",
+   "tags": [],
    "cta": {
     "primary": {
      "label": "See the work",
