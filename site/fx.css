@@ -15,7 +15,7 @@ html.lenis,html.lenis body{height:auto}
 .ld::before{top:0}.ld::after{bottom:0}
 .ld .ld-box{position:relative;width:0;height:0;gap:0!important;z-index:2;transition:opacity .3s ease}
 .ld-line{position:absolute;left:0;top:50%;height:1.5px;margin-top:-.75px;width:100%;z-index:1;background:linear-gradient(90deg,transparent,#8F6420 12%,#F3DFA8 50%,#8F6420 88%,transparent);box-shadow:0 0 26px rgba(217,181,106,.45);transform-origin:50% 50%;transform:scaleX(var(--p,0));transition:transform .3s ease-out,opacity .12s ease}
-.ld-tag{position:absolute;left:0;right:0;bottom:clamp(24px,4.2vh,44px);z-index:2;text-align:center;font:600 10px/1.4 var(--sw-font-body);letter-spacing:.36em;text-transform:uppercase;color:rgba(243,237,225,.55);opacity:0;animation:ldTagIn .6s ease 1s forwards}
+.ld-tag{position:absolute;left:0;right:0;bottom:clamp(24px,4.2vh,44px);z-index:2;text-align:center;font:600 10px/1.4 var(--sw-font-body);letter-spacing:.36em;text-transform:uppercase;color:rgba(243,237,225,.55);opacity:0;animation:ldTagIn .45s ease .8s forwards}
 @keyframes ldTagIn{to{opacity:1}}
 .ld.is-out{opacity:1!important;visibility:visible!important;pointer-events:none}
 .ld.is-out::before{transform:translateY(-101%)}
@@ -284,7 +284,7 @@ html.cur-on.cur-off,html.cur-on.cur-off *{cursor:auto!important}
 @keyframes ldDraw{to{stroke-dashoffset:0}}
 .ld .ld-dot{fill:#F3DFA8;transform-origin:20.6px 17.5px;transform:scale(0);animation:ldDotIn .32s cubic-bezier(.2,.9,.3,1) .86s forwards}
 @keyframes ldDotIn{60%{transform:scale(1.2)}100%{transform:scale(1)}}
-.ld .ld-big{position:absolute;left:50%;top:calc(50% + clamp(22px,3.4vh,32px));transform:translateX(-50%);display:flex;font:600 clamp(14px,1.2vw,18px)/1 var(--sw-font-body);letter-spacing:.46em;text-transform:uppercase;color:#F3EDE1;padding-left:.46em;white-space:nowrap;opacity:0;animation:ldWordIn .7s cubic-bezier(.16,1,.3,1) .74s forwards;z-index:2}
+.ld .ld-big{position:absolute;left:50%;top:calc(50% + clamp(22px,3.4vh,32px));transform:translateX(-50%);display:flex;font:600 clamp(14px,1.2vw,18px)/1 var(--sw-font-body);letter-spacing:.46em;text-transform:uppercase;color:#F3EDE1;padding-left:.46em;white-space:nowrap;opacity:0;animation:ldWordIn .55s cubic-bezier(.16,1,.3,1) .5s forwards;z-index:2}
 .ld .ld-big span{display:inline;overflow:visible;padding:0;margin:0;opacity:1!important;animation:none!important;filter:none!important;transform:none!important}
 .ld .ld-big span:nth-child(3){color:#D9B56A}
 @keyframes ldWordIn{to{opacity:1}}
