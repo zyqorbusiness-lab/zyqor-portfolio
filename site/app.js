@@ -3,17 +3,17 @@
   var d=document, w=window, root=d.documentElement;
   var reduce=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData=!!(navigator.connection&&navigator.connection.saveData);
-  /* loader: leaves as soon as the hero is ready (min 3.5 s so the intro plays), 5.5 s cap */
+  /* loader: leaves as soon as the hero is ready (min 1.35 s so the opening reads), 2.6 s cap */
   var ld=d.getElementById('ld'), t0=Date.now(), gone=false, skip=false;
-  function hide(){ if(gone||!ld) return; gone=true; var wait=Math.max(0,(reduce||skip?200:3500)-(Date.now()-t0));
+  function hide(){ if(gone||!ld) return; gone=true; var wait=Math.max(0,(reduce||skip?200:1350)-(Date.now()-t0));
     setTimeout(function(){ var rm=function(){ if(ld&&ld.parentNode) ld.parentNode.removeChild(ld); };
       if(w.__zsLoaderOut){ w.__zsLoaderOut(ld,rm); return; }
       ld.classList.add('is-out'); setTimeout(rm,700); },wait); }
   if(ld){
     if(w.__swFirstReady) hide();
     w.addEventListener('sw:firstready',hide);
-    w.addEventListener('load',function(){ setTimeout(hide, reduce?0:1800); });
-    setTimeout(hide,5500);
+    w.addEventListener('load',function(){ setTimeout(hide, reduce?0:900); });
+    setTimeout(hide,2600);
     ld.addEventListener('click',function(){ skip=true; hide(); });
   }
   /* header turns solid once the visitor leaves the first screen */
@@ -60,5 +60,9 @@
     if(img.complete&&img.naturalWidth) done(); else { img.addEventListener('load',done,{once:true}); img.addEventListener('error',done,{once:true}); }
   });
   if(!w.gsap){ [].slice.call(d.querySelectorAll('img[data-lsrc]')).forEach(function(im){ im.src=im.getAttribute('data-lsrc'); im.removeAttribute('data-lsrc'); }); }
+  /* usage-stats bar: hold it back so it never covers the first view */
+  var zan=false, zanOn=function(){ if(zan) return; zan=true; root.classList.add('zan-on'); };
+  w.addEventListener('scroll',function(){ if((w.scrollY||0)>140) zanOn(); },{passive:true});
+  setTimeout(zanOn,8000);
   var yr=d.getElementById('yr'); if(yr) yr.textContent=String(new Date().getFullYear());
 })();
