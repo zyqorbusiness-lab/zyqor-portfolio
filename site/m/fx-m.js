@@ -18,6 +18,8 @@
   /* loader counter + curtain handoff */
   var ld=$('#ld');
   if(ld){
+    var gsvg=ld.querySelector('.ld-mark svg'); if(gsvg) gsvg.setAttribute('viewBox','4.5 4.9 17.8 14.2');
+    var tag=d.createElement('div'); tag.className='ld-tag'; tag.textContent='Zyqor Studio / Portfolio 2026'; ld.appendChild(tag);
     var cnt=d.createElement('div'); cnt.className='ld-count'; cnt.innerHTML='<span>0</span><small>%</small>'; ld.appendChild(cnt);
     var line=d.createElement('div'); line.className='ld-line'; ld.appendChild(line);
     var num=cnt.firstChild, shown=0, target=14;
