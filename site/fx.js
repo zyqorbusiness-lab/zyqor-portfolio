@@ -35,27 +35,27 @@
   /* ---------- grain ---------- */
   var gr=d.createElement('div'); gr.className='grain'; gr.setAttribute('aria-hidden','true'); d.body.appendChild(gr);
 
-  /* ---------- loader: counter + curtain handoff (app.js calls __zsLoaderOut) ---------- */
+  /* ---------- loader v5: the gold seam carries the real progress (app.js calls __zsLoaderOut) ---------- */
   var ld=$('#ld');
   if(ld){
-    var cnt=d.createElement('div'); cnt.className='ld-count'; cnt.innerHTML='<span>0</span><small>%</small>'; ld.appendChild(cnt);
+    var gsvg=ld.querySelector('.ld-mark svg'); if(gsvg) gsvg.setAttribute('viewBox','4.5 4.9 17.8 14.2');
     var tag=d.createElement('div'); tag.className='ld-tag'; tag.textContent='Zyqor Studio / Portfolio 2026'; ld.appendChild(tag);
     var line=d.createElement('div'); line.className='ld-line'; ld.appendChild(line);
-    var num=cnt.firstChild, shown=0, target=12;
+    var shown=0, target=12;
     var bump=function(v){ target=Math.max(target,v); };
     if(d.readyState!=='loading') bump(30); else d.addEventListener('DOMContentLoaded',function(){bump(30)});
-    if(d.fonts&&d.fonts.ready) d.fonts.ready.then(function(){bump(48)});
-    var hi=new Image(); hi.onload=function(){bump(72)}; hi.src='assets/hero/d-studio.webp';
-    if(w.__swPre&&w.__swPre.p) w.__swPre.p.then(function(){bump(92)},function(){});
+    if(d.fonts&&d.fonts.ready) d.fonts.ready.then(function(){bump(48)},function(){bump(48)});
+    var hi=new Image(); hi.onload=function(){bump(72)}; hi.onerror=function(){bump(72)}; hi.src='assets/hero/d-studio.webp';
+    if(w.__swPre&&w.__swPre.p) w.__swPre.p.then(function(){bump(92)},function(){bump(92)});
     w.addEventListener('sw:firstready',function(){bump(100)});
-    var tick=function(){ if(!ld.isConnected) { G.ticker.remove(tick); return; } shown+= (target-shown)*0.09; if(target-shown<0.4) shown=target; num.textContent=String(Math.round(shown)); line.style.setProperty('--p',(shown/100).toFixed(3)); };
+    var tick=function(){ if(!ld.isConnected){ G.ticker.remove(tick); return; } shown+=(target-shown)*0.12; if(target-shown<0.5) shown=target; line.style.setProperty('--p',(shown/100).toFixed(3)); };
     G.ticker.add(tick);
     w.__zsLoaderOut=function(el,done){
       target=100;
-      var finish=function(){ num.textContent='100'; line.style.setProperty('--p','1');
-        setTimeout(function(){ el.classList.add('is-out'); html.classList.add('hero-in'); revealHeroCopy(); setTimeout(done,1000); }, RM?0:260); };
+      var finish=function(){ line.style.setProperty('--p','1');
+        setTimeout(function(){ el.classList.add('is-out'); html.classList.add('hero-in'); revealHeroCopy(); setTimeout(done,1150); }, RM?0:180); };
       if(RM) return finish();
-      var t0=Date.now(); (function wait(){ if(shown>96||Date.now()-t0>700) finish(); else setTimeout(wait,40); })();
+      var t0=Date.now(); (function wait(){ if(shown>96||Date.now()-t0>600) finish(); else setTimeout(wait,40); })();
     };
   }
   function revealHeroCopy(){ if(ST) setTimeout(function(){ ST.refresh(); },1100); }
