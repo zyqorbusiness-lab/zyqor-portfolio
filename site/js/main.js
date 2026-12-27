@@ -5,6 +5,10 @@ import { update, tween, ease, now } from './tween.js';
 import { sound } from './audio.js';
 import { setupContact } from './contact.js';
 import { setupGallery, setupRing, setupHunt, setupBlob } from './showcase.js';
+import { askConsent, storedChoice, loadStats } from './consent.js';
+import { setupBuilder } from './builder.js';
+import { setupGame } from './game.js';
+import { setupFun } from './fun.js';
 
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -33,22 +37,23 @@ catch (err) {
   throw err;
 }
 
-let section = null, heroIndex = 0, serviceIndex = 0, stepIndex = -1, splitStage = -1, intro = null, ready = false;
+let section = null, heroIndex = 0, serviceIndex = 0, stepIndex = -1, intro = null, ready = false, paused = false;
 const sections = $$('main > section');
 
 /* where the jelly sits for each layout */
 function place(where, dur = 1.1) {
   const w = jelly.viewW, narrow = w < 9;
   const spots = {
-    hero: { x: 0, y: narrow ? -0.9 : -1.15, scale: narrow ? 0.8 : 1.1, wordY: narrow ? 0.7 : -0.9 },
+    hero: { x: 0, y: narrow ? -1.7 : -2.35, scale: narrow ? 0.68 : 0.86, wordY: narrow ? 0.55 : -0.15 },
     services: { x: 0, y: narrow ? 0.3 : -0.15, scale: narrow ? 0.85 : 1.1, wordY: narrow ? 2.0 : 0.6 },
     right: { x: narrow ? 0 : w * 0.23, y: narrow ? 2.1 : -0.2, scale: narrow ? 0.7 : 1.15, wordY: narrow ? 2.1 : -0.2 },
     left: { x: narrow ? 0 : -w * 0.26, y: narrow ? 2.4 : -0.3, scale: narrow ? 0.6 : 1.05, wordY: 0 },
     corner: { x: w * 0.5 - (narrow ? 0.9 : 1.6), y: -3.7, scale: narrow ? 0.38 : 0.55, wordY: 0 },
-    split: { x: narrow ? 0 : w * 0.2, y: narrow ? 1.8 : -0.2, scale: narrow ? 0.55 : 0.95, wordY: 0 },
+    build: { x: narrow ? 0 : w * 0.25, y: narrow ? 2.45 : -0.3, scale: narrow ? 0.55 : 1.1, wordY: 0 },
     gallery: { x: w * 0.5 - (narrow ? 0.8 : 1.3), y: narrow ? -4.1 : -3.8, scale: narrow ? 0.35 : 0.55, wordY: narrow ? 2.6 : -0.4 },
-    lab: { x: w * 0.5 - (narrow ? 0.8 : 1.5), y: narrow ? -4.0 : -3.6, scale: narrow ? 0.35 : 0.6, wordY: narrow ? 0 : 0.1 }
+    lab: { x: w * 0.5 - (narrow ? 0.8 : 1.5), y: narrow ? -4.55 : -3.6, scale: narrow ? 0.28 : 0.6, wordY: narrow ? 0 : 0.1 }
   };
+  if (where === 'hero' && innerHeight < 500) spots.hero = { x: w * 0.38, y: -1.2, scale: 0.8, wordY: -1.6 };
   tween(jelly.s, spots[where], calm ? 0.01 : dur, ease.inOut);
 }
 
@@ -88,32 +93,9 @@ function step(i) {
   paint(el.dataset.bg, '');
 }
 
-/* split: one body becomes three helpers and melts back */
-function split(stage) {
-  if (stage === splitStage) return;
-  splitStage = stage;
-  $$('#splitSteps li').forEach((li, k) => li.classList.toggle('on', k === stage));
-  const s = jelly.s, narrow = jelly.viewW < 9, reach = narrow ? 1.9 : 2.8;
-  const colours = [[0.55, 0.27, 1], [0.1, 0.76, 0.49], [1, 0.48, 0.1]];
-  jelly.sats.slice(0, 3).forEach((d, i) => {
-    const a = Math.PI / 2 + i * 2.094;
-    d.c = colours[i];
-    if (stage === 1) {
-      tween(d, { x: s.x, y: s.y, r: 0.1 }, 0.01);
-      const nx = narrow ? 0 : jelly.viewW * 0.2, ny = narrow ? 1.8 : -0.2;
-      tween(d, { x: nx + Math.cos(a) * reach, y: ny + Math.sin(a) * reach * 0.85, r: narrow ? 0.55 : 0.82 }, 0.9, ease.back);
-    } else {
-      tween(d, { x: s.x, y: s.y, r: 0 }, 0.55, ease.in);
-    }
-  });
-  if (stage === 1) { jelly.squish(1); tween(s, { strand: 0.18 }, 0.25, ease.out, () => tween(s, { strand: 0 }, 0.8)); sound.bloop(180); }
-  if (stage === 2) { tween(s, { strand: 0.22 }, 0.2, ease.out, () => tween(s, { strand: 0 }, 0.6)); setTimeout(() => { jelly.squish(1.1); sound.bloop(520); }, 450); }
-}
-
 function activate(sec) {
   const id = sec.id;
   if (section === sec) return;
-  if (section?.id === 'split') { split(0); splitStage = -1; }
   section = sec;
   sec.classList.add('seen');
   stepIndex = -1;
@@ -124,7 +106,7 @@ function activate(sec) {
   if (id === 'process') { place('right'); onSteps(); }
   if (id === 'work' || id === 'real') { place('gallery'); galleries[id].enter(); }
   if (id === 'lab') { place('lab'); ring.enter(); }
-  if (id === 'split') { place('split'); jelly.morph('drop'); paint('#f4efff', ''); onSteps(); }
+  if (id === 'build') { place('build'); builder.enter(); }
   if (id === 'about') { place('corner'); jelly.morph('drop'); paint('#ffd9b8', 'Sujon', null, 0.6); }
   if (id === 'pricing') { place('left'); jelly.morph('cube'); paint('#b9a1ff', ''); }
   if (id !== 'work') galleries.work.leave();
@@ -138,12 +120,11 @@ function onSteps() {
   const r = section.getBoundingClientRect();
   const p = Math.min(0.999, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
   if (section.id === 'process') step(Math.floor(p * 3));
-  if (section.id === 'split') split(Math.floor(p * 3));
   galleries[section.id]?.scroll(p);
 }
 
 function onScroll() {
-  if (!ready) return;
+  if (!ready || paused) return;
   const mid = innerHeight * 0.5;
   const hit = sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
   if (hit) activate(hit);
@@ -155,12 +136,18 @@ function start() {
   ready = true;
   document.body.classList.remove('intro');
   document.body.classList.add('ready');
-  onScroll();
+  if (storedChoice() === null) { paused = true; askConsent(jelly, sound, paint, resume); }
+  else { if (storedChoice() !== 'unavailable') loadStats(); onScroll(); }
 }
+/* after an overlay closes, put the jelly back where the page is */
+function resume() { paused = false; section = null; onScroll(); }
 
 /* ---------- input ---------- */
-const interactive = 'a,button,input,select,textarea,summary,label,nav,article,footer,#ring,.panel,.lg,#win';
+const interactive = 'a,button,input,select,textarea,summary,label,nav,article,footer,#ring,.panel,.lg,#win,#consent,#game,#menu';
+const noticed = () => { jelly.seen = performance.now() / 1000; };
+for (const type of ['touchstart', 'touchmove']) addEventListener(type, e => { const f = e.touches[0]; Object.assign(jelly.mouse, jelly.toWorld(f.clientX, f.clientY)); noticed(); }, { passive: true });
 addEventListener('pointermove', e => {
+  noticed();
   Object.assign(jelly.mouse, jelly.toWorld(e.clientX, e.clientY));
   document.body.classList.toggle('grabbable', ready && jelly.hit(jelly.mouse.x, jelly.mouse.y) && !e.target.closest(interactive));
 });
@@ -168,6 +155,7 @@ addEventListener('pointerdown', e => {
   if (!ready || e.button || e.target.closest(interactive)) return;
   const p = jelly.toWorld(e.clientX, e.clientY);
   Object.assign(jelly.mouse, p);
+  noticed();
   if (jelly.hit(p.x, p.y)) { jelly.grab(p.x, p.y); sound.bloop(200); }
   else { jelly.splash(p.x, p.y, 6); sound.bloop(480 + Math.random() * 200, 0.14); }
 });
@@ -206,6 +194,13 @@ const ring = setupRing($('#lab'), (bg, name, i) => {
 });
 setupHunt(jelly, sound, paint);
 setupBlob();
+setupFun(sound);
+const builder = setupBuilder($('#build'), jelly, sound, paint, () => section?.id === 'build');
+setupGame(jelly, sound, paint, {
+  open() { paused = true; document.body.classList.add('playing'); },
+  close() { document.body.classList.remove('playing'); resume(); }
+});
+$('#stats').onclick = () => { loadStats(); document.getElementById('zan-ctl')?.click(); };
 
 /* buttons lean toward the cursor, project cards tilt */
 if (matchMedia('(pointer:fine)').matches && !calm) {
@@ -221,7 +216,7 @@ let resizing;
 addEventListener('resize', () => {
   jelly.resize();
   clearTimeout(resizing);
-  resizing = setTimeout(() => { if (ready) { const s = section; section = null; splitStage = -1; activate(s); } }, 200);
+  resizing = setTimeout(() => { if (ready && !paused && section) { const s = section; section = null; activate(s); } }, 200);
 });
 
 /* ---------- loop ---------- */

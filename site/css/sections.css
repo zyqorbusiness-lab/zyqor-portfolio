@@ -21,7 +21,6 @@ section { min-height: 100vh; min-height: 100svh; position: relative; padding: 10
 
 /* long sections stay on screen while the story advances */
 #process { height: 300vh; padding: 0; }
-#split { height: 260vh; padding: 0; }
 .sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 100px 7vw 40px; }
 .step { position: absolute; left: 7vw; top: 50%; width: min(470px, 40vw); translate: 0 -40%; opacity: 0; transition: .5s cubic-bezier(.3, 1.5, .4, 1); }
 .step.on { opacity: 1; translate: 0 -50%; }
@@ -73,11 +72,6 @@ video.playing { opacity: 1; }
 .caption h3 { font-size: 30px; }
 .caption p { margin-bottom: 8px; font-weight: 700; }
 
-/* split */
-#split h2 { max-width: 40vw; }
-#splitSteps { list-style: none; margin-top: 28px; max-width: min(440px, 40vw); }
-#splitSteps li { padding: 14px 20px; border-radius: 20px; font-weight: 700; font-size: 19px; opacity: .4; transition: .35s; }
-#splitSteps li.on { opacity: 1; background: var(--ink-solid); color: #fff; translate: 14px 0; }
 
 /* about */
 #about { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; padding-inline: 8vw; }
@@ -132,7 +126,6 @@ footer button { padding: 7px 16px; font-size: 13px; }
   .step.on { translate: 0; }
   #process small { left: 24px; bottom: 68px; }
   .sticky { justify-content: flex-end; padding: 90px 24px 70px; }
-  #split h2, #splitSteps { max-width: none; }
 
   .gallery { height: auto; min-height: 0; }
   .gallery .sticky { position: static; height: auto; padding: 96px 0 40px; }

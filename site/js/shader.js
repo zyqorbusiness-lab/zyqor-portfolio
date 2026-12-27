@@ -96,6 +96,10 @@ vec3 background(vec2 p){
   float a = atan(d.y,d.x);
   float edge = uWipe*(1.0 + 0.09*sin(a*5.0+uTime*7.0) + 0.05*sin(a*9.0-uTime*5.0));
   vec3 col = mix(uBg, uBgNext, uWipe > 0.0 ? smoothstep(edge+aa, edge-aa, length(d)) : 0.0);
+  float pa = 1.0 - smoothstep(0.0, 8.0, length(p - vec2(-6.0 + 2.5*sin(uTime*0.23), 3.0 + 1.5*cos(uTime*0.31))));
+  float pb = 1.0 - smoothstep(0.0, 9.0, length(p - vec2(6.5 + 2.0*cos(uTime*0.19), -3.5 + 2.0*sin(uTime*0.27))));
+  col = mix(col, col.bgr*0.7 + 0.3, pa*0.55);
+  col = mix(col, col.rbg*0.75 + 0.25, pb*0.55);
   vec2 wsize = vec2(24.0, 6.0)*uWordScale;
   vec2 w = (p - vec2(0.0,uWordY))/wsize + 0.5;
   w.y += sin(w.x*9.0 + uTime*1.6)*0.012;
@@ -107,16 +111,16 @@ void eyes(inout vec3 col, vec2 f, float open, float mouth, float alpha){
   vec3 ink = vec3(0.09,0.02,0.14);
   float aa = 0.035;
   for(float s=-1.0; s<2.0; s+=2.0){
-    vec2 e = f - vec2(0.36*s, 0.08) - uEye.yz*0.07;
+    vec2 e = f - vec2(0.36*s, 0.08) - uEye.yz*0.11;
     float m = 1.0 - smoothstep(1.0-aa*5.0, 1.0, length(e/vec2(0.135, 0.19*max(open,0.08))));
     col = mix(col, ink, m*alpha);
-    float hi = 1.0 - smoothstep(0.038,0.055,length(e - vec2(0.04,0.07)*open));
+    float hi = 1.0 - smoothstep(0.038,0.055,length(e - (vec2(0.04,0.07) - uEye.yz*0.025)*open));
     float hi2 = 1.0 - smoothstep(0.016,0.028,length(e + vec2(0.05,0.07)*open));
     col = mix(col, vec3(1.0), max(hi,hi2)*alpha*step(0.4,open));
     float cheek = exp(-dot(f-vec2(0.68*s,-0.16), f-vec2(0.68*s,-0.16))*40.0);
     col = mix(col, vec3(1.0,0.55,0.65), cheek*0.55*alpha);
   }
-  vec2 m = f - vec2(0.0,-0.2) - uEye.yz*0.05;
+  vec2 m = f - vec2(0.0,-0.2) - uEye.yz*0.07;
   float smile = 1.0 - smoothstep(0.022,0.045, abs(length(m - vec2(0.0,0.09)) - 0.14));
   smile *= smoothstep(-0.0,-0.04, m.y);
   float o = 1.0 - smoothstep(0.85,1.0, length((m+vec2(0.0,0.03))/vec2(0.13, 0.04+0.11*mouth)));

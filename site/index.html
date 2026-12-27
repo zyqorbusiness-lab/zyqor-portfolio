@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="glass/liquid-glass.css">
+  <link rel="stylesheet" href="css/extra.css">
   <script src="glass/liquid-glass.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </head>
@@ -36,12 +37,35 @@
     <a href="#real">Apps</a>
     <a href="#lab">Lab</a>
     <a href="#about">About</a>
+    <a href="#build">Build</a>
     <a href="#pricing">Pricing</a>
     <button id="sound" aria-pressed="false">Sound off</button>
+    <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
     <a class="cta magnet" href="#contact">Hire me</a>
   </nav>
 
-  <div id="hunt" class="lg lg-pill" role="status"><span class="dot"></span><span>Gold <b id="found">0</b> of 7</span></div>
+  <div id="menu" hidden>
+    <a href="#work" style="--i:0">Work</a><a href="#real" style="--i:1">Apps</a><a href="#lab" style="--i:2">Lab</a>
+    <a href="#build" style="--i:3">Build yours</a><a href="#about" style="--i:4">About</a><a href="#pricing" style="--i:5">Pricing</a><a href="#contact" style="--i:6">Contact</a>
+  </div>
+
+  <div id="consent" hidden role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="card">
+      <span class="paw a" aria-hidden="true"></span><span class="paw b" aria-hidden="true"></span>
+      <h2 id="consentTitle">Psst! May I count you?</h2>
+      <p>I like to know how many people visit this site. Nothing is counted unless you say yes.</p>
+      <details><summary>What gets recorded?</summary><p>Pages and sections viewed, links and buttons clicked, phone or desktop, and the site you came from. No names or IP addresses stored. The session ID resets when you close the tab. Events are kept for 35 days.</p></details>
+      <div class="choose"><button type="button" id="deny">No thanks</button><button type="button" id="allow">Yes, count me</button></div>
+    </div>
+  </div>
+
+  <div id="game" hidden role="dialog" aria-label="Catch the jellies">
+    <div class="field"></div>
+    <div class="bar"><span>Score <span id="score">0</span></span><span><span id="time">20</span>s</span><button type="button" data-quit>Close</button></div>
+    <div class="end" hidden><p id="result" role="status"></p><button type="button" id="again">Play again</button><button type="button" data-quit>Back to the site</button></div>
+  </div>
+
+  <div id="hunt" class="lg lg-pill" role="status"><span class="dot"></span><span>Gold <b id="found">0</b> of 7</span><button type="button" id="playBtn">Play</button></div>
 
   <main>
     <section id="home">
@@ -60,6 +84,8 @@
       </div>
       <button class="gold" data-gold="1" style="left:9%;bottom:24%" aria-label="Collect golden drop"></button>
     </section>
+
+    <div class="ribbons" aria-label="Websites for small businesses: barbers, bakeries, florists, garages and cafes"><div class="ribbon"><span>Barbers ● Bakeries ● Florists ● Garages ● Cafes ● Barbers ● Bakeries ● Florists ● Garages ● Cafes ● </span><span aria-hidden="true">Barbers ● Bakeries ● Florists ● Garages ● Cafes ● Barbers ● Bakeries ● Florists ● Garages ● Cafes ● </span></div><div class="ribbon"><span>Websites ● Online shops ● 3D scenes ● Apps ● Games ● Websites ● Online shops ● 3D scenes ● Apps ● Games ● </span><span aria-hidden="true">Websites ● Online shops ● 3D scenes ● Apps ● Games ● Websites ● Online shops ● 3D scenes ● Apps ● Games ● </span></div></div>
 
     <section id="services">
       <span id="worlds"></span>
@@ -236,14 +262,17 @@
       <button class="gold" data-gold="5" style="right:7%;top:26%" aria-label="Collect golden drop"></button>
     </section>
 
-    <section id="split">
-      <div class="sticky">
-        <h2 data-split>Big job? He splits.</h2>
-        <ul id="splitSteps">
-          <li>Give him the whole job.</li>
-          <li>He splits into design, build and launch.</li>
-          <li>Then he melts back into one person you can talk to.</li>
-        </ul>
+    <section id="build">
+      <div class="panel lg lg-card">
+        <h2 data-split>Build your jelly.</h2>
+        <p>Tap what you need. He turns into it, and your message writes itself.</p>
+        <h3>What is it?</h3>
+        <div id="kinds" class="chips-pick"></div>
+        <h3>Add to it</h3>
+        <div id="extras" class="chips-pick"></div>
+        <input id="biz" placeholder="Your business name" aria-label="Your business name" maxlength="60">
+        <p id="brief" aria-live="polite"></p>
+        <a id="sendBrief" class="cta" target="_blank" rel="noopener">Send on WhatsApp</a>
       </div>
     </section>
 
@@ -289,6 +318,7 @@
       </div>
       <footer class="lg lg-card">
         <a href="/process/">Process</a><a href="/services/">Services</a><a href="/color/">Colour theory</a><a href="/studio/type/">Type</a><a href="/studio/case/">Case study</a><a href="/lab/">All brands</a><a href="/privacy.html">Privacy and terms</a>
+        <button id="stats" type="button">Usage stats</button>
         <button id="replay" type="button">Watch the opening again</button>
         <span>© 2026 Zyqor Studio</span>
       </footer>
@@ -305,13 +335,5 @@
       <button id="closeWin" type="button">Close</button>
     </div>
   </div>
-  <script>
-  // usage-stats consent box waits for the first scroll so it never covers the opening
-  addEventListener('scroll', function load() {
-    if (scrollY < innerHeight) return;
-    removeEventListener('scroll', load);
-    var s = document.createElement('script'); s.src = 'assets/analytics.js'; document.body.appendChild(s);
-  }, { passive: true });
-  </script>
 </body>
 </html>

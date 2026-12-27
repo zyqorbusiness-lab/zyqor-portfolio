@@ -44,6 +44,8 @@ export class Jelly {
     this.form = 'drop';
     this.word = '';
     this.blinkAt = 2;
+    this.look = { x: 0, y: 0, vx: 0, vy: 0 };
+    this.seen = -9; this.focus = null; this.glance = { x: 0, y: 0, until: 0 };
     this.slow = 0; this.fast = 0;
     this.resize();
   }
@@ -185,12 +187,25 @@ export class Jelly {
       this.blinkAt = t + 2 + Math.random() * 3;
       tween(s, { open: 0.05 }, 0.08, ease.out, () => tween(s, { open: 1 }, 0.14));
     }
-    const lx = m.x < 90 ? Math.max(-1, Math.min(1, (m.x - s.x) / 5)) : 0;
-    const ly = m.y < 90 ? Math.max(-1, Math.min(1, (m.y - s.y) / 4)) : 0;
+    // gaze: whatever asked for attention, else a recent pointer or finger, else idle glances
+    let aim = this.focus;
+    if (!aim && m.x < 90 && performance.now() / 1000 - this.seen < 4) aim = m;
+    if (!aim) {
+      if (t > this.glance.until) {
+        const rest = Math.random() < 0.4;
+        this.glance = { x: rest ? 0 : Math.random() * 1.6 - 0.8, y: rest ? 0 : Math.random() * 1.2 - 0.5, until: t + 0.7 + Math.random() * 1.8 };
+      }
+      aim = { x: s.x + this.glance.x * 3, y: s.y + this.glance.y * 3 };
+    }
+    const dx = aim.x - s.x, dy = aim.y - s.y, far = Math.hypot(dx, dy, 2.2);
+    const g = this.look;
+    // a soft spring, so the eyes dart and settle instead of sliding
+    g.vx = (g.vx + (dx / far - g.x) * 170 * h) * Math.exp(-18 * h); g.vy = (g.vy + (dy / far - g.y) * 170 * h) * Math.exp(-18 * h);
+    g.x += g.vx * h; g.y += g.vy * h;
     const e = u.uEye.value;
-    e.x = s.open; e.y += (lx - e.y) * 0.12; e.z += (ly - e.z) * 0.12; e.w = s.mouth;
+    e.set(s.open, g.x, g.y, s.mouth);
     const face = this.face || { x: 0, y: 0, size: 1 };
-    u.uFace.value.set(face.x, face.y, face.size, s.face);
+    u.uFace.value.set(face.x + g.x * 0.18 * face.size, face.y + g.y * 0.14 * face.size, face.size, s.face);
 
     const spin = FORMS[this.form].spin;
     const idle = calm ? 0 : 1;
