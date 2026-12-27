@@ -168,23 +168,3 @@ export function setupHunt(jelly, sound, paint) {
   addEventListener('keydown', e => { if (e.key === 'Escape') win.hidden = true; });
   refresh();
 }
-
-/* ---------- a soft drop that trails the mouse ---------- */
-export function setupBlob() {
-  const blob = document.getElementById('blob');
-  if (calm || !matchMedia('(pointer:fine)').matches) return;
-  let x = 0, y = 0, tx = 0, ty = 0, vx = 0, vy = 0;
-  addEventListener('pointermove', e => {
-    tx = e.clientX; ty = e.clientY;
-    if (!blob.classList.contains('on')) { x = tx; y = ty; blob.classList.add('on'); }
-    blob.classList.toggle('big', !!e.target.closest('a,button,summary,#ring'));
-  });
-  document.documentElement.addEventListener('pointerleave', () => blob.classList.remove('on'));
-  (function loop() {
-    vx = (vx + (tx - x) * 0.16) * 0.68; vy = (vy + (ty - y) * 0.16) * 0.68;
-    x += vx; y += vy;
-    const speed = Math.min(0.45, Math.hypot(vx, vy) / 60), a = Math.atan2(vy, vx);
-    blob.style.transform = `translate(${x}px,${y}px) rotate(${a}rad) scale(${1 + speed},${1 - speed * 0.6})`;
-    requestAnimationFrame(loop);
-  })();
-}

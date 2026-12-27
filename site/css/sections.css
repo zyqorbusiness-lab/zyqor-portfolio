@@ -109,7 +109,7 @@ footer { margin-bottom: 44px; align-self: stretch; display: flex; flex-wrap: wra
 footer button { padding: 7px 16px; font-size: 13px; }
 
 /* golden drop hunt */
-.gold { position: absolute; z-index: 3; width: 38px; height: 46px; padding: 0; border-radius: 50% 50% 50% 50% / 62% 62% 40% 40%; background: radial-gradient(circle at 34% 38%, #fff 0 9%, #ffe27a 24%, #f5a800 64%, #a86200); box-shadow: 0 0 24px #ffd23c, inset 0 -6px 8px #0003; animation: bob 2.2s ease-in-out infinite; }
+.gold { position: absolute; z-index: 3; width: 40px; height: 40px; padding: 0; border-radius: 48% 52% 50% 50% / 56% 56% 44% 44%; background: radial-gradient(circle at 34% 24%, #fff 0 8%, #ffd84a 22%, #ffb800 68%, #d98a00); box-shadow: 0 6px 12px #26063a40; animation: bob 2.2s ease-in-out infinite; }
 .gold[hidden] { display: none; }
 @keyframes bob { 50% { transform: translateY(-9px) scale(1.08, .94); } }
 #hunt { position: fixed; z-index: 5; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; padding: 9px 18px; font-weight: 700; font-size: 14px; color: #260a38; }

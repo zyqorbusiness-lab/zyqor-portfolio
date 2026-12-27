@@ -29,7 +29,6 @@
   <div id="introLabels" aria-hidden="true"></div>
   <button id="skip" class="lg lg-btn">Skip intro</button>
   <div id="progress"></div>
-  <div id="blob" aria-hidden="true"></div>
 
   <nav class="lg lg-pill">
     <a class="brand" href="#home">zyqor</a>
@@ -51,9 +50,8 @@
 
   <div id="consent" hidden role="dialog" aria-modal="true" aria-labelledby="consentTitle">
     <div class="card">
-      <span class="paw a" aria-hidden="true"></span><span class="paw b" aria-hidden="true"></span>
-      <h2 id="consentTitle">Psst! May I count you?</h2>
-      <p>I like to know how many people visit this site. Nothing is counted unless you say yes.</p>
+      <h2 id="consentTitle">Can I count your visit?</h2>
+      <p>I only want to know how many people drop by. Nothing is counted unless you say yes.</p>
       <details><summary>What gets recorded?</summary><p>Pages and sections viewed, links and buttons clicked, phone or desktop, and the site you came from. No names or IP addresses stored. The session ID resets when you close the tab. Events are kept for 35 days.</p></details>
       <div class="choose"><button type="button" id="deny">No thanks</button><button type="button" id="allow">Yes, count me</button></div>
     </div>
@@ -67,6 +65,8 @@
 
   <div id="hunt" class="lg lg-pill" role="status"><span class="dot"></span><span>Gold <b id="found">0</b> of 7</span><button type="button" id="playBtn">Play</button></div>
 
+  <div id="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>
+
   <main>
     <section id="home">
       <header>
@@ -75,17 +75,13 @@
         <p class="heroCtas"><a class="cta magnet" href="#work">See the work</a> <a class="ghost lg lg-btn" href="#contact">Start a project</a></p>
       </header>
       <div class="bottom">
-        <p class="hint">Grab him and pull. Click anywhere to splash. Seven golden drops are hidden on this page.</p>
-        <form id="swap" class="lg lg-pill">
-          <label for="heroPick">Make him</label>
-          <select id="heroPick"></select>
-          <button class="magnet">Swap</button>
-        </form>
+        <p class="hint">Pull him, rub him or double-tap him. Seven golden beans are hidden on this page.</p>
+        <div id="swap"><button type="button" id="shapeBtn" class="magnet">Change shape</button><button type="button" id="splitBtn" class="magnet" aria-pressed="false">Split him</button></div>
       </div>
-      <button class="gold" data-gold="1" style="left:9%;bottom:24%" aria-label="Collect golden drop"></button>
+      <button class="gold eyed" data-gold="1" style="left:9%;bottom:24%" aria-label="Collect golden drop"></button>
     </section>
 
-    <div class="ribbons" aria-label="Websites for small businesses: barbers, bakeries, florists, garages and cafes"><div class="ribbon"><span>Barbers ● Bakeries ● Florists ● Garages ● Cafes ● Barbers ● Bakeries ● Florists ● Garages ● Cafes ● </span><span aria-hidden="true">Barbers ● Bakeries ● Florists ● Garages ● Cafes ● Barbers ● Bakeries ● Florists ● Garages ● Cafes ● </span></div><div class="ribbon"><span>Websites ● Online shops ● 3D scenes ● Apps ● Games ● Websites ● Online shops ● 3D scenes ● Apps ● Games ● </span><span aria-hidden="true">Websites ● Online shops ● 3D scenes ● Apps ● Games ● Websites ● Online shops ● 3D scenes ● Apps ● Games ● </span></div></div>
+    <div class="ribbons" aria-label="Websites for small businesses: barbers, bakeries, florists, garages and cafes"><div class="ribbon"><span><b>Barbers</b><b>Bakeries</b><b>Florists</b><b>Garages</b><b>Cafes</b><b>Online shops</b></span><span aria-hidden="true"><b>Barbers</b><b>Bakeries</b><b>Florists</b><b>Garages</b><b>Cafes</b><b>Online shops</b></span></div></div>
 
     <section id="services">
       <span id="worlds"></span>
@@ -102,7 +98,7 @@
         </div>
         <button id="next" class="round lg lg-btn lg-round" aria-label="Next service">&#8250;</button>
       </div>
-      <button class="gold" data-gold="2" style="right:11%;top:34%" aria-label="Collect golden drop"></button>
+      <button class="gold eyed" data-gold="2" style="right:11%;top:34%" aria-label="Collect golden drop"></button>
     </section>
 
     <section id="process">
@@ -111,7 +107,7 @@
         <div class="step" data-form="website" data-bg="#c4f27a"><p class="bubble">“Can customers order from their phone?”</p><h2>Then he builds.</h2><p>Custom-built and light on phones. Motion only where it earns its place.</p></div>
         <div class="step" data-form="rocket" data-bg="#8fd8ff"><p class="bubble">“When can people see it?”</p><h2>Then he launches.</h2><p>A live link you can open, share and put on your Google listing.</p></div>
         <small>The quotes are example requests, not client reviews.</small>
-        <button class="gold" data-gold="3" style="right:8%;bottom:14%" aria-label="Collect golden drop"></button>
+        <button class="gold eyed" data-gold="3" style="right:8%;bottom:14%" aria-label="Collect golden drop"></button>
       </div>
     </section>
 
@@ -180,7 +176,7 @@
             </div>
           </article>
         </div>
-        <button class="gold" data-gold="4" style="right:3%;bottom:3%" aria-label="Collect golden drop"></button>
+        <button class="gold eyed" data-gold="4" style="right:3%;bottom:3%" aria-label="Collect golden drop"></button>
       </div>
     </section>
 
@@ -259,7 +255,7 @@
         <div class="lg lg-card" aria-live="polite"><h3 id="labName"></h3><p id="labText"></p><a id="labLink" class="cta" target="_blank" rel="noopener">Open site</a></div>
         <button id="ringNext" class="round lg lg-btn lg-round" aria-label="Next brand">&#8250;</button>
       </div>
-      <button class="gold" data-gold="5" style="right:7%;top:26%" aria-label="Collect golden drop"></button>
+      <button class="gold eyed" data-gold="5" style="right:7%;top:26%" aria-label="Collect golden drop"></button>
     </section>
 
     <section id="build">
@@ -283,7 +279,7 @@
         <p>I'm Sujon Hoque. Zyqor Studio is me: a self-taught web designer and developer in West Bengal, India. Every project here is designed and built by me, from first layout to live link.</p>
         <blockquote>“A good website doesn’t ask people to work hard to understand it.”<cite>Sujon, on how he works</cite></blockquote>
       </div>
-      <button class="gold" data-gold="6" style="right:9%;top:13%" aria-label="Collect golden drop"></button>
+      <button class="gold eyed" data-gold="6" style="right:9%;top:13%" aria-label="Collect golden drop"></button>
     </section>
 
     <section id="pricing">
@@ -322,7 +318,7 @@
         <button id="replay" type="button">Watch the opening again</button>
         <span>© 2026 Zyqor Studio</span>
       </footer>
-      <button class="gold" data-gold="7" style="right:6%;top:20%" aria-label="Collect golden drop"></button>
+      <button class="gold eyed" data-gold="7" style="right:6%;top:20%" aria-label="Collect golden drop"></button>
     </section>
   </main>
 

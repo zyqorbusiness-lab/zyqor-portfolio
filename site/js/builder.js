@@ -1,5 +1,4 @@
 // "Build your jelly": pick what you need, the jelly takes that shape, and the brief goes to WhatsApp.
-import { burst } from './fun.js';
 
 const PHONE = '919547908593';
 const KINDS = {
@@ -37,7 +36,7 @@ export function setupBuilder(sec, jelly, sound, paint, live) {
     if (b.dataset.kind) { kind = b.dataset.kind; if (live()) shape(); sound.bloop(420); }
     else {
       const x = b.dataset.extra;
-      if (!chosen.delete(x)) { chosen.add(x); jelly.splash(jelly.s.x, jelly.s.y, 8); burst(e.clientX, e.clientY, 14); }
+      if (!chosen.delete(x)) { chosen.add(x); jelly.splash(jelly.s.x, jelly.s.y, 8); jelly.cheer(0.8); }
       jelly.squish(0.8); sound.bloop(260 + chosen.size * 70);
     }
     write();

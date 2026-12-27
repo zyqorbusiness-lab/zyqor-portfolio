@@ -4,11 +4,13 @@ import { playIntro } from './intro.js';
 import { update, tween, ease, now } from './tween.js';
 import { sound } from './audio.js';
 import { setupContact } from './contact.js';
-import { setupGallery, setupRing, setupHunt, setupBlob } from './showcase.js';
+import { setupGallery, setupRing, setupHunt } from './showcase.js';
 import { askConsent, storedChoice, loadStats } from './consent.js';
 import { setupBuilder } from './builder.js';
 import { setupGame } from './game.js';
-import { setupFun } from './fun.js';
+import { setupMenu } from './fun.js';
+import { setupSplit } from './split.js';
+import { setupEyes } from './eyes.js';
 
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -70,7 +72,6 @@ function hero(i, at) {
   const [form, , bg, word] = HERO[heroIndex];
   jelly.morph(form);
   paint(bg, word, at);
-  $('#heroPick').value = heroIndex;
   sound.bloop(240 + heroIndex * 55);
 }
 
@@ -96,6 +97,7 @@ function step(i) {
 function activate(sec) {
   const id = sec.id;
   if (section === sec) return;
+  splitter?.merge(true);
   section = sec;
   sec.classList.add('seen');
   stepIndex = -1;
@@ -123,8 +125,12 @@ function onSteps() {
   galleries[section.id]?.scroll(p);
 }
 
+let lastY = scrollY;
 function onScroll() {
   if (!ready || paused) return;
+  const moved = Math.abs(scrollY - lastY); lastY = scrollY;
+  noticed();
+  if (moved > 45 && !calm) { const k = Math.min(0.16, moved / 700); jelly.s.sy = 1 + k; jelly.s.sx = 1 - k * 0.6; tween(jelly.s, { sx: 1, sy: 1 }, 0.8, ease.elastic); }
   const mid = innerHeight * 0.5;
   const hit = sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
   if (hit) activate(hit);
@@ -143,12 +149,35 @@ function start() {
 function resume() { paused = false; section = null; onScroll(); }
 
 /* ---------- input ---------- */
-const interactive = 'a,button,input,select,textarea,summary,label,nav,article,footer,#ring,.panel,.lg,#win,#consent,#game,#menu';
-const noticed = () => { jelly.seen = performance.now() / 1000; };
+const interactive = '.blobby,a,button,input,select,textarea,summary,label,nav,article,footer,#ring,.panel,.lg,#win,#consent,#game,#menu';
+let lastInput = performance.now(), lastTap = 0, tickle = 0;
+const noticed = () => {
+  jelly.seen = performance.now() / 1000; lastInput = performance.now();
+  if (jelly.asleep) wake();
+};
+function doze() {
+  jelly.asleep = true;
+  tween(jelly.s, { open: 0.1, sy: 0.9, sx: 1.08 }, 1.2, ease.inOut);
+  document.body.classList.add('dozing');
+}
+function wake() {
+  jelly.asleep = false;
+  document.body.classList.remove('dozing');
+  jelly.s.mouth = 1;
+  tween(jelly.s, { open: 1 }, 0.2, ease.back);
+  tween(jelly.s, { mouth: 0 }, 0.6);
+  jelly.squish(1); sound.bloop(640);
+}
 for (const type of ['touchstart', 'touchmove']) addEventListener(type, e => { const f = e.touches[0]; Object.assign(jelly.mouse, jelly.toWorld(f.clientX, f.clientY)); noticed(); }, { passive: true });
 addEventListener('pointermove', e => {
   noticed();
+  const before = { ...jelly.mouse };
   Object.assign(jelly.mouse, jelly.toWorld(e.clientX, e.clientY));
+  // rubbing him tickles
+  if (ready && !jelly.grabbed && before.x < 90 && jelly.hit(jelly.mouse.x, jelly.mouse.y)) {
+    tickle += Math.hypot(jelly.mouse.x - before.x, jelly.mouse.y - before.y);
+    if (tickle > 9) { tickle = 0; jelly.cheer(1.2); jelly.squish(0.45); sound.bloop(700, 0.12); }
+  }
   document.body.classList.toggle('grabbable', ready && jelly.hit(jelly.mouse.x, jelly.mouse.y) && !e.target.closest(interactive));
 });
 addEventListener('pointerdown', e => {
@@ -156,10 +185,19 @@ addEventListener('pointerdown', e => {
   const p = jelly.toWorld(e.clientX, e.clientY);
   Object.assign(jelly.mouse, p);
   noticed();
-  if (jelly.hit(p.x, p.y)) { jelly.grab(p.x, p.y); sound.bloop(200); }
+  if (splitter.on && splitter.poke(p)) return;
+  if (jelly.hit(p.x, p.y)) {
+    if (section?.id === 'home' && e.timeStamp - lastTap < 340) { lastTap = 0; splitter.toggle(); return; }
+    lastTap = e.timeStamp;
+    jelly.grab(p.x, p.y); sound.bloop(200);
+  }
   else { jelly.splash(p.x, p.y, 6); sound.bloop(480 + Math.random() * 200, 0.14); }
 });
-addEventListener('pointerup', () => { if (jelly.release() > 0.4) sound.bloop(150, 0.4); });
+addEventListener('pointerup', () => {
+  const power = jelly.release();
+  if (power > 0.4) sound.bloop(150, 0.4);
+  if (power > 0.85 && section?.id === 'home') splitter.split();   // pull hard enough and he comes apart
+});
 addEventListener('pointercancel', () => jelly.release());
 document.documentElement.addEventListener('pointerleave', () => { jelly.mouse.x = jelly.mouse.y = 99; });
 addEventListener('keydown', e => {
@@ -171,9 +209,7 @@ addEventListener('keydown', e => {
   if (dir && section.id === 'lab') ring.turn(dir);
 });
 
-$('#heroPick').innerHTML = HERO.map((h, i) => `<option value="${i}">${h[1]}</option>`).join('');
-$('#swap').addEventListener('submit', e => { e.preventDefault(); hero(heroIndex + 1, jelly.toWorld(innerWidth / 2, innerHeight * 0.9)); });
-$('#heroPick').addEventListener('change', e => hero(+e.target.value, jelly.toWorld(innerWidth / 2, innerHeight * 0.9)));
+$('#shapeBtn').onclick = () => { splitter.merge(true); hero(heroIndex + 1, jelly.toWorld(innerWidth / 2, innerHeight * 0.9)); jelly.cheer(0.8); };
 $('#prev').onclick = () => service(serviceIndex - 1);
 $('#next').onclick = () => service(serviceIndex + 1);
 $('#sound').onclick = e => { const on = sound.toggle(); e.currentTarget.textContent = on ? 'Sound on' : 'Sound off'; e.currentTarget.setAttribute('aria-pressed', on); };
@@ -193,8 +229,13 @@ const ring = setupRing($('#lab'), (bg, name, i) => {
   sound.bloop(260 + i * 30, 0.14);
 });
 setupHunt(jelly, sound, paint);
-setupBlob();
-setupFun(sound);
+setupMenu(sound);
+setupEyes(jelly);
+const splitter = setupSplit(jelly, sound, on => {
+  $('#splitBtn').textContent = on ? 'Put him back' : 'Split him';
+  $('#splitBtn').setAttribute('aria-pressed', on);
+});
+$('#splitBtn').onclick = () => splitter.toggle();
 const builder = setupBuilder($('#build'), jelly, sound, paint, () => section?.id === 'build');
 setupGame(jelly, sound, paint, {
   open() { paused = true; document.body.classList.add('playing'); },
@@ -221,14 +262,18 @@ addEventListener('resize', () => {
 
 /* ---------- loop ---------- */
 let last = performance.now(), manual = false;
-function tick(dt) { update(dt); intro?.frame(); jelly.render(dt, now); }
+function tick(dt) {
+  update(dt); intro?.frame(); splitter.frame(dt);
+  if (ready && !paused && !calm && !splitter.on && !jelly.asleep && section?.id === 'home' && performance.now() - lastInput > 14000) doze();
+  jelly.render(dt, now);
+}
 function loop(t) {
   const ms = t - last; last = t;
   if (!manual) { tick(Math.min(0.05, ms / 1000)); jelly.adapt(ms); }
   requestAnimationFrame(loop);
 }
 // lets automated screenshots move time forward exactly
-window.zq = { step(sec) { manual = true; for (let i = 0; i < Math.round(sec * 30); i++) { update(1 / 30); intro?.frame(); } jelly.render(1 / 30, now); } };
+window.zq = { step(sec) { manual = true; for (let i = 0; i < Math.round(sec * 30); i++) tick(1 / 30); } };
 
 await Promise.race([document.fonts.load('100px "Lilita One"'), new Promise(r => setTimeout(r, 2000))]);
 const skipIntro = calm || scrollY > 100 || location.hash.length > 1 || new URLSearchParams(location.search).has('nointro');

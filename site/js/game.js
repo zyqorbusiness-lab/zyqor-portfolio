@@ -1,5 +1,4 @@
 // Twenty seconds: tap the falling jellies. The big one watches them and opens wide.
-import { burst } from './fun.js';
 import { tween, ease } from './tween.js';
 
 const COLOURS = ['#ff2f6d', '#2f7bff', '#19c37d', '#8b46ff', '#ff7a1a'];
@@ -15,7 +14,7 @@ export function setupGame(jelly, sound, paint, { open, close }) {
     const gold = Math.random() < 0.12, size = gold ? 58 : 62 + Math.random() * 26;
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = 'blobby' + (gold ? ' golden' : '');
+    el.className = 'blobby eyed' + (gold ? ' golden' : '');
     el.setAttribute('aria-label', gold ? 'Golden jelly' : 'Jelly');
     el.style.width = el.style.height = size + 'px';
     if (!gold) el.style.setProperty('--c', COLOURS[Math.random() * COLOURS.length | 0]);
@@ -25,7 +24,9 @@ export function setupGame(jelly, sound, paint, { open, close }) {
       e.preventDefault();
       score += d.gold ? 3 : 1;
       scoreEl.textContent = score;
-      burst(e.clientX, e.clientY, d.gold ? 26 : 10);
+      const p = jelly.toWorld(e.clientX, e.clientY);
+      jelly.splash(p.x, p.y, d.gold ? 10 : 5, d.gold ? [1, 0.77, 0] : [1, 1, 1]);
+      if (d.gold) jelly.cheer(0.8);
       sound.bloop(d.gold ? 760 : 300 + Math.min(score, 30) * 14, 0.18);
       jelly.squish(0.45);
       el.remove();
@@ -65,7 +66,7 @@ export function setupGame(jelly, sound, paint, { open, close }) {
   function finish() {
     clear();
     const record = score > best();
-    if (record) { try { localStorage.setItem('z-best', score); } catch { /* keep playing */ } burst(innerWidth / 2, innerHeight / 2, 80); }
+    if (record) { try { localStorage.setItem('z-best', score); } catch { /* keep playing */ } jelly.cheer(2); jelly.squish(1.3); }
     result.textContent = record ? `${score} points. That is your new best.` : `${score} points. Your best is ${best()}.`;
     end.hidden = false;
   }
@@ -75,7 +76,7 @@ export function setupGame(jelly, sound, paint, { open, close }) {
     box.hidden = false; end.hidden = true;
     score = 0; left = 20; next = 0; scoreEl.textContent = 0;
     jelly.morph('drop');
-    paint('#2a1458', 'Catch!');
+    paint('#2a1458', '');
     const narrow = jelly.viewW < 9;
     tween(jelly.s, { x: 0, y: narrow ? -3.4 : -3.1, scale: narrow ? 0.62 : 0.9, wordY: 0.6 }, 0.5, ease.back);
     running = true;
