@@ -19,3 +19,7 @@ site/assets/lab/cadence/talus-d.glb
 .env
 .env.*
 !.env.example
+
+# enquiries saved by the local Java server
+data/
+out/

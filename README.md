@@ -1,11 +1,18 @@
-# Zyqor Studio portfolio
+# Zyqor Studio portfolio: liquid jelly edition
 
-Portfolio website of Sujon Hoque (Zyqor Studio). Live: https://zyqor-portfolio.vercel.app/
+Static site in `site/`, deployed by Vercel (`vercel.json`). The previous version is in
+the private repo `zyqor-portfolio-backup`.
 
-- `site/` is the website (static HTML, CSS, JavaScript, three.js).
-- `tools/join-parts.mjs` rebuilds a few large 3D files stored as `.partN` files. Vercel runs it (see `vercel.json`).
-- The source zip is on the Releases page.
+## Run on a PC
+`npm run build`, then `./run.sh` (or `run.bat`), Java 17+, open http://localhost:8080.
 
-Run locally: `npm run dev`
+## Where to edit
+| What | File |
+| --- | --- |
+| Text, projects, links | `site/index.html` |
+| Project videos, posters, photo | `site/media/` |
+| Galleries, Lab ring, golden drops | `site/js/showcase.js` |
+| Sections and layouts | `site/js/main.js`, `site/css/` |
+| Character, opening, jelly look | `site/js/shapes.js`, `intro.js`, `shader.js` |
 
-Hosted on Vercel from the `main` branch.
+Add `?nointro` to the address to skip the opening.
