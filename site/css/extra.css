@@ -256,3 +256,6 @@ body.waiting #skip, body.waiting #introLabels { display: none; }
 @media (max-width: 600px) { #say { font-size: 16px; padding: 7px 13px; } }
 #hunt { transition: translate .35s, opacity .35s; }
 body.atEnd #hunt { translate: 0 160%; opacity: 0; pointer-events: none; }
+#enquiry button { background: linear-gradient(180deg, #2fe07e, #12a957); color: #04240f; font-weight: 800; font-size: 18px; box-shadow: inset 0 -5px 10px #06612f55, 0 8px 18px #12a95755; }
+#status { text-align: center; }
+#status .wa { display: block; margin-top: 8px; padding: 13px 18px; border-radius: 99px; background: #260a38; color: #fff; text-decoration: none; font-size: 17px; }
