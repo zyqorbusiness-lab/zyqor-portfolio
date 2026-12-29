@@ -322,14 +322,43 @@
 
     <section id="contact">
       <div class="panel lg lg-card">
-        <h2 data-split>Have something to make?</h2>
-        <p>Send your business name and what you want people to do on the site. I’ll reply with an idea and a price.</p>
-        <form id="enquiry">
-          <input name="name" placeholder="Your name" aria-label="Your name" maxlength="60" required>
-          <input name="reply" placeholder="Email or phone" aria-label="Email or phone" maxlength="80" required>
-          <select name="kind" aria-label="What you need"><option>a website</option><option>a 3D scene</option><option>a scroll story</option><option>an app</option><option>a game</option><option>a brand</option></select>
-          <textarea name="message" rows="2" placeholder="Tell me about it" aria-label="Your project" maxlength="800" required></textarea>
-          <button class="magnet">Send on WhatsApp</button>
+        <h2 data-split>Launch your idea.</h2>
+        <form id="enquiry" novalidate>
+          <div id="beads" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="q" data-q="0">
+            <h3>What are we making? Feed him one.</h3>
+            <div class="makes">
+              <button type="button" class="orb" data-make="a website" data-form="website" style="--c:#2f7bff"><span class="ball eyed"></span>Website</button>
+              <button type="button" class="orb" data-make="a 3D scene" data-form="cube" style="--c:#8b46ff"><span class="ball eyed"></span>3D scene</button>
+              <button type="button" class="orb" data-make="a scroll story" data-form="rocket" style="--c:#ff3d6e"><span class="ball eyed"></span>Scroll story</button>
+              <button type="button" class="orb" data-make="an app" data-form="app" style="--c:#16c47f"><span class="ball eyed"></span>App</button>
+              <button type="button" class="orb" data-make="a game" data-form="game" style="--c:#ff7a18"><span class="ball eyed"></span>Game</button>
+              <button type="button" class="orb" data-make="a brand" data-form="brand" style="--c:#ffc400"><span class="ball eyed"></span>Brand</button>
+            </div>
+          </div>
+          <div class="q" data-q="1" hidden>
+            <h3>Who is it for?</h3>
+            <div class="chips">
+              <button type="button" class="chip" data-biz="Bakery" style="--c:#ffc078">Bakery</button>
+              <button type="button" class="chip" data-biz="Salon" style="--c:#ff9ec4">Salon</button>
+              <button type="button" class="chip" data-biz="Shop" style="--c:#8ec5ff">Shop</button>
+              <button type="button" class="chip" data-biz="Cafe" style="--c:#d9b08c">Cafe</button>
+              <button type="button" class="chip" data-biz="Gym" style="--c:#8fe3a8">Gym</button>
+              <button type="button" class="chip" data-biz="Something else" style="--c:#c3a3ff">Something else</button>
+            </div>
+            <input name="biz" placeholder="Or type your business" aria-label="Your business" maxlength="60" autocomplete="organization">
+          </div>
+          <div class="q" data-q="2" hidden>
+            <h3>What should Sujon call you?</h3>
+            <input name="name" placeholder="Your name" aria-label="Your name" maxlength="60" autocomplete="given-name">
+          </div>
+          <div class="q" data-q="3" hidden>
+            <h3>Ready for lift-off.</h3>
+            <p id="ticket"></p>
+            <textarea name="message" rows="2" placeholder="Anything else? (optional)" aria-label="Anything else" maxlength="800"></textarea>
+            <button type="button" id="launch"><i></i><span>Hold to launch 🚀</span></button>
+          </div>
+          <div id="nav2"><button type="button" id="qBack" hidden>Back</button><button type="button" id="qNext" hidden>Next</button></div>
           <p id="status" role="status"></p>
         </form>
         <p class="links">

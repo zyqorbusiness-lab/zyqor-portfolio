@@ -1,7 +1,7 @@
 // Every word on the page is a little piece of jelly: it leans to the pointer, swells,
 // wobbles back, and ripples when you tap. Headline letters do it one by one.
 const ROOTS = 'nav, #menu, main, #consent, #game, #win, #hunt, #wake, #skip';
-const SKIP = 'script,style,svg,select,textarea,input,option,j-w,.w,#score,#time,#found,#floats,#buildLabels,#introLabels,#hearts,#enquiry button,#status';
+const SKIP = 'script,style,svg,select,textarea,input,option,j-w,.w,#score,#time,#found,#floats,#buildLabels,#introLabels,#hearts,#enquiry button,#ticket,#status';
 const REACH = 110;
 
 export function setupJellyText(sound) {

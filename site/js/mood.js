@@ -8,7 +8,7 @@ const LINES = {
   home: 'Pull me!', services: 'Pick a shape!', work: 'Go on, open one.', real: 'These really work.', lab: 'Spin the ring!',
   build: 'Feed me extras!', about: 'That’s my human.', pricing: 'Ask for a quote!', contact: 'Write to me!'
 };
-const FIELDS = { name: 'Your name?', reply: 'Where do I reply?', kind: 'What shall we make?', message: 'Tell me everything!' };
+const FIELDS = { biz: 'What do you do?', name: 'Your name?', reply: 'Where do I reply?', kind: 'What shall we make?', message: 'Tell me everything!' };
 
 export function setupMood(jelly, sound, busy) {
   const bubble = document.getElementById('say');

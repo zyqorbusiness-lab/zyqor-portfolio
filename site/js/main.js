@@ -130,7 +130,7 @@ function onSteps() {
   galleries[section.id]?.scroll(p);
 }
 
-let lastY = scrollY, saidBye = false;
+let lastY = scrollY;
 function onScroll() {
   if (!ready || paused) return;
   const moved = Math.abs(scrollY - lastY); lastY = scrollY;
@@ -142,7 +142,6 @@ function onScroll() {
   onSteps();
   // out of the footer's way
   document.body.classList.toggle('atEnd', scrollY >= document.body.scrollHeight - innerHeight - 60);
-  if (!saidBye && scrollY > 200 && scrollY >= document.body.scrollHeight - innerHeight - 4) { saidBye = true; if (innerWidth >= 700) mood.say('Bye-bye! Say hi soon.', 2.6); jelly.cheer(1); }
   $('#progress').style.scale = `${scrollY / Math.max(1, document.body.scrollHeight - innerHeight)} 1`;
 }
 
@@ -250,7 +249,7 @@ const wakeSound = e => {
 };
 for (const type of ['pointerdown', 'pointerup', 'keydown']) addEventListener(type, wakeSound, true);
 /* small sounds for every button and link; the ones with their own voice are left alone */
-const own = '.orb,.pour,.gold,#allow,#deny,#splitBtn,#shapeBtn,#sound,#wake,#menuBtn,#playBtn,#again';
+const own = '.orb,.pour,.gold,#allow,#deny,#splitBtn,#shapeBtn,#sound,#wake,#menuBtn,#playBtn,#again,#enquiry button';
 addEventListener('click', e => { const b = e.target.closest('a,button,summary'); if (b && !b.matches(own)) sound.play('tap', { gain: 0.55 }); }, true);
 addEventListener('pointerover', e => {
   if (e.pointerType !== 'mouse') return;
