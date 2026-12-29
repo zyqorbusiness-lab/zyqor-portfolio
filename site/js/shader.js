@@ -21,6 +21,7 @@ uniform sampler2D uWord;
 uniform vec2 uGaze;                              // what every small face is looking at
 uniform float uHappy, uSad, uLove;
 uniform vec3 uPoke;                              // pointer x, y, strength
+uniform float uShape[STRANDS];                   // 0: a ball, 1: its own shape
 
 float smin(float a, float b, float k){
   float h = clamp(0.5 + 0.5*(b-a)/k, 0.0, 1.0);
@@ -61,12 +62,86 @@ float segDist(vec3 p, vec2 a, vec2 b){
   // thinner in the middle, like stretched jelly
   return length(pa - ba*h) - uStrandR*(1.0 - 0.6*sin(h*3.14159));
 }
+/* the six little ones can each become something: window, phone, cube, pad, star, rocket */
+float sdBox3(vec3 p, vec3 b, float r){
+  vec3 q = abs(p) - b + r;
+  return length(max(q,0.0)) + min(max(q.x,max(q.y,q.z)),0.0) - r;
+}
+float sdStar(vec2 p, float r, float rf){
+  const vec2 k1 = vec2(0.809016994375,-0.587785252292);
+  const vec2 k2 = vec2(-0.809016994375,-0.587785252292);
+  p.x = abs(p.x);
+  p -= 2.0*max(dot(k1,p),0.0)*k1;
+  p -= 2.0*max(dot(k2,p),0.0)*k2;
+  p.x = abs(p.x); p.y -= r;
+  vec2 ba = rf*vec2(-k1.y,k1.x) - vec2(0,1);
+  float h = clamp(dot(p,ba)/dot(ba,ba), 0.0, r);
+  return length(p-ba*h) * sign(p.y*ba.x - p.x*ba.y);
+}
+vec3 shapeSpace(vec3 p, int i){
+  float fi = float(i);
+  float a = sin(uTime*2.6 + fi*1.7)*0.14, c = cos(a), s = sin(a);
+  p.xy = mat2(c,-s,s,c)*p.xy;
+  a = sin(uTime*1.9 + fi)*(i == 2 ? 0.75 : 0.3); c = cos(a); s = sin(a);
+  p.xz = mat2(c,-s,s,c)*p.xz;
+  if(i == 2){ a = 0.34; c = cos(a); s = sin(a); p.yz = mat2(c,-s,s,c)*p.yz; }
+  return p;
+}
+float shapeDist(vec3 p, int i){
+  if(i == 0) return sdBox3(p, vec3(1.3,1.0,0.42), 0.32);
+  if(i == 1) return sdBox3(p, vec3(0.78,1.32,0.4), 0.34);
+  if(i == 2) return sdBox3(p, vec3(0.92), 0.24);
+  if(i == 3){
+    float d = sdBox3(p - vec3(0.0,0.14,0.0), vec3(0.95,0.58,0.4), 0.34);
+    d = smin(d, length(p - vec3(-0.85,-0.28,0.0)) - 0.62, 0.3);
+    return smin(d, length(p - vec3(0.85,-0.28,0.0)) - 0.62, 0.3);
+  }
+  if(i == 4){
+    vec2 w = vec2(sdStar(p.xy, 1.28, 0.54) - 0.14, abs(p.z) - 0.16);
+    return min(max(w.x,w.y),0.0) + length(max(w,0.0)) - 0.2;
+  }
+  vec3 q = p; q.y -= clamp(q.y, -0.42, 0.4);
+  float d = length(q) - 0.74;
+  d = smin(d, length(p - vec3(0.0,1.22,0.0)) - 0.24, 0.55);
+  d = smin(d, length(p - vec3(-0.78,-0.92,0.0)) - 0.3, 0.34);
+  return smin(d, length(p - vec3(0.78,-0.92,0.0)) - 0.3, 0.34);
+}
+float satDist(vec3 p, int i){
+  vec3 o = p - uD[i].xyz;
+  float r = uD[i].w, ball = length(o) - r;
+  if(uShape[i] < 0.005) return ball;
+  return mix(ball, shapeDist(shapeSpace(o/r, i), i)*r, uShape[i]);
+}
+float spot(vec2 p, vec2 at, float r){ return 1.0 - smoothstep(r - 0.04, r + 0.02, length(p - at)); }
+/* the little details that make each shape readable */
+vec3 shapeColour(vec3 c, vec3 p, int i){
+  vec3 q = shapeSpace((p - uD[i].xyz)/uD[i].w, i);
+  vec3 d = c;
+  if(i == 0){
+    d = mix(d, vec3(0.8,0.89,1.0), smoothstep(0.46,0.52,q.y));
+    d = mix(d, vec3(1.0,0.35,0.48), spot(q.xy, vec2(-0.93,0.74), 0.11));
+    d = mix(d, vec3(1.0,0.82,0.24), spot(q.xy, vec2(-0.64,0.74), 0.11));
+    d = mix(d, vec3(0.24,0.86,0.52), spot(q.xy, vec2(-0.35,0.74), 0.11));
+  } else if(i == 1){
+    d = mix(d, vec3(0.85,1.0,0.91), max(spot(q.xy*vec2(0.3,1.0), vec2(0.0,1.04), 0.1), spot(q.xy, vec2(0.0,-0.98), 0.15)));
+  } else if(i == 3){
+    vec2 k = abs(q.xy - vec2(-0.86,-0.2));
+    float cross = step(k.x,0.09)*step(k.y,0.27) + step(k.y,0.09)*step(k.x,0.27);
+    d = mix(d, vec3(1.0,0.95,0.85), min(cross,1.0));
+    d = mix(d, vec3(1.0,0.95,0.0), spot(q.xy, vec2(0.76,-0.36), 0.15));
+    d = mix(d, vec3(1.0,0.18,0.43), spot(q.xy, vec2(1.06,-0.04), 0.15));
+  } else if(i == 5){
+    d = mix(d, vec3(1.0,0.82,0.24), max(spot(q.xy, vec2(-0.82,-0.95), 0.4), spot(q.xy, vec2(0.82,-0.95), 0.4)));
+  }
+  return mix(c, d, clamp(uShape[i],0.0,1.0));
+}
 float map(vec3 p){
   float d = bodyDist(p);
   if(uStrandR > 0.01) for(int i=0;i<STRANDS;i++) d = smin(d, segDist(p,uS[i].xy,uS[i].zw), 0.3);
   for(int i=0;i<DROPS;i++){
     if(uD[i].w < 0.01) continue;
-    d = smin(d, length(p - uD[i].xyz) - uD[i].w, 0.22);
+    float one = i < STRANDS ? satDist(p, i) : length(p - uD[i].xyz) - uD[i].w;
+    d = smin(d, one, 0.22);
   }
   return d;
 }
@@ -88,8 +163,11 @@ vec3 colourAt(vec3 p){
   col *= bw; total = bw;
   for(int i=0;i<DROPS;i++){
     if(uD[i].w < 0.01) continue;
-    float w = exp(-max(length(p-uD[i].xyz)-uD[i].w,0.0)*14.0);
-    col += uDC[i]*w; total += w;
+    float off = i < STRANDS ? satDist(p, i) : length(p - uD[i].xyz) - uD[i].w;
+    float w = exp(-max(off,0.0)*14.0);
+    vec3 own = uDC[i];
+    if(i < STRANDS && uShape[i] > 0.005 && w > 0.01) own = shapeColour(own, p, i);
+    col += own*w; total += w;
   }
   return total > 1e-4 ? col/total : uC[0].rgb;
 }
@@ -203,14 +281,23 @@ vec3 shade(vec3 p, vec3 rd, vec2 sp){
 vec3 scene(vec2 sp){
   float px = 10.0/uRes.y;
   vec3 col = background(sp);
+  // the shadow falls a little down and to the right, so it has its own, wider, region:
+  // testing only the body's region cut it off into pale discs
+  vec2 so = sp + vec2(-0.18,0.36);
   bool near = length(sp - uCenter) < uBound;
+  bool shadowed = length(so - uCenter) < uBound + 0.9;
   for(int i=0;i<DROPS;i++){
-    if(!near && uD[i].w > 0.01) near = length(sp - uD[i].xy) < uD[i].w*1.3 + 0.45;
+    float r = uD[i].w;
+    if(r <= 0.01) continue;
+    float reach = i < STRANDS ? r*2.0 : r;
+    if(length(sp - uD[i].xy) < reach + 0.45) near = true;
+    if(length(so - uD[i].xy) < reach + 1.1) shadowed = true;
+  }
+  if(shadowed){
+    float sh = map(vec3(so, 0.0));
+    col *= mix(vec3(1.0), uC[0].rgb*0.45+0.55, (1.0-smoothstep(-0.12,0.5,sh))*0.22);
   }
   if(near){
-    // soft coloured shadow cast behind the body
-    float sh = map(vec3(sp + vec2(-0.45,0.75), 0.0));
-    col *= mix(vec3(1.0), uC[0].rgb*0.45+0.5, (1.0-smoothstep(-0.3,0.8,sh))*0.55);
     vec3 ro = vec3(0.0,0.0,18.0);
     vec3 rd = normalize(vec3(sp,0.0) - ro);
     float t = 10.0, best = 1e3, bestT = 10.0;

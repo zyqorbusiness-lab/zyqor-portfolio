@@ -1,7 +1,7 @@
 import { Jelly } from './jelly.js';
 import { FORMS } from './shapes.js';
 import { playIntro } from './intro.js';
-import { update, tween, ease, now } from './tween.js';
+import { update, tween, after, ease, now } from './tween.js';
 import { sound } from './audio.js';
 import { setupContact } from './contact.js';
 import { setupGallery, setupRing, setupHunt } from './showcase.js';
@@ -145,12 +145,26 @@ function onScroll() {
   $('#progress').style.scale = `${scrollY / Math.max(1, document.body.scrollHeight - innerHeight)} 1`;
 }
 
-function start() {
+function start(fromIntro = false) {
   ready = true;
+  const film = fromIntro && !calm;
+  if (film) {
+    // the page pours out of him: colour from his middle, the big word from below, letters on an arc
+    document.body.classList.add('arrive');
+    jelly.s.wordY = -7;
+    sound.play('whoosh', { rate: 0.85, gain: 0.8 });
+    for (let i = 0; i < 6; i++) sound.play('drop1', { delay: 0.25 + i * 0.11, rate: 0.9 + i * 0.14, gain: 0.3, gap: 0 });
+    sound.play('chime', { delay: 1.2, gain: 0.45 });
+  }
   document.body.classList.remove('intro');
   document.body.classList.add('ready');
-  if (storedChoice() === null) { paused = true; askConsent(jelly, sound, paint, resume); }
-  else { if (storedChoice() !== 'unavailable') loadStats(); onScroll(); }
+  const choice = storedChoice();
+  const ask = () => { paused = true; askConsent(jelly, sound, paint, resume); };
+  if (choice === null && !film) return ask();
+  if (choice !== null && choice !== 'unavailable') loadStats();
+  onScroll();
+  // let the page finish arriving before he asks anything
+  if (choice === null) after(2.6, ask);
 }
 /* after an overlay closes, put the jelly back where the page is */
 function resume() { paused = false; section = null; onScroll(); }
@@ -332,7 +346,7 @@ window.zq = { jelly, step(sec) { manual = true; for (let i = 0; i < Math.round(s
 
 await Promise.race([document.fonts.load('100px "Lilita One"'), new Promise(r => setTimeout(r, 2000))]);
 const skipIntro = calm || scrollY > 100 || location.hash.length > 1 || new URLSearchParams(location.search).has('nointro');
-const runIntro = () => { intro = playIntro(jelly, sound, () => { intro = null; start(); }); };
+const runIntro = () => { intro = playIntro(jelly, sound, () => { intro = null; start(true); }); };
 /* he sleeps until you wake him, so the opening can be heard */
 function sleep() {
   const gate = $('#wake');

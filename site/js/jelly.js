@@ -23,7 +23,7 @@ export class Jelly {
       uA: { value: V4(PARTS) }, uB: { value: V4(PARTS) }, uC: { value: V4(PARTS) },
       uD: { value: V4(DROPS) }, uDC: { value: Array.from({ length: DROPS }, () => new THREE.Vector3()) },
       uS: { value: V4(STRANDS) }, uFace: { value: new THREE.Vector4() }, uEye: { value: new THREE.Vector4(1, 0, 0, 0) },
-      uWord: { value: this.wordTex }, uGaze: { value: new THREE.Vector2() }, uPoke: { value: new THREE.Vector3() },
+      uWord: { value: this.wordTex }, uGaze: { value: new THREE.Vector2() }, uShape: { value: new Float32Array(STRANDS) }, uPoke: { value: new THREE.Vector3() },
     };
     for (const k of ['uTime', 'uScale', 'uK', 'uWob', 'uYaw', 'uPitch', 'uWipe', 'uStrandR', 'uBound', 'uWordA', 'uWordY', 'uWordScale', 'uHappy', 'uSad', 'uLove'])
       u[k] = { value: 0 };
@@ -37,7 +37,7 @@ export class Jelly {
     this.parts = Array.from({ length: PARTS }, () => ({ x: 0, y: 0, z: 0, r: 0, bx: 0, by: 0, bz: 0, a: 0, cr: 1, cg: 0.18, cb: 0.43, ring: 0 }));
     this.drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, z: 0, r: 0, vx: 0, vy: 0, life: 0, c: [1, 0.18, 0.43], scripted: false }));
     this.sats = this.drops.slice(0, STRANDS);
-    this.sats.forEach(d => { d.scripted = true; });
+    this.sats.forEach(d => { d.scripted = true; d.shape = 0; });
     this.mouse = { x: 99, y: 99 };
     this.pull = { x: 0, y: 0, vx: 0, vy: 0 };
     this.grabbed = false;
@@ -249,6 +249,7 @@ export class Jelly {
       d.life -= h; d.vy -= 11 * h; d.x += d.vx * h; d.y += d.vy * h;
       d.r = d.size * Math.min(1, d.life * 3);
     }
+    this.sats.forEach((d, i) => { u.uShape.value[i] = Math.max(0, Math.min(1.12, d.shape)); });
     this.drops.forEach((d, i) => { u.uD.value[i].set(d.x, d.y, d.z, Math.max(0, d.r)); u.uDC.value[i].set(...d.c); });
     this.sats.forEach((d, i) => u.uS.value[i].set(s.x, s.y, d.r > 0.05 ? d.x : s.x, d.r > 0.05 ? d.y : s.y));
     this.parts.forEach((q, i) => {
