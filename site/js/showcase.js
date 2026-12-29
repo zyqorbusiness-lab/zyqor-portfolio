@@ -23,7 +23,7 @@ export function setupGallery(section, show, sound) {
     const c = cards[i];
     play(c);
     show(c.dataset.form, c.dataset.bg, c.dataset.word);
-    sound.bloop(300 + i * 70);
+    sound.drip(0.9 + i * 0.1);
   }
   // phones swipe the track instead of scrolling the page
   let ticking = false;
@@ -149,7 +149,7 @@ export function setupHunt(jelly, sound, paint) {
     forms.forEach((form, i) => setTimeout(() => {
       jelly.morph(form); paint(colours[i], '');
       jelly.splash(jelly.s.x, jelly.s.y, 12);
-      sound.bloop(300 + i * 90);
+      sound.drip(0.9 + i * 0.12);
     }, i * 650));
     setTimeout(() => { win.hidden = false; document.getElementById('closeWin').focus(); }, forms.length * 650);
   }
@@ -159,7 +159,7 @@ export function setupHunt(jelly, sound, paint) {
     const p = jelly.toWorld(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2);
     jelly.splash(p.x, p.y, 10, [1, 0.75, 0.05]);
     jelly.squish(0.8);
-    sound.bloop(500 + found.length * 90, 0.3);
+    sound.play('gold', { rate: 0.9 + found.length * 0.06, gain: 0.7 }); sound.drip(1.4);
     hud.classList.remove('ping'); void hud.offsetWidth; hud.classList.add('ping');
     if (drops.every(x => x.hidden)) party();
   }));

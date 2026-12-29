@@ -5,15 +5,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8f2">
-  <title>Zyqor Studio · Sujon Hoque, custom websites, scroll stories and 3D</title>
-  <meta name="description" content="Portfolio of Sujon Hoque (Zyqor Studio), a self-taught web designer and developer in West Bengal, India. Live sites, games and apps.">
-  <meta property="og:title" content="ZYQOR Studio · Sujon Hoque">
-  <meta property="og:description" content="Websites, games and apps designed and built by Sujon Hoque.">
+  <title>Zyqor Studio · Websites that feel like a brand, by Sujon Hoque</title>
+  <meta name="description" content="Meet the jelly: pull him, feed him, build your own. Custom websites, scroll stories, 3D, apps and games by Sujon Hoque.">
+  <meta property="og:title" content="Zyqor Studio · Websites that feel like a brand, by Sujon Hoque">
+  <meta property="og:description" content="Meet the jelly: pull him, feed him, build your own. Custom websites, scroll stories, 3D, apps and games by Sujon Hoque.">
   <link rel="canonical" href="https://zyqor-portfolio.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zyqor-portfolio.vercel.app/">
-  <meta property="og:image" content="https://zyqor-portfolio.vercel.app/media/og.jpg">
+  <meta property="og:image" content="https://zyqor-portfolio.vercel.app/media/og-zyqor-jelly.jpg">
+  <meta property="og:site_name" content="Zyqor Studio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zyqor Studio home page with a pink jelly character and the line Websites that feel like a brand">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zyqor Studio · Websites that feel like a brand, by Sujon Hoque">
+  <meta name="twitter:description" content="Meet the jelly: pull him, feed him, build your own. Custom websites, scroll stories, 3D, apps and games by Sujon Hoque.">
+  <meta name="twitter:image" content="https://zyqor-portfolio.vercel.app/media/og-zyqor-jelly.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sujon Hoque","jobTitle":"Web designer and developer","url":"https://zyqor-portfolio.vercel.app/","email":"mailto:zyqorbusiness@gmail.com","address":{"@type":"PostalAddress","addressRegion":"West Bengal","addressCountry":"IN"}}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/lilita.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,6 +34,12 @@
 <body class="intro">
   <canvas id="gl" aria-hidden="true"></canvas>
   <div id="introLabels" aria-hidden="true"></div>
+  <div id="say" hidden aria-hidden="true"></div>
+  <div id="wake" hidden role="dialog" aria-label="Wake him up">
+    <p class="big">Shh, he’s asleep.</p>
+    <button type="button" id="wakeBtn">Wake him up</button>
+    <button type="button" id="quiet">Enter without sound</button>
+  </div>
   <button id="skip" class="lg lg-btn">Skip intro</button>
   <div id="progress"></div>
 
@@ -38,7 +51,7 @@
     <a href="#about">About</a>
     <a href="#build">Build</a>
     <a href="#pricing">Pricing</a>
-    <button id="sound" aria-pressed="false">Sound off</button>
+    <button id="sound" aria-pressed="true">Sound on</button>
     <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
     <a class="cta magnet" href="#contact">Hire me</a>
   </nav>
@@ -49,18 +62,31 @@
   </div>
 
   <div id="consent" hidden role="dialog" aria-modal="true" aria-labelledby="consentTitle">
-    <div class="card">
-      <h2 id="consentTitle">Can I count your visit?</h2>
-      <p>I only want to know how many people drop by. Nothing is counted unless you say yes.</p>
-      <details><summary>What gets recorded?</summary><p>Pages and sections viewed, links and buttons clicked, phone or desktop, and the site you came from. No names or IP addresses stored. The session ID resets when you close the tab. Events are kept for 35 days.</p></details>
-      <div class="choose"><button type="button" id="deny">No thanks</button><button type="button" id="allow">Yes, count me</button></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></svg>
+    <div class="wrap">
+      <div class="drips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="card">
+        <span class="paw a" aria-hidden="true"></span><span class="paw b" aria-hidden="true"></span>
+        <h2 id="consentTitle">Psst! May I count you?</h2>
+        <p>I like to know how many people visit this site. Nothing is counted unless you say yes.</p>
+        <details><summary>What gets recorded?</summary><p>Pages and sections viewed, links and buttons clicked, phone or desktop, and the site you came from. No names or IP addresses stored. The session ID resets when you close the tab. Events are kept for 35 days.</p></details>
+        <div class="choose"><button type="button" id="deny">No thanks</button><button type="button" id="allow">Yes, count me</button></div>
+      </div>
     </div>
   </div>
 
   <div id="game" hidden role="dialog" aria-label="Catch the jellies">
-    <div class="field"></div>
-    <div class="bar"><span>Score <span id="score">0</span></span><span><span id="time">20</span>s</span><button type="button" data-quit>Close</button></div>
-    <div class="end" hidden><p id="result" role="status"></p><button type="button" id="again">Play again</button><button type="button" data-quit>Back to the site</button></div>
+    <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sea" aria-hidden="true"><span></span><span></span></div>
+    <div class="hud">
+      <p class="pill">Score <b id="score">0</b></p>
+      <div class="tube"><i id="juice"></i><span><b id="time">30</b>s</span></div>
+      <p class="pill hearts" id="hearts"></p>
+      <button type="button" data-quit>Close</button>
+    </div>
+    <p class="how">Move your mouse or finger. Catch the jellies, dodge the black goo.</p>
+    <div id="floats" aria-hidden="true"></div>
+    <div class="end" hidden><h3 id="verdict"></h3><p id="result" role="status"></p><button type="button" id="again">Play again</button><button type="button" data-quit>Back to the site</button></div>
   </div>
 
   <div id="hunt" class="lg lg-pill" role="status"><span class="dot"></span><span>Gold <b id="found">0</b> of 7</span><button type="button" id="playBtn">Play</button></div>
@@ -259,17 +285,18 @@
     </section>
 
     <section id="build">
-      <div class="panel lg lg-card">
-        <h2 data-split>Build your jelly.</h2>
-        <p>Tap what you need. He turns into it, and your message writes itself.</p>
-        <h3>What is it?</h3>
-        <div id="kinds" class="chips-pick"></div>
-        <h3>Add to it</h3>
-        <div id="extras" class="chips-pick"></div>
+      <header><h2 data-split>Build your jelly.</h2><p>Pick a shape, then feed him what you need. Your message writes itself.</p></header>
+      <div class="studio">
+        <div class="col shapes"><h3>Pick a shape</h3><div id="kinds"></div></div>
+        <div class="stage" aria-hidden="true"></div>
+        <div class="col extras"><h3>Feed him extras</h3><div id="extras"></div></div>
+      </div>
+      <div class="dock">
         <input id="biz" placeholder="Your business name" aria-label="Your business name" maxlength="60">
         <p id="brief" aria-live="polite"></p>
         <a id="sendBrief" class="cta" target="_blank" rel="noopener">Send on WhatsApp</a>
       </div>
+      <div id="buildLabels" aria-hidden="true"></div>
     </section>
 
     <section id="about">
@@ -314,6 +341,7 @@
       </div>
       <footer class="lg lg-card">
         <a href="/process/">Process</a><a href="/services/">Services</a><a href="/color/">Colour theory</a><a href="/studio/type/">Type</a><a href="/studio/case/">Case study</a><a href="/lab/">All brands</a><a href="/privacy.html">Privacy and terms</a>
+        <a href="/privacy.html#sounds">Sound credits</a>
         <button id="stats" type="button">Usage stats</button>
         <button id="replay" type="button">Watch the opening again</button>
         <span>© 2026 Zyqor Studio</span>

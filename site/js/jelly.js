@@ -23,10 +23,9 @@ export class Jelly {
       uA: { value: V4(PARTS) }, uB: { value: V4(PARTS) }, uC: { value: V4(PARTS) },
       uD: { value: V4(DROPS) }, uDC: { value: Array.from({ length: DROPS }, () => new THREE.Vector3()) },
       uS: { value: V4(STRANDS) }, uFace: { value: new THREE.Vector4() }, uEye: { value: new THREE.Vector4(1, 0, 0, 0) },
-      uWord: { value: this.wordTex }, uGaze: { value: new THREE.Vector2() },
-      uPane: { value: new THREE.Vector4() }
+      uWord: { value: this.wordTex }, uGaze: { value: new THREE.Vector2() }, uPoke: { value: new THREE.Vector3() },
     };
-    for (const k of ['uTime', 'uScale', 'uK', 'uWob', 'uYaw', 'uPitch', 'uWipe', 'uStrandR', 'uBound', 'uWordA', 'uWordY', 'uWordScale', 'uHappy', 'uPaneOn', 'uPaneR', 'uPaneWob'])
+    for (const k of ['uTime', 'uScale', 'uK', 'uWob', 'uYaw', 'uPitch', 'uWipe', 'uStrandR', 'uBound', 'uWordA', 'uWordY', 'uWordScale', 'uHappy', 'uSad', 'uLove'])
       u[k] = { value: 0 };
     this.scene = new THREE.Scene();
     this.camera = new THREE.Camera();
@@ -34,7 +33,7 @@ export class Jelly {
       new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms: u })));
 
     // animated state
-    this.s = { x: 0, y: 0, scale: 1, sx: 1, sy: 1, k: 0.14, wob: 0.25, face: 0, open: 1, mouth: 0, strand: 0, wordA: 0, wordY: 0, wordPop: 1, spin: 0, wipe: 0, happy: 0, pane: 0, paneWob: 0 };
+    this.s = { x: 0, y: 0, scale: 1, sx: 1, sy: 1, k: 0.14, wob: 0.25, face: 0, open: 1, mouth: 0, strand: 0, wordA: 0, wordY: 0, wordPop: 1, spin: 0, wipe: 0, happy: 0, sad: 0, love: 0, hop: 0, grow: 0 };
     this.parts = Array.from({ length: PARTS }, () => ({ x: 0, y: 0, z: 0, r: 0, bx: 0, by: 0, bz: 0, a: 0, cr: 1, cg: 0.18, cb: 0.43, ring: 0 }));
     this.drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, z: 0, r: 0, vx: 0, vy: 0, life: 0, c: [1, 0.18, 0.43], scripted: false }));
     this.sats = this.drops.slice(0, STRANDS);
@@ -48,6 +47,7 @@ export class Jelly {
     this.look = { x: 0, y: 0, vx: 0, vy: 0 };
     this.seen = -9; this.focus = null; this.glance = { x: 0, y: 0, until: 0 };
     this.slow = 0; this.fast = 0;
+    this.partyFor = 0; this.partyClock = 0; this.dripAt = 4; this.busy = false;
     this.resize();
   }
 
@@ -97,16 +97,58 @@ export class Jelly {
 
   /* a short burst of joy: arched eyes and a wobble */
   cheer(time = 1.1) {
-    tween(this.s, { happy: 1 }, 0.16);
     cancel('mood');
+    tween(this.s, { happy: 1, sad: 0 }, 0.16);
     after(time, () => tween(this.s, { happy: 0 }, 0.3), 'mood');
   }
 
-  /* where the glass slab sits, taken from a DOM box */
-  glass(rect, radius) {
-    const a = this.toWorld(rect.left, rect.top), b = this.toWorld(rect.right, rect.bottom);
-    this.u.uPane.value.set((a.x + b.x) / 2, (a.y + b.y) / 2, (b.x - a.x) / 2, (a.y - b.y) / 2);
-    this.u.uPaneR.value = radius / innerHeight * 10;
+  /* he sags, turns bluish and cries for a while */
+  sorrow(time = 1.8) {
+    this.endParty();
+    cancel('mood');
+    const s = this.s;
+    s.mouth = 0;
+    tween(s, { sad: 1, happy: 0, sx: 1.16, sy: 0.82, hop: -0.3, wob: 0.08 }, 0.5, ease.inOut);
+    after(time, () => {
+      tween(s, { sad: 0, sx: 1, sy: 1, hop: 0 }, 0.7, ease.back);
+    }, 'mood');
+  }
+
+  hopOnce(height = 1.4, time = 0.62) {
+    if (calm) return;
+    const s = this.s;
+    tween(s, { sx: 1.2, sy: 0.78 }, 0.1, ease.out, () => {
+      tween(s, { sx: 0.84, sy: 1.2 }, 0.14);
+      tween(s, { hop: height }, time * 0.45, ease.out, () => tween(s, { hop: 0 }, time * 0.4, ease.in, () => this.squish(0.9)));
+    });
+  }
+
+  /* the big celebration: jumps, a spin, a ring of little ones and a shower of jelly */
+  party(time = 3.2) {
+    cancel('mood');
+    cancel('party');
+    const s = this.s;
+    tween(s, { happy: 1, sad: 0, mouth: 1 }, 0.15);
+    if (calm) { after(time, () => tween(s, { happy: 0, mouth: 0 }, 0.3), 'mood'); return; }
+    const colours = [[0.18, 0.48, 1], [0.1, 0.76, 0.49], [0.55, 0.27, 1], [1, 0.48, 0.1], [1, 0.76, 0], [1, 0.24, 0.5]];
+    const burst = () => colours.forEach(c => this.splash(s.x, s.y + 0.4, 3, c));
+    burst();
+    this.hopOnce(1.7);
+    after(0.8, () => { this.hopOnce(1.2); burst(); s.spin %= Math.PI * 2; tween(s, { spin: s.spin + Math.PI * 2 }, 0.7, ease.inOut, () => { s.spin = 0; }); }, 'party');
+    after(1.6, () => { this.hopOnce(1.9); burst(); }, 'party');
+    after(2.4, () => burst(), 'party');
+    this.partyFor = this.busy ? 0 : time;
+    this.partyClock = 0;
+    if (this.partyFor) this.sats.forEach((d, i) => { d.c = colours[i]; });
+    after(time, () => tween(s, { happy: 0, mouth: 0 }, 0.4), 'mood');
+  }
+
+  endParty() {
+    cancel('party');
+    if (this.partyFor <= 0) return;
+    this.partyFor = 0;
+    this.sats.forEach(d => { d.r = 0; });
+    this.s.spin = 0;
   }
 
   splash(x, y, count = 8, colour) {
@@ -184,6 +226,24 @@ export class Jelly {
     p.x += p.vx * h; p.y += p.vy * h;
     u.uPull.value.set(p.x, p.y);
 
+    if (this.partyFor > 0) {
+      this.partyClock += h;
+      const k = this.partyClock, left = this.partyFor - k, out = ease.back(Math.min(1, k / 0.6)) * Math.min(1, left / 0.5);
+      const rx = Math.min(this.viewW * 0.4, 4.2 * s.scale + 0.9), ry = 2.6 * s.scale + 0.6;
+      this.sats.forEach((d, i) => {
+        const a = k * 2.2 + i * Math.PI / 3, bounce = Math.abs(Math.sin(k * 7 + i * 1.3)) * 0.5;
+        d.x = s.x + Math.cos(a) * rx * out; d.y = s.y + (Math.sin(a) * ry + bounce) * out;
+        d.r = 0.55 * Math.max(0, Math.min(1, out));
+      });
+      if (left <= 0) this.endParty();
+    }
+    // now and then a drop of him drips off
+    if (!calm && t > this.dripAt) {
+      this.dripAt = t + 2.5 + Math.random() * 3;
+      const d = this.drops.slice(STRANDS).find(o => o.life <= 0);
+      if (d && !this.busy) Object.assign(d, { x: s.x + (Math.random() - 0.5) * s.scale, y: s.y - 1.35 * s.scale, z: 0, vx: 0, vy: 1.2,
+        life: 1.1, max: 1.1, size: 0.24 * s.scale + 0.05, c: rgb(FORMS[this.form].colour) });
+    }
     for (const d of this.drops) {
       if (d.scripted || d.life <= 0) { if (!d.scripted) d.r = 0; continue; }
       d.life -= h; d.vy -= 11 * h; d.x += d.vx * h; d.y += d.vy * h;
@@ -227,21 +287,25 @@ export class Jelly {
     const yaw = (spin ? Math.sin(t * 0.8) * spin : Math.sin(t * 0.7) * 0.12 * idle) + e.y * 0.32 + s.spin;
     u.uYaw.value = yaw;
     u.uPitch.value = (spin ? 0.3 : 0) - e.z * 0.18;
-    u.uCenter.value.set(s.x, s.y + Math.sin(t * 1.7) * 0.07 * idle);
+    u.uCenter.value.set(s.x, s.y + s.hop + Math.sin(t * 1.7) * 0.07 * idle);
     const breathe = Math.sin(t * 2.3) * 0.015 * idle;
     u.uSquash.value.set(s.sx + breathe, s.sy - breathe);
-    u.uScale.value = s.scale; u.uK.value = s.k; u.uWob.value = calm ? 0 : s.wob; u.uTime.value = t;
+    u.uScale.value = s.scale * (1 + s.grow); u.uK.value = s.k; u.uWob.value = calm ? 0 : s.wob; u.uTime.value = t;
     u.uStrandR.value = s.strand; u.uWipe.value = s.wipe;
     u.uGaze.value.set(aim.x, aim.y);
     u.uHappy.value = Math.max(0, Math.min(1, s.happy));
-    u.uPaneOn.value = s.pane; u.uPaneWob.value = s.paneWob;
+    u.uSad.value = Math.max(0, Math.min(1, s.sad));
+    u.uLove.value = Math.max(0, Math.min(1, s.love));
+    const poke = u.uPoke.value, here = m.x < 90;
+    if (here) { poke.x += (m.x - poke.x) * Math.min(1, h * 12); poke.y += (m.y - poke.y) * Math.min(1, h * 12); }
+    poke.z += ((here ? 1 : 0) - poke.z) * Math.min(1, h * 5);
     u.uWordA.value = s.wordA;
     u.uWordY.value = s.wordY;
     u.uWordScale.value = Math.min(1, this.viewW / 18.5) * s.wordPop;
 
     // only raymarch near the jelly
-    let bound = 3.1 * s.scale + Math.hypot(p.x, p.y) * s.scale;
-    for (const d of this.drops) if (d.r > 0.01) bound = Math.max(bound, Math.hypot(d.x - s.x, d.y - s.y) + d.r + 1.3);
+    let bound = 3.1 * s.scale * (1 + s.grow) + Math.hypot(p.x, p.y) * s.scale + Math.abs(s.hop);
+    if (s.strand > 0.01) for (const d of this.sats) bound = Math.max(bound, Math.hypot(d.x - s.x, d.y - s.y) + d.r + 1.3);
     u.uBound.value = bound;
     this.renderer.render(this.scene, this.camera);
   }

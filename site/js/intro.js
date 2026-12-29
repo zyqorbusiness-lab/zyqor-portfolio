@@ -16,13 +16,14 @@ export function playIntro(jelly, sound, finish) {
   Object.assign(s, { x: 0, y: 8, scale: 1, sx: 0.7, sy: 1.45, face: 0, open: 0.05, wordA: 0 });
 
   const at = (t, fn) => after(t, fn, 'intro');
-  at(0.35, () => tween(s, { y: -0.2 }, 0.55, ease.in));
-  at(0.9, () => { jelly.squish(1.25); tween(s, { y: 0 }, 0.7, ease.elastic); jelly.splash(0, -1.2, 12); sound.bloop(120); });
-  at(1.45, () => { s.face = 1; tween(s, { open: 1 }, 0.25, ease.back); sound.bloop(420); });
-  at(1.95, () => tween(s, { open: 0.05 }, 0.09, ease.out, () => tween(s, { open: 1 }, 0.14)));
-  at(2.35, () => { tween(s, { sx: 0.82, sy: 1.22, mouth: 1, wob: 1 }, 0.3, ease.inOut); });
+  at(0.35, () => { tween(s, { y: -0.2 }, 0.55, ease.in); sound.play('whoosh', { gain: 0.8 }); });
+  at(0.9, () => { jelly.squish(1.25); tween(s, { y: 0 }, 0.7, ease.elastic); jelly.splash(0, -1.2, 12); sound.play('bong', { rate: 0.8, gain: 0.8 }); sound.play('plop', { delay: 0.05, gain: 0.7 }); });
+  at(1.45, () => { s.face = 1; tween(s, { open: 1 }, 0.25, ease.back); sound.play('up', { gain: 0.6 }); });
+  at(1.95, () => { sound.play('pluck', { gain: 0.3 }); tween(s, { open: 0.05 }, 0.09, ease.out, () => tween(s, { open: 1 }, 0.14)); });
+  at(2.35, () => { sound.play('grow', { gain: 0.6 }); tween(s, { sx: 0.82, sy: 1.22, mouth: 1, wob: 1 }, 0.3, ease.inOut); });
   at(2.7, () => {
-    jelly.squish(1); sound.bloop(200);
+    jelly.squish(1); sound.play('sparkle', { gain: 0.6 }); sound.play('bong', { gain: 0.6 });
+    [0.04, 0.12, 0.2, 0.28, 0.36, 0.44].forEach((t, i) => sound.play('drop2', { delay: t, rate: 0.85 + i * 0.13, gain: 0.5, gap: 0 }));
     sats.forEach((d, i) => { d.c = SERVICES[i][1]; });
     tween(s, { scale: 0.68, strand: 0.17, mouth: 0 }, 0.7, ease.out);
     tween(orbit, { r: 1, size: 0.66 }, 0.95, ease.back);
@@ -31,6 +32,7 @@ export function playIntro(jelly, sound, finish) {
   });
   at(3.45, () => tween(s, { strand: 0 }, 0.45, ease.inOut));
   at(4.7, () => {
+    sound.play('shrink', { gain: 0.6 }); sound.play('whoosh', { gain: 0.6, rate: 1.2 });
     labels.classList.remove('on');
     tween(s, { strand: 0.2 }, 0.2);
     tween(orbit, { r: 0 }, 0.5, ease.in);
@@ -39,7 +41,7 @@ export function playIntro(jelly, sound, finish) {
     sats.forEach(d => { d.r = 0; }); orbit.size = 0; running = false;
     tween(s, { strand: 0 }, 0.1);
     tween(s, { scale: 1.2 }, 0.8, ease.elastic);
-    jelly.squish(1.2); jelly.splash(0, 0, 12); sound.bloop(520);
+    jelly.squish(1.2); jelly.splash(0, 0, 12); sound.play('party', { gain: 0.65 }); sound.play('bong', { rate: 1.1 }); sound.play('plop', { delay: 0.08 });
   });
   at(5.65, () => end());
 

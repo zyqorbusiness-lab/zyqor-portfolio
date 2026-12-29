@@ -11,6 +11,13 @@ Code and design: Zyqor Studio (MIT). Personal content (Zyqor name and logo, Sujo
 
 ## Home page
 
+### Sounds (`site/sounds/`)
+
+| Asset | Author | Source | Licence | Changes |
+|---|---|---|---|---|
+| tap, hover, open, shut, hello, chime, up, down, whoosh, back, forward, party, sparkle, win, gold, no | Google | [Material Design sound resources](https://m2.material.io/design/sound/sound-resources.html) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | trimmed, level-adjusted, MP3 |
+| drop1, drop2, drop3, plop, bong, pluck, grow, stretch, shrink, glass | Kenney | [kenney.nl](https://kenney.nl/assets/interface-sounds) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | trimmed, level-adjusted, MP3 |
+
 ### home (index.html, m/index.html, worlds)
 
 | Asset | Author | Source | Licence | Required credit | Changes | Downloaded | Files |

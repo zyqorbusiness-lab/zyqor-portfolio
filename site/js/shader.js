@@ -1,5 +1,5 @@
 // Liquid jelly renderer: one raymarched body, loose droplets, goo strands and the background.
-export const PARTS = 12, DROPS = 18, STRANDS = 6;
+export const PARTS = 12, DROPS = 24, STRANDS = 6;
 
 export const vertexShader = /* glsl */`
 void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }`;
@@ -19,8 +19,8 @@ uniform vec4 uFace;                              // x, y, size, visible
 uniform vec4 uEye;                               // open, lookX, lookY, mouthOpen
 uniform sampler2D uWord;
 uniform vec2 uGaze;                              // what every small face is looking at
-uniform float uHappy, uPaneOn, uPaneR, uPaneWob;
-uniform vec4 uPane;                              // glass slab: centre.xy, half size.zw
+uniform float uHappy, uSad, uLove;
+uniform vec3 uPoke;                              // pointer x, y, strength
 
 float smin(float a, float b, float k){
   float h = clamp(0.5 + 0.5*(b-a)/k, 0.0, 1.0);
@@ -100,36 +100,77 @@ vec3 background(vec2 p){
   float edge = uWipe*(1.0 + 0.09*sin(a*5.0+uTime*7.0) + 0.05*sin(a*9.0-uTime*5.0));
   vec3 col = mix(uBg, uBgNext, uWipe > 0.0 ? smoothstep(edge+aa, edge-aa, length(d)) : 0.0);
   vec2 wsize = vec2(24.0, 6.0)*uWordScale;
-  vec2 w = (p - vec2(0.0,uWordY))/wsize + 0.5;
+  vec2 away = p - uPoke.xy;
+  float near = exp(-dot(away,away)*0.42)*uPoke.z;
+  vec2 bent = p - away*near*0.28 + vec2(sin(away.y*4.5 + uTime*9.0), cos(away.x*4.5 + uTime*8.0))*0.05*near;
+  vec2 w = (bent - vec2(0.0,uWordY))/wsize + 0.5;
   w.y += sin(w.x*9.0 + uTime*1.6)*0.012;
   if(uWordA > 0.0 && all(greaterThan(w,vec2(0.0))) && all(lessThan(w,vec2(1.0))))
     col = mix(col, vec3(1.0), texture2D(uWord, w).a * uWordA);
   return col;
 }
+float line(vec2 p, vec2 a, vec2 b){
+  vec2 pa = p - a, ba = b - a;
+  return length(pa - ba*clamp(dot(pa,ba)/dot(ba,ba), 0.0, 1.0));
+}
 void eyes(inout vec3 col, vec2 f, vec2 look, float open, float mouth, float alpha){
   vec3 ink = vec3(0.09,0.02,0.14);
   float aa = 0.035;
+  look = mix(look, vec2(look.x*0.4, -0.55), uSad);
   for(float s=-1.0; s<2.0; s+=2.0){
     vec2 e = f - vec2(0.36*s, 0.08) - look*0.11;
-    float m = 1.0 - smoothstep(1.0-aa*5.0, 1.0, length(e/vec2(0.135, 0.19*max(open,0.08))));
-    // happy eyes close into two little arches
+    float big = 1.0 + 0.12*uSad;
+    float m = 1.0 - smoothstep(1.0-aa*5.0, 1.0, length(e/(vec2(0.135, 0.19*max(open,0.08))*big)));
+    // happy eyes close into two little arches, sad ones droop under a slanted lid
     float arc = (1.0 - smoothstep(0.03, 0.055, abs(length(e + vec2(0.0,0.06)) - 0.13))) * smoothstep(-0.03, 0.01, e.y);
-    col = mix(col, ink, mix(m, arc, uHappy)*alpha);
-    float hi = 1.0 - smoothstep(0.038,0.055,length(e - (vec2(0.04,0.07) - look*0.025)*open));
-    float hi2 = 1.0 - smoothstep(0.016,0.028,length(e + vec2(0.05,0.07)*open));
-    col = mix(col, vec3(1.0), max(hi,hi2)*alpha*step(0.4,open)*(1.0-uHappy));
+    float lid = smoothstep(0.02, -0.02, e.y - 0.12 + e.x*s*0.75);
+    m *= mix(1.0, lid, uSad);
+    float open2 = mix(m, arc, uHappy);
+    // heart eyes
+    vec2 hp = (e - vec2(0.0,-0.015))/(0.165 + 0.02*sin(uTime*11.0));
+    float base = dot(hp,hp) - 1.0;
+    float heart = 1.0 - smoothstep(-0.06, 0.06, base*base*base - hp.x*hp.x*hp.y*hp.y*hp.y);
+    col = mix(col, ink, mix(open2, heart, uLove)*alpha);
+    col = mix(col, vec3(1.0), (1.0 - smoothstep(0.03,0.045,length(e - vec2(-0.06,0.035))))*uLove*heart*alpha);
+    float hi = (1.0 - smoothstep(0.038,0.055,length(e - (vec2(0.04,0.07) - look*0.025)*open)))*(1.0-uLove);
+    float hi2 = (1.0 - smoothstep(0.016,0.028,length(e + vec2(0.05,0.07)*open)))*(1.0-uLove);
+    float wet = 1.0 - smoothstep(0.03,0.05,length(e - vec2(-0.04*s,-0.09)));
+    col = mix(col, vec3(1.0), max(max(hi,hi2), wet*uSad)*alpha*step(0.4,open)*(1.0-uHappy)*m);
+    // worried brows: the inner ends rise
+    float brow = 1.0 - smoothstep(0.022, 0.042, line(f - look*0.08, vec2(0.17*s, 0.45), vec2(0.55*s, 0.31)));
+    col = mix(col, ink, brow*uSad*alpha);
+    // a tear that keeps rolling down
+    float roll = fract(uTime*0.55 + 0.27*s);
+    vec2 t = f - vec2(0.5*s, -0.1 - roll*0.55);
+    t.x *= 1.0 + max(t.y, 0.0)*9.0;
+    float tear = 1.0 - smoothstep(0.055, 0.075, length(t));
+    col = mix(col, vec3(0.55,0.82,1.0), tear*uSad*alpha*smoothstep(0.0,0.12,roll)*smoothstep(1.0,0.75,roll));
+    col = mix(col, vec3(1.0), (1.0 - smoothstep(0.012,0.022,length(t - vec2(-0.018,0.018))))*uSad*alpha*tear);
     float cheek = exp(-dot(f-vec2(0.68*s,-0.16), f-vec2(0.68*s,-0.16))*40.0);
-    col = mix(col, vec3(1.0,0.55,0.65), cheek*0.55*alpha);
+    col = mix(col, vec3(1.0,0.55,0.65), cheek*(0.55 + 0.4*uHappy)*(1.0-uSad)*alpha);
   }
   vec2 m = f - vec2(0.0,-0.2) - look*0.07;
   float smile = 1.0 - smoothstep(0.022,0.045, abs(length(m - vec2(0.0,0.09)) - 0.14));
   smile *= smoothstep(-0.0,-0.04, m.y);
   float o = 1.0 - smoothstep(0.85,1.0, length((m+vec2(0.0,0.03))/vec2(0.13, 0.04+0.11*mouth)));
-  col = mix(col, ink, mix(smile, o, step(0.15,mouth))*alpha);
+  float shape = mix(smile, o, step(0.15,mouth));
+  // a wide open laugh with a tongue
+  vec2 g = m - vec2(0.0,0.03);
+  float grin = smoothstep(0.012,-0.012, max(length(g/vec2(1.0,1.05)) - 0.22, g.y));
+  float laugh = uHappy*step(0.15,mouth);
+  shape = mix(shape, grin, laugh);
+  // and an upside-down smile
+  vec2 d = m + vec2(0.0,0.14);
+  float frown = (1.0 - smoothstep(0.022,0.045, abs(length(d) - 0.14))) * smoothstep(0.05, 0.09, d.y);
+  shape = mix(shape, frown, step(0.5,uSad));
+  col = mix(col, ink, shape*alpha);
+  float tongue = 1.0 - smoothstep(0.85,1.0, length((g - vec2(0.0,-0.19))/vec2(0.13,0.08)));
+  col = mix(col, vec3(1.0,0.45,0.55), tongue*grin*laugh*alpha);
 }
 vec3 shade(vec3 p, vec3 rd, vec2 sp){
   vec3 n = normalAt(p);
   vec3 base = colourAt(p);
+  base = mix(base, vec3(dot(base, vec3(0.3,0.5,0.2)))*vec3(0.72,0.86,1.25) + 0.06, uSad*0.6);
   float thick = clamp(-map(p - n*0.55*uScale)*1.8, 0.0, 1.0);
   vec3 through = background(sp - n.xy*1.1) * (base*1.15 + 0.06);
   vec3 col = mix(through, base*mix(1.08,0.86,thick), 0.55 + 0.4*thick);
@@ -150,7 +191,7 @@ vec3 shade(vec3 p, vec3 rd, vec2 sp){
   if(uFace.w > 0.01 && q.z > 0.0 && bodyDist(p) < 0.1)
     eyes(col, (q.xy - uFace.xy)/uFace.z, uEye.yz, uEye.x, uEye.w, uFace.w);
   for(int i=0;i<STRANDS;i++){
-    if(uD[i].w < 0.34) continue;
+    if(uD[i].w < 0.34 || dot(uDC[i], vec3(1.0)) < 0.6) continue;   // no face on the black goo
     vec2 f = (p.xy - uD[i].xy)/(uD[i].w*1.15);
     if(dot(f,f) < 1.0 && p.z > uD[i].z){
       vec2 to = uGaze - uD[i].xy;
@@ -162,7 +203,11 @@ vec3 shade(vec3 p, vec3 rd, vec2 sp){
 vec3 scene(vec2 sp){
   float px = 10.0/uRes.y;
   vec3 col = background(sp);
-  if(length(sp - uCenter) < uBound){
+  bool near = length(sp - uCenter) < uBound;
+  for(int i=0;i<DROPS;i++){
+    if(!near && uD[i].w > 0.01) near = length(sp - uD[i].xy) < uD[i].w*1.3 + 0.45;
+  }
+  if(near){
     // soft coloured shadow cast behind the body
     float sh = map(vec3(sp + vec2(-0.45,0.75), 0.0));
     col *= mix(vec3(1.0), uC[0].rgb*0.45+0.5, (1.0-smoothstep(-0.3,0.8,sh))*0.55);
@@ -182,31 +227,7 @@ vec3 scene(vec2 sp){
   }
   return col;
 }
-float paneDist(vec2 p){
-  vec2 q = abs(p - uPane.xy) - uPane.zw + uPaneR;
-  float d = length(max(q,0.0)) + min(max(q.x,q.y),0.0) - uPaneR;
-  float a = atan(p.y - uPane.y, p.x - uPane.x);
-  return d + uPaneWob*0.11*sin(a*6.0 + uTime*11.0);
-}
 void main(){
   vec2 sp = (gl_FragCoord.xy - 0.5*uRes)/uRes.y*10.0;
-  if(uPaneOn < 0.01){ gl_FragColor = vec4(scene(sp), 1.0); return; }
-  float d = paneDist(sp), bez = 0.55;
-  vec2 e = vec2(0.02, 0.0);
-  vec2 n = normalize(vec2(paneDist(sp+e.xy) - paneDist(sp-e.xy), paneDist(sp+e.yx) - paneDist(sp-e.yx)) + 1e-5);
-  float inside = smoothstep(0.015, -0.015, d);
-  float edge = inside * pow(1.0 - clamp(-d/bez, 0.0, 1.0), 2.0);
-  // the thick rim bends what is behind it, the middle magnifies a touch
-  vec2 q = mix(sp, uPane.xy + (sp - uPane.xy)*0.94, inside) - n*edge*0.85;
-  vec3 col = scene(q);
-  // colour splits slightly in the rim, like real glass
-  col.r = mix(col.r, background(q - n*edge*0.3).r, edge*0.5);
-  col.b = mix(col.b, background(q + n*edge*0.3).b, edge*0.5);
-  vec3 glass = mix(col, vec3(0.13,0.04,0.24), 0.48*(1.0 - edge)) + 0.035;
-  float lit = max(dot(n, normalize(vec2(-0.45,0.9))), 0.0), back = max(dot(n, normalize(vec2(0.5,-0.85))), 0.0);
-  float rim = smoothstep(-0.11, -0.01, d);
-  glass += rim*(0.18 + 0.75*pow(lit,3.0) + 0.4*pow(back,4.0)) + edge*edge*0.16;
-  glass += 0.09*smoothstep(0.55, 0.0, abs((sp.x - uPane.x)*0.55 + (sp.y - uPane.y) - uPane.w*0.55))*(1.0-edge);
-  vec3 outside = col * (1.0 - 0.3*exp(-max(d,0.0)*2.4)*(1.0 - inside));
-  gl_FragColor = vec4(mix(col, mix(outside, glass, inside), uPaneOn), 1.0);
+  gl_FragColor = vec4(scene(sp), 1.0);
 }`;

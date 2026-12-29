@@ -21,7 +21,7 @@ export function setupSplit(jelly, sound, changed) {
     tween(s, { scale: size * 0.66 }, 0.7, ease.elastic);
     tween(s, { strand: 0.2 }, 0.18, ease.out, () => tween(s, { strand: 0 }, 0.75));
     jelly.squish(1.3); jelly.splash(s.x, s.y, 10); jelly.cheer(0.9);
-    sound.bloop(180);
+    sound.play('stretch'); sound.play('bong', { delay: 0.18 }); [0.22, 0.3, 0.38, 0.46].forEach((t, i) => sound.play('drop2', { delay: t, rate: 1 + i * 0.15, gap: 0 }));
     after(9, me.merge, 'split');
     changed(true);
   };
@@ -35,7 +35,7 @@ export function setupSplit(jelly, sound, changed) {
     jelly.sats.forEach(d => tween(d, { x: s.x, y: s.y, r: 0 }, 0.5, ease.in));
     tween(s, { strand: 0.22 }, 0.15, ease.out, () => tween(s, { strand: 0 }, 0.55));
     tween(s, { scale: size }, 0.9, ease.elastic);
-    after(0.48, () => { jelly.squish(1.2); jelly.cheer(0.8); sound.bloop(520); }, 'split');
+    after(0.48, () => { jelly.squish(1.2); jelly.cheer(0.8); sound.play('shrink'); sound.play('bong', { delay: 0.12 }); }, 'split');
     changed(false);
   };
 
@@ -48,7 +48,7 @@ export function setupSplit(jelly, sound, changed) {
     const d = jelly.sats[i];
     hop[i].x += (d.x - p.x) * 2 + Math.random() - 0.5; hop[i].y += 1.6;
     jelly.splash(d.x, d.y, 4, d.c);
-    sound.bloop(420 + i * 70, 0.14);
+    sound.drip(1 + i * 0.12);
     return true;
   };
 
