@@ -158,6 +158,8 @@ function start(fromIntro = false) {
   }
   document.body.classList.remove('intro');
   document.body.classList.add('ready');
+  // inside the PC view frame the page outside has already asked, and already counted
+  if (new URLSearchParams(location.search).has('pc')) return onScroll();
   const choice = storedChoice();
   const ask = () => { paused = true; askConsent(jelly, sound, paint, resume); };
   if (choice === null && !film) return ask();
@@ -338,7 +340,7 @@ function tick(dt) {
 }
 function loop(t) {
   const ms = t - last; last = t;
-  if (!manual) { tick(Math.min(0.05, ms / 1000)); jelly.adapt(ms); }
+  if (!manual && !window.zqOff) { tick(Math.min(0.05, ms / 1000)); jelly.adapt(ms); }
   requestAnimationFrame(loop);
 }
 // lets automated screenshots move time forward exactly

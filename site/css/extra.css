@@ -312,3 +312,13 @@ body.atEnd #hunt { translate: 0 160%; opacity: 0; pointer-events: none; }
 .arrive #home .bottom { animation: up .8s cubic-bezier(.3, 1.8, .4, 1) 1.25s backwards; }
 @keyframes up { from { opacity: 0; translate: 0 70px; scale: .6 1.4; } }
 .arrive #home .gold, .arrive #hunt { animation: saypop .6s cubic-bezier(.3, 2.4, .4, 1) 1.7s backwards; }
+
+/* PC view switch, phones only (the button is created by pcview.js) */
+#pcview, #pcframe button { position: fixed; z-index: 30; right: 12px; bottom: 16px; border: 0; border-radius: 99px; padding: 10px 16px; background: #260a38; color: #fff; font: 700 13px/1 'Figtree', system-ui, sans-serif; box-shadow: 0 6px 18px #0003; }
+body.intro #pcview, body.waiting #pcview, body.asking #pcview, body.playing #pcview { display: none; }
+#pcframe { position: fixed; inset: 0; z-index: 2000; background: #160622; overflow: hidden; overscroll-behavior: none; }
+html:has(#pcframe) { overflow: hidden; }
+#pcframe > div { position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden; }
+#pcframe iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+#pcframe button { position: absolute; bottom: 10px; right: 10px; }
+html.pcturned, html.pcturned * { touch-action: none !important; }
