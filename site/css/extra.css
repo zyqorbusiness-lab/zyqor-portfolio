@@ -235,6 +235,7 @@ j-w, j-t { display: inline-block; text-decoration: inherit; }
 j-t { display: block; }
 a j-t, button j-t, .pill j-t, .links j-t, footer j-t { display: inline-block; }
 .l, j-w { will-change: auto; transform-origin: 50% 80%; }
+j-c { display: inline-block; text-decoration: inherit; transform-origin: 50% 85%; }
 
 /* asleep until woken */
 #wake { position: fixed; inset: 0; z-index: 24; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px; padding: 24px 18px max(9vh, 28px); text-align: center; cursor: pointer; transition: opacity .3s; }
@@ -330,3 +331,11 @@ body.splitting #home header * { pointer-events: none; }
 #splitLabels { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
 #splitLabels span { position: absolute; top: 0; left: 0; padding: 7px 13px; border-radius: 99px; background: var(--c); color: #fff; font: 400 clamp(15px, 1.7vw, 22px)/1 'Lilita One', system-ui, sans-serif; white-space: nowrap; box-shadow: 0 4px 0 #0002; opacity: 0; scale: .3; transition: opacity .12s, scale .45s cubic-bezier(.3, 2.6, .4, 1); }
 #splitLabels span.in { opacity: 1; scale: 1; }
+
+/* phones: the floating pills sat on top of buttons and text, so they stay on the first screen */
+#pcview { transition: translate .35s, opacity .35s; }
+body:not([data-section="home"]) #pcview { translate: 0 180%; opacity: 0; pointer-events: none; }
+@media (max-width: 700px) {
+  body:not([data-section="home"]) #hunt:not(.found) { translate: 0 180%; opacity: 0; pointer-events: none; }
+  #process .gold { top: 50% !important; bottom: auto !important; }
+}

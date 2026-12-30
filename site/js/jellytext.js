@@ -1,5 +1,5 @@
 // Every word on the page is a little piece of jelly: it leans to the pointer, swells,
-// wobbles back, and ripples when you tap. Headline letters do it one by one.
+// wobbles back, and does a jelly wave where it stands when you tap it. Nothing flies away.
 const ROOTS = 'nav, #menu, main, #consent, #game, #win, #hunt, #wake, #skip';
 const SKIP = 'script,style,svg,select,textarea,input,option,j-w,.w,#score,#time,#found,#floats,#buildLabels,#introLabels,#hearts,#enquiry button,#ticket,#status';
 const REACH = 110;
@@ -76,19 +76,75 @@ export function setupJellyText(sound) {
     dirty = false; since = 0;
   };
 
-  // a tap sends a ring of wobble through the words around it
-  function ripple(x, y) {
+  /* ---------- tap: jelly in place. Only size and tilt change, never position ---------- */
+  const JELLY = (k, turn) => [
+    { scale: '1 1', rotate: '0deg' },
+    { scale: `${1 + 0.34 * k} ${1 - 0.36 * k}`, rotate: `${-7 * turn}deg`, offset: 0.18 },
+    { scale: `${1 - 0.22 * k} ${1 + 0.32 * k}`, rotate: `${6 * turn}deg`, offset: 0.38 },
+    { scale: `${1 + 0.13 * k} ${1 - 0.12 * k}`, rotate: `${-3.5 * turn}deg`, offset: 0.58 },
+    { scale: `${1 - 0.05 * k} ${1 + 0.07 * k}`, rotate: `${1.5 * turn}deg`, offset: 0.78 },
+    { scale: '1 1', rotate: '0deg' }
+  ];
+  const busy = new WeakSet();
+  const split = text => Intl.Segmenter ? [...new Intl.Segmenter().segment(text)].map(g => g.segment) : [...text];
+
+  // the letters of the tapped word wobble one after another
+  function wave(word) {
+    if (busy.has(word)) return;
+    busy.add(word);
+    let letters = [...word.querySelectorAll('.l')], text = null;
+    if (!letters.length) {
+      text = word.textContent;
+      letters = split(text).map(ch => { const c = document.createElement('j-c'); c.textContent = ch; return c; });
+      word.replaceChildren(...letters);
+    }
+    const lag = Math.min(34, 320 / letters.length);
+    const last = letters.map((l, i) => l.animate(JELLY(1, i % 2 ? -1 : 1), { duration: 700, delay: i * lag, easing: 'ease-in-out' })).pop();
+    const done = () => {
+      busy.delete(word);
+      // put the plain word back, unless a script has rewritten it in the meantime
+      if (text !== null && letters[0].parentNode === word) word.textContent = text;
+    };
+    if (last) last.finished.then(done, done); else done();
+  }
+
+  // buttons and links squash as one piece; ones placed with a transform are left alone, scaling would shove them
+  function squish(el) {
+    if (!el || el.matches('#launch') || getComputedStyle(el).transform !== 'none') return;
+    const wide = el.getBoundingClientRect().width;
+    el.animate(JELLY(wide > 300 ? 0.2 : wide > 160 ? 0.32 : 0.5, 0), { duration: 560, easing: 'ease-in-out' });
+  }
+
+  function tap(x, y, target) {
     measure();
+    const control = target.closest?.('a,button,summary,.tile');
+    squish(control);
+    let word = target.closest?.('.w, j-w');
+    if (!word) {                       // a near miss still counts
+      let best = 30;
+      for (const [el, [cx, cy]] of centre) { const d = Math.hypot(x - cx, y - cy); if (d < best) { best = d; word = el.closest('.w') || el; } }
+    }
+    if (!word) return;
+    wave(word);
+    if (!control) sound.play('drop1', { rate: 1.7 + Math.random() * 0.6, gain: 0.16, gap: 0.06 });
+    // the words around it feel it a moment later
     for (const [el, [cx, cy]] of centre) {
-      const dx = cx - x, dy = cy - y, d = Math.hypot(dx, dy) || 1;
-      if (d > 190) continue;
-      const k = 1 - d / 190, s = state(el);
-      s.vx += dx / d * 420 * k; s.vy += dy / d * 420 * k; s.vz += 5 * k;
+      if (word === el || word.contains(el)) continue;
+      const d = Math.hypot(cx - x, (cy - y) * 1.6);
+      if (d < 120) el.animate(JELLY((1 - d / 120) * 0.5, 0), { duration: 520, delay: 60 + d * 1.6, easing: 'ease-in-out' });
     }
   }
 
+  // a tap, not the start of a scroll
+  let down = null;
+  addEventListener('pointerdown', e => { down = e.isPrimary && !e.button ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, { passive: true, capture: true });
+  addEventListener('pointerup', e => {
+    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 12 && e.timeStamp - down.t < 600) tap(e.clientX, e.clientY, e.target);
+    down = null;
+  }, { passive: true, capture: true });
+  addEventListener('pointercancel', () => { down = null; }, { passive: true });
+
   addEventListener('pointermove', e => { mouse = e.pointerType === 'mouse'; px = e.clientX; py = e.clientY; }, { passive: true });
-  addEventListener('pointerdown', e => ripple(e.clientX, e.clientY), { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { px = py = -999; });
   addEventListener('scroll', () => { dirty = true; }, { passive: true });
   addEventListener('resize', () => { dirty = true; });
@@ -113,7 +169,7 @@ export function setupJellyText(sound) {
           const dx = px - c[0], dy = py - c[1], d = Math.hypot(dx, dy);
           if (d < REACH) {
             const pull = (1 - d / REACH) ** 2;
-            tx = dx * 0.08 * pull * s.k; ty = dy * 0.34 * pull * s.k; tz = 0.14 * pull * s.k;
+            tx = dx * 0.06 * pull * s.k; ty = dy * 0.1 * pull * s.k; tz = 0.14 * pull * s.k;
           }
         }
         // loose spring: it overshoots and jiggles before it settles

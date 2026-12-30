@@ -51,9 +51,11 @@ function place(where, dur = 1.1) {
   const spots = {
     hero: { x: 0, y: narrow ? -1.7 : -2.35, scale: narrow ? 0.68 : 0.86, wordY: narrow ? 0.55 : -0.15 },
     services: { x: 0, y: narrow ? 0.3 : -0.15, scale: narrow ? 0.85 : 1.1, wordY: narrow ? 2.0 : 0.6 },
-    right: { x: narrow ? 0 : w * 0.23, y: narrow ? 2.1 : -0.2, scale: narrow ? 0.7 : 1.15, wordY: narrow ? 2.1 : -0.2 },
+    right: { x: narrow ? 0 : w * 0.23, y: narrow ? 1.75 : -0.2, scale: narrow ? 0.8 : 1.15, wordY: narrow ? 1.75 : -0.2 },
+    // pricing: as 'left', but on a phone high enough to clear the heading
+    ask: { x: narrow ? 0 : -w * 0.26, y: narrow ? 3.05 : -0.3, scale: narrow ? 0.45 : 1.05, wordY: 0 },
     left: { x: narrow ? 0 : -w * 0.26, y: narrow ? 2.4 : -0.3, scale: narrow ? 0.6 : 1.05, wordY: 0 },
-    corner: { x: w * 0.5 - (narrow ? 0.9 : 1.6), y: -3.7, scale: narrow ? 0.38 : 0.55, wordY: 0 },
+    corner: { x: w * 0.5 - (narrow ? 0.9 : 1.6), y: -3.7, scale: narrow ? 0.38 : 0.55, wordY: narrow ? 0 : -2.9 },
     gallery: { x: w * 0.5 - (narrow ? 0.8 : 1.3), y: narrow ? -4.1 : -3.8, scale: narrow ? 0.35 : 0.55, wordY: narrow ? 2.6 : -0.4 },
     lab: { x: w * 0.5 - (narrow ? 0.8 : 1.5), y: narrow ? -4.55 : -3.6, scale: narrow ? 0.28 : 0.6, wordY: narrow ? 0 : 0.1 }
   };
@@ -115,7 +117,7 @@ function activate(sec) {
   if (id === 'lab') { place('lab'); ring.enter(); }
   if (id === 'build') { place('build'); builder.enter(); }
   if (id === 'about') { place('corner'); jelly.morph('drop'); paint('#ffd9b8', 'Sujon', null, 0.6); }
-  if (id === 'pricing') { place('left'); jelly.morph('cube'); paint('#b9a1ff', ''); }
+  if (id === 'pricing') { place('ask'); jelly.morph('cube'); paint('#b9a1ff', ''); }
   if (id !== 'work') galleries.work.leave();
   if (id !== 'real') galleries.real.leave();
   if (id === 'contact') { place('left'); jelly.morph('heart'); paint('#ff86ab', ''); }
@@ -279,7 +281,8 @@ $('#copy').onclick = async e => {
   try { await navigator.clipboard.writeText('zyqorbusiness@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Press and hold the address'; }
 };
 
-const show = (form, bg, word) => { jelly.morph(form); paint(bg, word); };
+// on phones the big word sits behind the heading's small print, so it is only a watermark there
+const show = (form, bg, word) => { jelly.morph(form); paint(bg, word, null, jelly.viewW < 9 ? 0.24 : 0.92); };
 const galleries = { work: setupGallery($('#work'), show, sound), real: setupGallery($('#real'), show, sound) };
 const ring = setupRing($('#lab'), (bg, name, i) => {
   if (section?.id !== 'lab') return;

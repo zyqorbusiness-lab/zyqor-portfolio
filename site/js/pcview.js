@@ -45,6 +45,11 @@ if (touch && !framed) {
   };
 
   button.addEventListener('click', open);
+  // the floating button stays on the first screen only, so the menu carries it everywhere else
+  const link = document.createElement('a');
+  link.href = '#pc'; link.textContent = '⟳ PC view'; link.style.setProperty('--i', 7);
+  link.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); document.getElementById('menuBtn').click(); open(); });
+  document.getElementById('menu').append(link);
   addEventListener('popstate', close);
 }
 

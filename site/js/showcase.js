@@ -154,13 +154,16 @@ export function setupHunt(jelly, sound, paint) {
     setTimeout(() => { win.hidden = false; document.getElementById('closeWin').focus(); }, forms.length * 650);
   }
 
+  let tucked = 0;
   drops.forEach(d => d.addEventListener('click', e => {
     found.push(d.dataset.gold); save(); refresh();
     const p = jelly.toWorld(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2);
     jelly.splash(p.x, p.y, 10, [1, 0.75, 0.05]);
     jelly.squish(0.8);
     sound.play('gold', { rate: 0.9 + found.length * 0.06, gain: 0.7 }); sound.drip(1.4);
-    hud.classList.remove('ping'); void hud.offsetWidth; hud.classList.add('ping');
+    hud.classList.remove('ping'); void hud.offsetWidth; hud.classList.add('ping', 'found');
+    // on phones the counter is tucked away past the first screen; bring it out for a moment
+    clearTimeout(tucked); tucked = setTimeout(() => hud.classList.remove('found'), 2600);
     if (drops.every(x => x.hidden)) party();
   }));
   document.getElementById('closeWin').onclick = () => { win.hidden = true; };
