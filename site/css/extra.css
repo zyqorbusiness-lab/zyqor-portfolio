@@ -322,3 +322,11 @@ html:has(#pcframe) { overflow: hidden; }
 #pcframe iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
 #pcframe button { position: absolute; bottom: 10px; right: 10px; }
 html.pcturned, html.pcturned * { touch-action: none !important; }
+
+/* the split: the words step back and the six take the stage, each with a name sticker */
+#home header, #home .hint { transition: opacity .35s, translate .35s; }
+body.splitting #home header, body.splitting #home .hint, body.splitting #home .gold { opacity: 0; translate: 0 -28px; pointer-events: none; }
+body.splitting #home header * { pointer-events: none; }
+#splitLabels { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+#splitLabels span { position: absolute; top: 0; left: 0; padding: 7px 13px; border-radius: 99px; background: var(--c); color: #fff; font: 400 clamp(15px, 1.7vw, 22px)/1 'Lilita One', system-ui, sans-serif; white-space: nowrap; box-shadow: 0 4px 0 #0002; opacity: 0; scale: .3; transition: opacity .12s, scale .45s cubic-bezier(.3, 2.6, .4, 1); }
+#splitLabels span.in { opacity: 1; scale: 1; }

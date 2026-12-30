@@ -139,7 +139,7 @@ export class Jelly {
     after(2.4, () => burst(), 'party');
     this.partyFor = this.busy ? 0 : time;
     this.partyClock = 0;
-    if (this.partyFor) this.sats.forEach((d, i) => { d.c = colours[i]; });
+    if (this.partyFor) this.sats.forEach((d, i) => { d.c = colours[i]; d.tether = true; });
     after(time, () => tween(s, { happy: 0, mouth: 0 }, 0.4), 'mood');
   }
 
@@ -251,7 +251,7 @@ export class Jelly {
     }
     this.sats.forEach((d, i) => { u.uShape.value[i] = Math.max(0, Math.min(1.12, d.shape)); });
     this.drops.forEach((d, i) => { u.uD.value[i].set(d.x, d.y, d.z, Math.max(0, d.r)); u.uDC.value[i].set(...d.c); });
-    this.sats.forEach((d, i) => u.uS.value[i].set(s.x, s.y, d.r > 0.05 ? d.x : s.x, d.r > 0.05 ? d.y : s.y));
+    this.sats.forEach((d, i) => u.uS.value[i].set(s.x, s.y, d.r > 0.05 && d.tether !== false ? d.x : s.x, d.r > 0.05 && d.tether !== false ? d.y : s.y));
     this.parts.forEach((q, i) => {
       u.uA.value[i].set(q.x, q.y, q.z, q.r);
       u.uB.value[i].set(q.bx, q.by, q.bz, q.a);
